@@ -7,7 +7,7 @@ Site oficial: temă deschisă instituțională. Limba implicită — română, c
 - Vite + React + TypeScript + React Router
 - Design tokens in CSS variables (`src/index.css`)
 - i18n: `src/i18n/messages.ts` (RO default)
-- Conținut dinamic: `data/site.json` + `data/uploads` (editat din admin)
+- Conținut dinamic: `data/site.seed.json` (editat din admin în `data/site.json`, necomis în git) + `data/uploads` (editat din admin)
 - Producție: Node server (`server/index.mjs`) servește site-ul, API-ul și fișierele
 
 ## Pages
@@ -38,7 +38,7 @@ npm run dev
 Open http://127.0.0.1:5173  
 Admin: http://127.0.0.1:5173/admin
 
-Adminul scrie în `data/site.json` (fișier JSON pe disc, nu Postgres). Foto/PDF: `data/uploads`.
+Adminul scrie în `data/site.seed.json` (editat din admin în `data/site.json`, necomis în git) (fișier JSON pe disc, nu Postgres). Foto/PDF: `data/uploads`.
 
 ```bash
 npm run build

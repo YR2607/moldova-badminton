@@ -40,7 +40,7 @@ function resolveDataRoot() {
 
 export function dataPaths() {
   const root = resolveDataRoot()
-  const seedFile = path.resolve(process.env.SEED_FILE || path.join(process.cwd(), 'data/site.json'))
+  const seedFile = path.resolve(process.env.SEED_FILE || path.join(process.cwd(), 'data/site.seed.json'))
   return {
     root,
     seedFile,

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
-import fallback from '../../data/site.json'
+import fallback from '../../data/site.seed.json'
 import { adminHeaders } from '../admin/auth'
 import { normalizeSite, type SiteData } from '../data/site'
 import { SiteContext } from './SiteContext'
