@@ -115,6 +115,9 @@ export type Messages = {
     docsBodyBefore: string
     docsLink: string
     intlTitle: string
+    intlBody: string
+    bwfDesc: string
+    becDesc: string
     contactTitle: string
   }
   documents: {
@@ -358,13 +361,20 @@ const ro: Messages = {
       'Legătura cu BWF / Badminton Europe și partenerii',
       'Informații pentru sportivi, antrenori și arbitri',
     ],
-    leadershipTitle: 'Conducere',
+    leadershipTitle: 'Conducerea',
     leadershipBody:
-      'Numele și funcțiile oficialilor vor apărea după confirmarea federației. Nu publicăm conducerea fără acord scris.',
-    docsTitle: 'Documente',
-    docsBodyBefore: 'Actele oficiale — în secțiunea Documente oficiale.',
+      'Federația își desfășoară activitatea în conformitate cu principiile organizaționale și documentele normative în vigoare. Informațiile despre conducere, reprezentanții oficiali și structura Federației sunt publicate după confirmarea corespunzătoare.',
+    docsTitle: 'Documente oficiale',
+    docsBodyBefore:
+      'Această secțiune include documentele oficiale ale Federației, actele normative, regulamentele și alte materiale care reglementează activitatea organizației.',
     docsLink: 'Mergi la documente',
-    intlTitle: 'Membru internațional',
+    intlTitle: 'Apartenență internațională',
+    intlBody:
+      'Federația Sportivă Națională de Badminton din Republica Moldova face parte din comunitatea internațională a badmintonului. Cooperarea internațională se desfășoară în cadrul următoarelor organizații:',
+    bwfDesc:
+      'Federația Mondială de Badminton este organizația internațională care reunește federațiile naționale și coordonează dezvoltarea badmintonului la nivel mondial.',
+    becDesc:
+      'Confederația Europeană de Badminton este organizația continentală care reunește federațiile naționale din Europa. Republica Moldova este membră din anul 1995.',
     contactTitle: 'Contact',
   },
   documents: {
@@ -624,11 +634,18 @@ const ru: Messages = {
     ],
     leadershipTitle: 'Руководство',
     leadershipBody:
-      'Имена и должности официальных лиц появятся после подтверждения федерацией. На сайте состав руководства не публикуем без письменного ОК.',
-    docsTitle: 'Документы',
-    docsBodyBefore: 'Официальные акты — в разделе «Официальные документы».',
+      'Федерация осуществляет свою деятельность в соответствии с установленными организационными принципами и действующими нормативными документами. Информация о руководстве, официальных представителях и структуре Федерации публикуется после соответствующего подтверждения.',
+    docsTitle: 'Официальные документы',
+    docsBodyBefore:
+      'В этом разделе размещаются официальные документы Федерации, нормативные акты, положения и другие материалы, регулирующие её деятельность.',
     docsLink: 'Перейти к документам',
     intlTitle: 'Международное членство',
+    intlBody:
+      'Федерация бадминтона Республики Молдова является частью международного бадминтонного сообщества. Наше международное сотрудничество осуществляется в рамках:',
+    bwfDesc:
+      'Всемирная федерация бадминтона — международная организация, объединяющая национальные федерации и отвечающая за развитие и управление мировым бадминтоном.',
+    becDesc:
+      'Европейская конфедерация бадминтона — континентальная организация, объединяющая национальные федерации Европы. Федерация Молдовы является её членом с 1995 года.',
     contactTitle: 'Контакты',
   },
   documents: {
@@ -887,11 +904,18 @@ const en: Messages = {
     ],
     leadershipTitle: 'Leadership',
     leadershipBody:
-      'Officials’ names and roles will appear after federation confirmation. We do not publish leadership without written consent.',
-    docsTitle: 'Documents',
-    docsBodyBefore: 'Official acts are in the Official documents section.',
+      'The Federation operates in accordance with its organizational principles and applicable regulations. Information about the Federation’s leadership, official representatives and organizational structure is published following appropriate confirmation.',
+    docsTitle: 'Official documents',
+    docsBodyBefore:
+      'This section provides access to the Federation’s official documents, regulations, policies and other materials governing its activities.',
     docsLink: 'Go to documents',
     intlTitle: 'International membership',
+    intlBody:
+      'The Moldavian Badminton Federation is part of the international badminton community. Its international cooperation takes place within the framework of:',
+    bwfDesc:
+      'The Badminton World Federation is the international governing body for badminton, bringing together national badminton associations and overseeing the development of the sport worldwide.',
+    becDesc:
+      'Badminton Europe is the continental governing body representing national badminton federations across Europe. The Moldavian Badminton Federation has been a member since 1995.',
     contactTitle: 'Contact',
   },
   documents: {

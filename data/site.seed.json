@@ -2,53 +2,78 @@
   "about": {
     "title": {
       "ro": "Cine suntem",
-      "ru": "Кто мы"
+      "ru": "Кто мы",
+      "en": "Who We Are"
     },
     "lede": {
-      "ro": "Moldova Badminton Federation — organizația națională care dezvoltă badmintonul în țară.",
-      "ru": "Moldova Badminton Federation — национальная организация, развивающая бадминтон в Республике Молдова."
+      "ro": "Federația Sportivă Națională de Badminton din Republica Moldova (Moldavian Badminton Federation — MBF) este organizația sportivă națională care contribuie la dezvoltarea și promovarea badmintonului în Republica Moldova.",
+      "ru": "Федерация бадминтона Республики Молдова (Moldavian Badminton Federation — MBF) — национальная спортивная организация, ответственная за развитие и популяризацию бадминтона в Республике Молдова.",
+      "en": "The Moldavian Badminton Federation (MBF) is the national sports organization dedicated to the development and promotion of badminton in the Republic of Moldova."
     },
     "intro": {
-      "ro": "Potrivit informațiilor publicate de Badminton Europe, Federația de Badminton din Moldova a fost fondată în 1992, iar afilierea sa la Confederația Europeană de Badminton datează din 1995. \n\nFederația este o organizație sportivă națională cu statut de persoană juridică necomercială. Datele publice despre înregistrarea juridică indică data de 26 martie 1998. Astfel, anul 1992 se referă la fondarea federației, iar anul 1998 la înregistrarea persoanei juridice.\nMembră Badminton World Federation (BWF) și Badminton Europe (BEC).",
-      "ru": "Согласно информации, опубликованной Badminton Europe, Федерация бадминтона Молдовы была основана в 1992 году, а её членство в Европейской конфедерации бадминтона началось в 1995 году. \n\nФедерация является национальной спортивной организацией со статусом некоммерческого юридического лица. В открытых источниках указано, что она была зарегистрирована как юридическое лицо 26 марта 1998 года. Таким образом, 1992 год относится к основанию Федерации, а 1998 год — к регистрации юридического лица.\n\nЧлен Badminton World Federation (BWF) и Badminton Europe (BEC)."
+      "ro": "Fondată în anul 1992, Federația reprezintă badmintonul moldovenesc la nivel internațional și contribuie la integrarea Republicii Moldova în comunitatea sportivă europeană și mondială.\n\nDin anul 1995, Federația este membră a Badminton Europe (BEC). De asemenea, aceasta face parte din sistemul internațional al badmintonului, coordonat de Badminton World Federation (BWF).\n\nMisiunea noastră este de a contribui la dezvoltarea durabilă a badmintonului în Republica Moldova, de a încuraja practicarea acestui sport și de a susține dezvoltarea sportivilor, antrenorilor, arbitrilor și cluburilor sportive.",
+      "ru": "Основанная в 1992 году, Федерация последовательно представляет молдавский бадминтон на международном уровне и способствует интеграции страны в европейское и мировое спортивное сообщество.\n\nС 1995 года Федерация является членом Европейской конфедерации бадминтона (Badminton Europe). Также она входит в международную систему управления бадминтоном, представленную Всемирной федерацией бадминтона (Badminton World Federation — BWF).\n\nНаша цель — содействовать устойчивому развитию бадминтона в Молдове, создавать условия для занятий этим видом спорта и поддерживать развитие спортсменов, тренеров, судей и спортивных клубов.",
+      "en": "Founded in 1992, the Federation represents Moldovan badminton at the international level and contributes to the country's integration into the European and global badminton community.\n\nSince 1995, the Federation has been a member of Badminton Europe (BEC). It is also part of the international badminton governance structure represented by the Badminton World Federation (BWF).\n\nOur mission is to contribute to the sustainable development of badminton in Moldova, encourage participation in the sport, and support the development of athletes, coaches, officials and badminton clubs."
     },
     "activitiesTitle": {
-      "ro": "Cu ce ne ocupăm",
-      "ru": "Чем занимаемся"
+      "ro": "Domenii de activitate",
+      "ru": "Наша деятельность",
+      "en": "What We Do"
     },
     "activities": [
       {
-        "id": "calendar",
+        "id": "national",
         "text": {
-          "ro": "Calendarul turneelor naționale și al categoriilor de vârstă",
-          "ru": "Календарь национальных турниров и возрастных категорий"
+          "ro": "Dezvoltarea badmintonului național — susținerea dezvoltării și consolidării sistemului național de badminton.",
+          "ru": "Развитие национального бадминтона — содействие развитию спорта и совершенствованию национальной системы бадминтона.",
+          "en": "National Badminton Development — contributing to the growth and strengthening of the national badminton system."
         }
       },
       {
-        "id": "clubs",
+        "id": "competitions",
         "text": {
-          "ro": "Sprijin pentru cluburi și dezvoltarea badmintonului de masă",
-          "ru": "Поддержка клубов и развитие массового бадминтона"
+          "ro": "Competiții și campionate — contribuția la dezvoltarea sistemului competițional național și a calendarului sportiv.",
+          "ru": "Соревнования и чемпионаты — развитие национальной соревновательной системы и поддержка спортивного календаря.",
+          "en": "Competitions and Championships — supporting the development of national competitions and the sporting calendar."
         }
       },
       {
-        "id": "partners",
+        "id": "clubs-dev",
         "text": {
-          "ro": "Legătura cu BWF / Badminton Europe și partenerii",
-          "ru": "Связь с BWF / Badminton Europe и партнёрами"
+          "ro": "Dezvoltarea cluburilor sportive — susținerea activității cluburilor și extinderea oportunităților de practicare a badmintonului.",
+          "ru": "Развитие клубного спорта — содействие деятельности спортивных клубов и расширению возможностей для занятий бадминтоном.",
+          "en": "Club Development — supporting badminton clubs and expanding opportunities to participate in the sport."
         }
       },
       {
-        "id": "info",
+        "id": "youth",
         "text": {
-          "ro": "Informații pentru sportivi, antrenori și arbitri",
-          "ru": "Информация для спортсменов, тренеров и судей"
+          "ro": "Susținerea tinerilor sportivi — încurajarea copiilor și tinerilor să descopere și să practice badmintonul.",
+          "ru": "Поддержка молодых спортсменов — создание возможностей для привлечения детей и молодёжи к занятиям бадминтоном.",
+          "en": "Youth Development — encouraging children and young people to discover and take part in badminton."
+        }
+      },
+      {
+        "id": "intl-coop",
+        "text": {
+          "ro": "Cooperare internațională — colaborarea cu BWF, Badminton Europe și alte organizații sportive.",
+          "ru": "Международное сотрудничество — взаимодействие с BWF, Badminton Europe и другими спортивными организациями.",
+          "en": "International Cooperation — maintaining cooperation with BWF, Badminton Europe and other sports organizations."
+        }
+      },
+      {
+        "id": "pro-community",
+        "text": {
+          "ro": "Dezvoltarea comunității profesionale — susținerea dezvoltării activității antrenorilor și arbitrilor.",
+          "ru": "Развитие профессионального сообщества — содействие развитию тренерской и судейской деятельности.",
+          "en": "Professional Development — supporting the development of coaching and officiating within the sport."
         }
       }
     ],
     "leadershipTitle": {
-      "ro": "Conducere",
-      "ru": "Руководство"
+      "ro": "Conducerea",
+      "ru": "Руководство",
+      "en": "Leadership"
     },
     "leadership": []
   },

@@ -1189,7 +1189,22 @@
 
 .intl-card span {
   font-size: 0.95rem;
-  color: rgb(255 255 255 / 0.8);
+  font-weight: 600;
+  color: var(--white);
+}
+
+.intl-card small {
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: rgb(255 255 255 / 0.72);
+}
+
+.intl-lede {
+  margin: -0.5rem 0 0;
+  max-width: 46rem;
+  color: var(--secondary);
 }
 
 .steps {

@@ -53,11 +53,13 @@ export default function About() {
           <h2 className="list-heading" id="about-intl">
             {t.about.intlTitle}
           </h2>
+          <p className="prose-p intl-lede">{t.about.intlBody}</p>
           <div className="intl-grid">
             {INTL.map((org) => (
               <a key={org.abbr} className="intl-card" href={org.href} target="_blank" rel="noreferrer">
                 <strong>{org.abbr}</strong>
                 <span>{org.name}</span>
+                <small>{org.abbr === 'BWF' ? t.about.bwfDesc : t.about.becDesc}</small>
               </a>
             ))}
           </div>
