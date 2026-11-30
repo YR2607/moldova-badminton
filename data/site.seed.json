@@ -1,7 +1,62 @@
 {
+  "about": {
+    "title": {
+      "ro": "Cine suntem",
+      "ru": "Кто мы"
+    },
+    "lede": {
+      "ro": "Moldova Badminton Federation — organizația națională care dezvoltă badmintonul în țară.",
+      "ru": "Moldova Badminton Federation — национальная организация, развивающая бадминтон в Республике Молдова."
+    },
+    "intro": {
+      "ro": "Potrivit informațiilor publicate de Badminton Europe, Federația de Badminton din Moldova a fost fondată în 1992, iar afilierea sa la Confederația Europeană de Badminton datează din 1995. \n\nFederația este o organizație sportivă națională cu statut de persoană juridică necomercială. Datele publice despre înregistrarea juridică indică data de 26 martie 1998. Astfel, anul 1992 se referă la fondarea federației, iar anul 1998 la înregistrarea persoanei juridice.\nMembră Badminton World Federation (BWF) și Badminton Europe (BEC).",
+      "ru": "Согласно информации, опубликованной Badminton Europe, Федерация бадминтона Молдовы была основана в 1992 году, а её членство в Европейской конфедерации бадминтона началось в 1995 году. \n\nФедерация является национальной спортивной организацией со статусом некоммерческого юридического лица. В открытых источниках указано, что она была зарегистрирована как юридическое лицо 26 марта 1998 года. Таким образом, 1992 год относится к основанию Федерации, а 1998 год — к регистрации юридического лица.\n\nЧлен Badminton World Federation (BWF) и Badminton Europe (BEC)."
+    },
+    "activitiesTitle": {
+      "ro": "Cu ce ne ocupăm",
+      "ru": "Чем занимаемся"
+    },
+    "activities": [
+      {
+        "id": "calendar",
+        "text": {
+          "ro": "Calendarul turneelor naționale și al categoriilor de vârstă",
+          "ru": "Календарь национальных турниров и возрастных категорий"
+        }
+      },
+      {
+        "id": "clubs",
+        "text": {
+          "ro": "Sprijin pentru cluburi și dezvoltarea badmintonului de masă",
+          "ru": "Поддержка клубов и развитие массового бадминтона"
+        }
+      },
+      {
+        "id": "partners",
+        "text": {
+          "ro": "Legătura cu BWF / Badminton Europe și partenerii",
+          "ru": "Связь с BWF / Badminton Europe и партнёрами"
+        }
+      },
+      {
+        "id": "info",
+        "text": {
+          "ro": "Informații pentru sportivi, antrenori și arbitri",
+          "ru": "Информация для спортсменов, тренеров и судей"
+        }
+      }
+    ],
+    "leadershipTitle": {
+      "ro": "Conducere",
+      "ru": "Руководство"
+    },
+    "leadership": []
+  },
   "contact": {
     "email": "",
-    "phones": ["+37369509892"],
+    "phones": [
+      "+37369509892"
+    ],
     "people": [
       {
         "id": "dumitru",
@@ -18,6 +73,42 @@
   },
   "documents": [
     {
+      "id": "723b7b3b-6326-4a0c-b27c-2992250334c7",
+      "href": "https://www.legis.md/cautare/getResults?doc_id=135851&lang=ro",
+      "title": {
+        "ro": "Legea nr. 24/2023 pentru prevenirea și combaterea dopajului în sport ",
+        "ru": "Закон № 24/2023 о предупреждении и борьбе с допингом в спорте"
+      },
+      "citation": {
+        "ro": "",
+        "ru": ""
+      }
+    },
+    {
+      "id": "a19f5e8b-f71c-4845-9edf-6ad58aa25074",
+      "href": "https://www.legis.md/cautare/getResults?doc_id=125043&lang=ro",
+      "title": {
+        "ro": "Codul Civil al Republicii Moldova (Cartea I, Titlul II – Persoana juridică) – Dispoziții generale privind capacitatea juridică, reprezentarea și răspunderea persoanelor juridice fără scop lucrativ",
+        "ru": "Гражданский кодекс Республики Молдова (Книга I, раздел II — Юридическое лицо) — общие положения о правоспособности, представительстве и ответственности юридических лиц, не преследующих цель извлечения прибыли."
+      },
+      "citation": {
+        "ro": "",
+        "ru": ""
+      }
+    },
+    {
+      "id": "847d2f67-52de-4e3e-b7ea-320d42652cb9",
+      "href": "https://www.legis.md/cautare/getResults?doc_id=129338&lang=ro",
+      "title": {
+        "ro": "Legea nr. 86/2020 cu privire la organizațiile necomerciale ",
+        "ru": "Закон № 86/2020 о некоммерческих организациях."
+      },
+      "citation": {
+        "ro": "",
+        "ru": ""
+      }
+    },
+    {
       "id": "lp110-2025",
       "href": "https://www.legis.md/cautare/getResults?doc_id=149120&lang=ro",
       "title": {
@@ -32,6 +123,31 @@
   ],
   "news": [],
   "clubs": [],
-  "tournaments": [],
+  "generalRules": [],
+  "tournaments": [
+    {
+      "id": "053d59e8-87cc-43c6-9cde-221765ecdf1b",
+      "name": "EUROPEAN U15 CHAMPIONSHIPS",
+      "dateStart": "2026-10-07",
+      "dateEnd": "2026-10-10",
+      "place": "Norvegia, SOTRA",
+      "image": "/uploads/1795987946412-7e4ba5f9.jpg",
+      "description": "",
+      "contactName": "",
+      "contactPhone": ""
+    },
+    {
+      "id": "faaa93b6-8f4f-4bbe-908b-fc7b5f1692d6",
+      "name": "Campionatul Național la Badminton, Republica Moldova",
+      "dateStart": "2026-11-27",
+      "dateEnd": "2026-11-29",
+      "place": "",
+      "image": "/uploads/1795987502038-9d9dcc5e.jpg",
+      "description": "",
+      "contactName": "",
+      "contactPhone": "",
+      "resultsHref": "https://www.tournamentsoftware.com/sport/winners.aspx?id=5607cc0b-98ec-4701-897e-3a9abcbb3700"
+    }
+  ],
   "team": []
 }
