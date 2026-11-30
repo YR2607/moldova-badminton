@@ -1,37 +1,34 @@
+import DocumentRow from '../components/DocumentRow'
 import EmptyState from '../components/EmptyState'
-import PageHeader from '../components/PageHeader'
+import PageHero from '../components/PageHero'
 import PageShell from '../components/PageShell'
 import { useSite } from '../content/useSite'
 import { useI18n } from '../i18n/useI18n'
+import { usePageMeta } from '../seo'
 
 export default function Documents() {
-  const { locale, t } = useI18n()
+  const { t } = useI18n()
   const { site } = useSite()
+  usePageMeta({ title: t.documents.title, description: t.documents.lede })
 
   return (
     <PageShell>
-      <PageHeader
+      <PageHero
         kicker={t.documents.kicker}
         title={t.documents.title}
         lede={t.documents.lede}
+        crumbs={[{ label: t.nav.documents }]}
       />
 
       <div className="page-body page-body-wide">
         {site.documents.length === 0 ? (
           <EmptyState title={t.documents.title}>{t.documents.lede}</EmptyState>
         ) : (
-          <ul className="doc-list">
+          <div className="doc-stack">
             {site.documents.map((doc) => (
-              <li key={doc.id}>
-                <strong>
-                  <a href={doc.href} target="_blank" rel="noreferrer">
-                    {doc.title[locale]}
-                  </a>
-                </strong>
-                <span>{doc.citation[locale]}</span>
-              </li>
+              <DocumentRow key={doc.id} doc={doc} />
             ))}
-          </ul>
+          </div>
         )}
       </div>
     </PageShell>

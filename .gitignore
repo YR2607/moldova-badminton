@@ -32,3 +32,4 @@ ACCESS.md
 # Deploy artifacts (contain .env)
 deploy.zip
 dist-update.zip
+data/backups/

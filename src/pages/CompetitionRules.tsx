@@ -1,22 +1,29 @@
 import { NavLink } from 'react-router-dom'
 import EmptyState from '../components/EmptyState'
-import PageHeader from '../components/PageHeader'
+import PageHero from '../components/PageHero'
 import PageShell from '../components/PageShell'
 import Subnav from '../components/Subnav'
 import { useSite } from '../content/useSite'
-import { tournamentDates } from '../data/site'
+import { pickLocalized, tournamentDates } from '../data/site'
 import { useI18n } from '../i18n/useI18n'
+import { usePageMeta } from '../seo'
 
 export default function CompetitionRules() {
   const { locale, t } = useI18n()
   const { site } = useSite()
   const c = t.competitions
+  usePageMeta({ title: c.rulesTitle, description: c.rulesLede })
   const general = site.generalRules.filter((doc) => doc.href)
   const rows = site.tournaments.filter((row) => row.rulesHref)
 
   return (
     <PageShell>
-      <PageHeader kicker={c.kicker} title={c.rulesTitle} lede={c.rulesLede} />
+      <PageHero
+        kicker={c.kicker}
+        title={c.rulesTitle}
+        lede={c.rulesLede}
+        crumbs={[{ to: '/competitions', label: t.nav.competitions }, { label: c.rulesTitle }]}
+      />
 
       <Subnav label={c.subnavLabel}>
         <NavLink to="/competitions" end>
@@ -34,14 +41,19 @@ export default function CompetitionRules() {
             {general.length > 0 ? (
               <>
                 <h2 className="list-heading">{c.generalRules}</h2>
-                <ul className="doc-list">
+                <ul className="result-rows">
                   {general.map((doc) => (
                     <li key={doc.id}>
-                      <strong>
-                        <a href={doc.href} target="_blank" rel="noreferrer">
-                          {doc.title[locale] || doc.title.ro}
-                        </a>
-                      </strong>
+                      <div>
+                        <strong>
+                          <a href={doc.href} target="_blank" rel="noreferrer">
+                            {pickLocalized(doc.title, locale)}
+                          </a>
+                        </strong>
+                      </div>
+                      <a className="doc-open" href={doc.href} target="_blank" rel="noreferrer" aria-label={t.documents.open}>
+                        ↗
+                      </a>
                     </li>
                   ))}
                 </ul>
@@ -50,15 +62,20 @@ export default function CompetitionRules() {
             {rows.length > 0 ? (
               <>
                 <h2 className="list-heading">{c.tournamentRules}</h2>
-                <ul className="doc-list">
+                <ul className="result-rows">
                   {rows.map((row) => (
                     <li key={row.id}>
-                      <strong>
-                        <a href={row.rulesHref} target="_blank" rel="noreferrer">
-                          {row.name}
-                        </a>
-                      </strong>
-                      <span>{tournamentDates(row, locale)}</span>
+                      <div>
+                        <strong>
+                          <a href={row.rulesHref} target="_blank" rel="noreferrer">
+                            {row.name}
+                          </a>
+                        </strong>
+                        <span className="muted">{tournamentDates(row, locale)}</span>
+                      </div>
+                      <a className="doc-open" href={row.rulesHref} target="_blank" rel="noreferrer" aria-label={t.documents.open}>
+                        ↗
+                      </a>
                     </li>
                   ))}
                 </ul>

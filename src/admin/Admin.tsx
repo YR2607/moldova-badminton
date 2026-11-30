@@ -8,26 +8,38 @@ import AboutTab from './AboutTab'
 import { clearAdminAuth, getAdminAuth, hasAdminSession, setAdminAuth } from './auth'
 import CompetitionsTab from './CompetitionsTab'
 import ContactTab from './ContactTab'
+import ExternalTab from './ExternalTab'
 import NewsTab from './NewsTab'
 import TeamTab from './TeamTab'
 
-const TABS = [
-  { id: 'about', label: 'О федерации' },
-  { id: 'contact', label: 'Контакт' },
-  { id: 'documents', label: 'Документы' },
-  { id: 'news', label: 'Новости' },
-  { id: 'clubs', label: 'Клубы' },
-  { id: 'competitions', label: 'Соревнования' },
-  { id: 'team', label: 'Сборная' },
+const TAB_GROUPS = [
+  {
+    label: 'Контент',
+    items: [
+      { id: 'news', label: 'Новости' },
+      { id: 'external', label: 'Внешние источники' },
+      { id: 'competitions', label: 'Соревнования' },
+      { id: 'team', label: 'Сборная' },
+      { id: 'clubs', label: 'Клубы' },
+      { id: 'documents', label: 'Документы' },
+    ],
+  },
+  {
+    label: 'Сайт',
+    items: [
+      { id: 'about', label: 'О федерации' },
+      { id: 'contact', label: 'Контакт' },
+    ],
+  },
 ] as const
 
-type TabId = (typeof TABS)[number]['id']
+type TabId = (typeof TAB_GROUPS)[number]['items'][number]['id']
 
 export default function Admin() {
   const { site, save } = useSite()
   const [password, setPassword] = useState(() => getAdminAuth().password)
   const [authed, setAuthed] = useState(() => hasAdminSession())
-  const [tab, setTab] = useState<TabId>('contact')
+  const [tab, setTab] = useState<TabId>('news')
   const [error, setError] = useState('')
   const [ok, setOk] = useState('')
   const [user, setUser] = useState('')
@@ -73,7 +85,7 @@ export default function Admin() {
     return (
       <div className="admin">
         <form className="admin-login" onSubmit={handleLogin}>
-          <img className="admin-login-logo" src="/federation-logo.png" alt="" width={160} height={160} />
+          <img className="admin-login-logo" src="/federation-mark-hi.png" alt="" width={160} height={105} />
           <h1>Админка MBF</h1>
           <label>
             Логин
@@ -106,7 +118,7 @@ export default function Admin() {
     <div className="admin">
       <header className="admin-top">
         <strong className="admin-brand">
-          <img src="/federation-mark.png" alt="" width={28} height={28} />
+          <img src="/federation-mark-hi.png" alt="" width={28} height={28} />
           Админка MBF
         </strong>
         <span>
@@ -119,19 +131,24 @@ export default function Admin() {
       </header>
       <div className="admin-shell">
         <nav className="admin-nav">
-          {TABS.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              className={tab === item.id ? 'active' : undefined}
-              onClick={() => {
-                setTab(item.id)
-                setOk('')
-                setError('')
-              }}
-            >
-              {item.label}
-            </button>
+          {TAB_GROUPS.map((group) => (
+            <div className="admin-nav-group" key={group.label}>
+              <p className="admin-nav-label">{group.label}</p>
+              {group.items.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={tab === item.id ? 'active' : undefined}
+                  onClick={() => {
+                    setTab(item.id)
+                    setOk('')
+                    setError('')
+                  }}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
           ))}
         </nav>
         <main className={`admin-main${tab === 'news' ? ' admin-main-wide' : ''}`}>
@@ -141,6 +158,7 @@ export default function Admin() {
           {tab === 'contact' ? <ContactTab site={site} onSave={persist} /> : null}
           {tab === 'documents' ? <DocumentsTab site={site} onSave={persist} /> : null}
           {tab === 'news' ? <NewsTab site={site} password={password} onSave={persist} /> : null}
+          {tab === 'external' ? <ExternalTab site={site} onSave={persist} /> : null}
           {tab === 'clubs' ? <ClubsTab site={site} onSave={persist} /> : null}
           {tab === 'competitions' ? (
             <CompetitionsTab site={site} password={password} onSave={persist} />

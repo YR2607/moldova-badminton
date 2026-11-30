@@ -1,57 +1,91 @@
-import { Link, Navigate, useParams } from 'react-router-dom'
-import PageHeader from '../components/PageHeader'
+import { Navigate, useParams } from 'react-router-dom'
+import MediaImage from '../components/MediaImage'
+import NewsCard from '../components/NewsCard'
+import PageHero from '../components/PageHero'
 import PageShell from '../components/PageShell'
 import { useSite } from '../content/useSite'
 import {
   findNews,
   formatPostDate,
   isHtml,
+  localizedNews,
   newsParagraphs,
+  publishedNews,
   sanitizeHtml,
 } from '../data/site'
 import { useI18n } from '../i18n/useI18n'
+import { usePageMeta } from '../seo'
 
 export default function NewsArticle() {
   const { slug } = useParams()
   const { locale, t } = useI18n()
   const { site } = useSite()
   const item = findNews(site.news, slug)
+  const content = item ? localizedNews(item, locale) : null
+  usePageMeta({
+    title: item ? (item.seoTitle || content!.title) : t.nav.news,
+    description: item ? (item.seoDesc || content!.excerpt) : undefined,
+    image: item?.image,
+    type: 'article',
+  })
 
-  if (!item || item.status === 'draft') {
+  if (!item || item.status === 'draft' || !content) {
     return <Navigate to="/news" replace />
   }
 
+  const categoryLabel =
+    item.category && item.category in t.newsCategories
+      ? t.newsCategories[item.category as keyof typeof t.newsCategories]
+      : item.category
+  const related = publishedNews(site.news)
+    .filter((other) => other.id !== item.id)
+    .slice(0, 3)
+
   return (
     <PageShell>
-      <PageHeader
-        kicker={item.category || t.news.kicker}
-        title={item.title}
-        back={
-          <Link className="section-link" to="/news">
-            {t.news.back}
-          </Link>
+      <PageHero
+        kicker={categoryLabel || t.news.kicker}
+        title={content.title}
+        lede={content.excerpt || undefined}
+        crumbs={[{ to: '/news', label: t.nav.news }, { label: content.title }]}
+        meta={
+          <span>
+            {t.news.publishedAt}: <time dateTime={item.date}>{formatPostDate(item.date, locale)}</time>
+          </span>
         }
-        meta={<time dateTime={item.date}>{formatPostDate(item.date, locale)}</time>}
       />
 
-      <div className="page-body">
-        {item.image ? <img className="article-image" src={item.image} alt="" /> : null}
+      <div className="page-body article-body">
+        {item.image ? (
+          <MediaImage src={item.image} alt={item.imageAlt || content.title} ratio="wide" eager className="article-media" />
+        ) : null}
         <div className="prose">
-          {isHtml(item.body) ? (
-            <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(item.body) }} />
+          {isHtml(content.body) ? (
+            <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(content.body) }} />
           ) : (
-            newsParagraphs(item.body).map((paragraph) => (
+            newsParagraphs(content.body).map((paragraph) => (
               <p key={paragraph.slice(0, 48)}>{paragraph}</p>
             ))
           )}
           {item.sourceUrl ? (
-            <p>
+            <p className="article-source">
               <a href={item.sourceUrl} target="_blank" rel="noreferrer">
-                {t.news.sourceLink}
+                {t.news.sourceLink} ↗
               </a>
             </p>
           ) : null}
         </div>
+
+        {related.length > 0 ? (
+          <aside className="related">
+            <h2>{t.news.related}</h2>
+            <div className="news-grid">
+              {related.map((other) => (
+                <NewsCard key={other.id} item={other} />
+              ))}
+            </div>
+          </aside>
+        ) : null}
       </div>
     </PageShell>
   )
