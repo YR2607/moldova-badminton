@@ -155,7 +155,9 @@ export default function CalendarTab({ site, password, onSave }: Props) {
           </tr>
         </thead>
         <tbody>
-          {site.tournaments.map((row) => (
+          {[...site.tournaments]
+            .sort((a, b) => (b.dateStart || '').localeCompare(a.dateStart || ''))
+            .map((row) => (
             <tr key={row.id}>
               <td>{row.name}</td>
               <td>{tournamentDates(row, 'ru')}</td>

@@ -190,7 +190,9 @@ export default function NewsTab({ site, password, onSave }: Props) {
                 <td colSpan={5}>Записей пока нет</td>
               </tr>
             ) : (
-              site.news.map((item) => (
+              [...site.news]
+                .sort((a, b) => b.date.localeCompare(a.date))
+                .map((item) => (
                 <tr key={item.id}>
                   <td>{item.date}</td>
                   <td>
@@ -329,13 +331,17 @@ export default function NewsTab({ site, password, onSave }: Props) {
               </select>
             </label>
             <label>
-              Дата
+              Дата события / публикации
               <input
                 type="date"
                 value={form.date}
                 onChange={(event) => setForm({ ...form, date: event.target.value })}
                 required
               />
+              <span className="lang-hint">
+                Укажите дату, когда произошло событие — по ней сортируется лента и показывается
+                запись, а не по дате заполнения.
+              </span>
             </label>
             <label className="check">
               <input
