@@ -328,7 +328,7 @@ const ro: Messages = {
     calendarEmptyBody:
       'Turneele, regulamentele și rezultatele vor apărea aici. Secțiunea este pregătită pentru publicare.',
     newsTitle: 'Ultimele știri',
-    newsDesc: 'Postări publice de pe facebook.com/mbf.md.',
+    newsDesc: 'Știrile federației, clubul Altius și badmintonul mondial.',
     newsLink: 'Toate știrile',
     memberTitle: 'Cum devii membru',
     memberDesc: 'Trei pași până la înregistrarea oficială.',
@@ -863,7 +863,7 @@ const en: Messages = {
     calendarEmptyBody:
       'Tournaments, regulations and results will appear here. The section is ready for publication.',
     newsTitle: 'Latest news',
-    newsDesc: 'Public posts from facebook.com/mbf.md.',
+    newsDesc: 'Federation news, Altius club and world badminton.',
     newsLink: 'All news',
     memberTitle: 'How to become a member',
     memberDesc: 'Three steps to official registration.',
