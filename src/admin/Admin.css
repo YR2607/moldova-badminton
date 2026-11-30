@@ -283,6 +283,33 @@
   align-items: end;
 }
 
+.admin-row-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr auto;
+  gap: 0.5rem;
+  align-items: end;
+}
+
+.admin-locfield {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.admin-locfield-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.admin-locfield-grid > label {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
 .admin-row-2:has(label) {
   grid-template-columns: 1fr 1fr;
 }
@@ -388,7 +415,9 @@
     border-bottom: 1px solid var(--line);
   }
 
-  .admin-row-2 {
+  .admin-row-2,
+  .admin-row-3,
+  .admin-locfield-grid {
     grid-template-columns: 1fr;
   }
 }

@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import type { SiteAbout, SiteActivity, SiteData, SiteLeader } from '../data/site'
+import type { Localized, SiteAbout, SiteActivity, SiteData, SiteLeader } from '../data/site'
 import { newId } from '../data/site'
 import MediaField from './MediaField'
 
@@ -9,10 +9,50 @@ type Props = {
   onSave: (site: SiteData) => Promise<void>
 }
 
+const LANGS = ['ro', 'ru', 'en'] as const
+
+function TextField({
+  label,
+  value,
+  onChange,
+  textarea = false,
+}: {
+  label: string
+  value: Localized
+  onChange: (next: Localized) => void
+  textarea?: boolean
+}) {
+  return (
+    <div className="admin-locfield">
+      <span className="admin-label">{label}</span>
+      <div className="admin-locfield-grid">
+        {LANGS.map((code) => (
+          <label key={code}>
+            {code.toUpperCase()}
+            {textarea ? (
+              <textarea
+                value={value[code] ?? ''}
+                onChange={(event) => onChange({ ...value, [code]: event.target.value })}
+              />
+            ) : (
+              <input
+                value={value[code] ?? ''}
+                onChange={(event) => onChange({ ...value, [code]: event.target.value })}
+              />
+            )}
+          </label>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+const emptyLocalized3 = (): Localized => ({ ro: '', ru: '', en: '' })
+
 const emptyLeader = (): SiteLeader => ({
   id: '',
   name: '',
-  role: { ro: '', ru: '' },
+  role: emptyLocalized3(),
   photo: '',
 })
 
@@ -53,89 +93,33 @@ export default function AboutTab({ site, password, onSave }: Props) {
     <>
       <h1>О федерации</h1>
       <form className="admin-form" onSubmit={submitTexts}>
-        <label>
-          Заголовок RO
-          <input
-            value={about.title.ro}
-            onChange={(event) =>
-              setAbout({ ...about, title: { ...about.title, ro: event.target.value } })
-            }
-          />
-        </label>
-        <label>
-          Заголовок RU
-          <input
-            value={about.title.ru}
-            onChange={(event) =>
-              setAbout({ ...about, title: { ...about.title, ru: event.target.value } })
-            }
-          />
-        </label>
-        <label>
-          Кратко RO
-          <textarea
-            value={about.lede.ro}
-            onChange={(event) =>
-              setAbout({ ...about, lede: { ...about.lede, ro: event.target.value } })
-            }
-          />
-        </label>
-        <label>
-          Кратко RU
-          <textarea
-            value={about.lede.ru}
-            onChange={(event) =>
-              setAbout({ ...about, lede: { ...about.lede, ru: event.target.value } })
-            }
-          />
-        </label>
-        <label>
-          Текст страницы RO
-          <textarea
-            value={about.intro.ro}
-            onChange={(event) =>
-              setAbout({ ...about, intro: { ...about.intro, ro: event.target.value } })
-            }
-          />
-        </label>
-        <label>
-          Текст страницы RU
-          <textarea
-            value={about.intro.ru}
-            onChange={(event) =>
-              setAbout({ ...about, intro: { ...about.intro, ru: event.target.value } })
-            }
-          />
-        </label>
-        <label>
-          Заголовок блока «деятельность» RO
-          <input
-            value={about.activitiesTitle.ro}
-            onChange={(event) =>
-              setAbout({
-                ...about,
-                activitiesTitle: { ...about.activitiesTitle, ro: event.target.value },
-              })
-            }
-          />
-        </label>
-        <label>
-          Заголовок блока «деятельность» RU
-          <input
-            value={about.activitiesTitle.ru}
-            onChange={(event) =>
-              setAbout({
-                ...about,
-                activitiesTitle: { ...about.activitiesTitle, ru: event.target.value },
-              })
-            }
-          />
-        </label>
+        <TextField
+          label="Заголовок"
+          value={about.title}
+          onChange={(value) => setAbout({ ...about, title: value })}
+        />
+        <TextField
+          label="Кратко"
+          textarea
+          value={about.lede}
+          onChange={(value) => setAbout({ ...about, lede: value })}
+        />
+        <TextField
+          label="Текст страницы"
+          textarea
+          value={about.intro}
+          onChange={(value) => setAbout({ ...about, intro: value })}
+        />
+        <TextField
+          label="Заголовок блока «деятельность»"
+          value={about.activitiesTitle}
+          onChange={(value) => setAbout({ ...about, activitiesTitle: value })}
+        />
 
         <fieldset className="admin-fieldset">
           <legend>Чем занимаемся</legend>
           {about.activities.map((item, index) => (
-            <div className="admin-row admin-row-2" key={item.id}>
+            <div className="admin-row admin-row-3" key={item.id}>
               <input
                 value={item.text.ro}
                 placeholder="RO"
@@ -164,6 +148,20 @@ export default function AboutTab({ site, password, onSave }: Props) {
                   })
                 }
               />
+              <input
+                value={item.text.en ?? ''}
+                placeholder="EN"
+                onChange={(event) =>
+                  setAbout({
+                    ...about,
+                    activities: about.activities.map((row, i) =>
+                      i === index
+                        ? { ...row, text: { ...row.text, en: event.target.value } }
+                        : row,
+                    ),
+                  })
+                }
+              />
               <button
                 type="button"
                 onClick={() =>
@@ -182,30 +180,11 @@ export default function AboutTab({ site, password, onSave }: Props) {
           </button>
         </fieldset>
 
-        <label>
-          Заголовок «руководство» RO
-          <input
-            value={about.leadershipTitle.ro}
-            onChange={(event) =>
-              setAbout({
-                ...about,
-                leadershipTitle: { ...about.leadershipTitle, ro: event.target.value },
-              })
-            }
-          />
-        </label>
-        <label>
-          Заголовок «руководство» RU
-          <input
-            value={about.leadershipTitle.ru}
-            onChange={(event) =>
-              setAbout({
-                ...about,
-                leadershipTitle: { ...about.leadershipTitle, ru: event.target.value },
-              })
-            }
-          />
-        </label>
+        <TextField
+          label="Заголовок «руководство»"
+          value={about.leadershipTitle}
+          onChange={(value) => setAbout({ ...about, leadershipTitle: value })}
+        />
         <div className="admin-actions">
           <button className="cta primary" type="submit">
             Сохранить тексты
@@ -223,24 +202,11 @@ export default function AboutTab({ site, password, onSave }: Props) {
             required
           />
         </label>
-        <label>
-          Должность RO
-          <input
-            value={leader.role.ro}
-            onChange={(event) =>
-              setLeader({ ...leader, role: { ...leader.role, ro: event.target.value } })
-            }
-          />
-        </label>
-        <label>
-          Должность RU
-          <input
-            value={leader.role.ru}
-            onChange={(event) =>
-              setLeader({ ...leader, role: { ...leader.role, ru: event.target.value } })
-            }
-          />
-        </label>
+        <TextField
+          label="Должность"
+          value={leader.role}
+          onChange={(value) => setLeader({ ...leader, role: value })}
+        />
         <MediaField
           label="Фото"
           value={leader.photo ?? ''}

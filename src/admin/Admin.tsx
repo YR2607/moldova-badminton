@@ -181,8 +181,8 @@ function DocumentsTab({
     () => ({
       id: '',
       href: '',
-      title: { ro: '', ru: '' },
-      citation: { ro: '', ru: '' },
+      title: { ro: '', ru: '', en: '' },
+      citation: { ro: '', ru: '', en: '' },
     }),
     [],
   )
@@ -225,6 +225,15 @@ function DocumentsTab({
           />
         </label>
         <label>
+          Название EN
+          <input
+            value={form.title.en ?? ''}
+            onChange={(event) =>
+              setForm({ ...form, title: { ...form.title, en: event.target.value } })
+            }
+          />
+        </label>
+        <label>
           Ссылка
           <input
             value={form.href}
@@ -252,6 +261,18 @@ function DocumentsTab({
               setForm({
                 ...form,
                 citation: { ...form.citation, ru: event.target.value },
+              })
+            }
+          />
+        </label>
+        <label>
+          Подпись / цитата EN
+          <input
+            value={form.citation.en ?? ''}
+            onChange={(event) =>
+              setForm({
+                ...form,
+                citation: { ...form.citation, en: event.target.value },
               })
             }
           />
