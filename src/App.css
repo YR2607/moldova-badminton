@@ -1351,6 +1351,85 @@
   margin-bottom: 0.5rem;
 }
 
+.tournament-layout {
+  display: grid;
+  gap: 1.75rem;
+}
+
+@media (min-width: 960px) {
+  .tournament-layout {
+    grid-template-columns: minmax(0, 1fr) 19rem;
+    align-items: start;
+  }
+}
+
+.tournament-main {
+  display: grid;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+.tournament-facts {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem 1.35rem 1.35rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+@media (min-width: 960px) {
+  .tournament-facts {
+    position: sticky;
+    top: 5.5rem;
+  }
+}
+
+.tournament-facts-title {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tournament-facts dl {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0;
+}
+
+.tournament-facts dl > div {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.tournament-facts dt {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tournament-facts dd {
+  margin: 0;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.tournament-facts-links {
+  display: grid;
+  gap: 0.5rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+
+.tournament-facts-links .cta {
+  justify-content: center;
+}
+
 .article-source {
   margin-top: 0.5rem;
 }

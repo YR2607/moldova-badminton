@@ -54,32 +54,67 @@ export default function Tournament() {
         <NavLink to="/competitions/results">{t.nav.results}</NavLink>
       </Subnav>
 
-      <div className="page-body article-body">
-        {row.image ? (
-          <MediaImage src={row.image} alt={row.name} ratio="wide" eager className="article-media" />
-        ) : null}
-        <div className="prose">
-          {row.description
-            ? row.description.split(/\n{2,}/).map((part) => <p key={part.slice(0, 40)}>{part}</p>)
-            : null}
-          {row.contactName || row.contactPhone ? (
-            <p>
-              {c.contacts}:{' '}
-              {[row.contactName, row.contactPhone ? formatPhone(row.contactPhone) : '']
-                .filter(Boolean)
-                .join(' · ')}
-            </p>
-          ) : null}
-        </div>
-        {links.length > 0 ? (
-          <div className="cta-row">
-            {links.map((link) => (
-              <a key={link.href} className="cta subtle" href={link.href} target="_blank" rel="noreferrer">
-                {link.label} ↗
-              </a>
-            ))}
+      <div className="page-body page-body-wide">
+        <div className="tournament-layout">
+          <div className="tournament-main">
+            {row.image ? (
+              <MediaImage
+                src={row.image}
+                alt={row.name}
+                ratio="wide"
+                eager
+                className="article-media"
+              />
+            ) : null}
+            {row.description ? (
+              <div className="prose">
+                {row.description.split(/\n{2,}/).map((part) => (
+                  <p key={part.slice(0, 40)}>{part}</p>
+                ))}
+              </div>
+            ) : null}
           </div>
-        ) : null}
+          <aside className="tournament-facts">
+            <p className="tournament-facts-title">{c.details}</p>
+            <dl>
+              <div>
+                <dt>{c.colDates}</dt>
+                <dd>{tournamentDates(row, locale)}</dd>
+              </div>
+              {row.place ? (
+                <div>
+                  <dt>{c.venue}</dt>
+                  <dd>{row.place}</dd>
+                </div>
+              ) : null}
+              {row.contactName || row.contactPhone ? (
+                <div>
+                  <dt>{c.contacts}</dt>
+                  <dd>
+                    {[row.contactName, row.contactPhone ? formatPhone(row.contactPhone) : '']
+                      .filter(Boolean)
+                      .join(' · ')}
+                  </dd>
+                </div>
+              ) : null}
+            </dl>
+            {links.length > 0 ? (
+              <div className="tournament-facts-links">
+                {links.map((link) => (
+                  <a
+                    key={link.href}
+                    className="cta subtle"
+                    href={link.href}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {link.label} ↗
+                  </a>
+                ))}
+              </div>
+            ) : null}
+          </aside>
+        </div>
       </div>
     </PageShell>
   )
