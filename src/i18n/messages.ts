@@ -172,6 +172,21 @@ export type Messages = {
     filterAll: string
     related: string
     publishedAt: string
+    loadMore: string
+    searchPlaceholder: string
+    externalUnavailable: string
+    openOriginal: string
+  }
+  newsSources: {
+    federation: string
+    altius: string
+    bwf: string
+  }
+  newsFeedGroups: {
+    federation: string
+    altius: string
+    world: string
+    event: string
   }
   clubs: {
     kicker: string
@@ -286,6 +301,17 @@ const ro: Messages = {
     junior: 'Juniori',
     development: 'Dezvoltare',
     education: 'Educație',
+  },
+  newsSources: {
+    federation: 'Federație',
+    altius: 'Altius',
+    bwf: 'BWF',
+  },
+  newsFeedGroups: {
+    federation: 'Federația',
+    altius: 'Altius',
+    world: 'Badminton mondial',
+    event: 'Evenimente',
   },
   home: {
     headline: 'Competiții, cluburi',
@@ -406,6 +432,10 @@ const ro: Messages = {
     filterAll: 'Toate',
     related: 'Alte știri',
     publishedAt: 'Publicat',
+    loadMore: 'Mai multe știri',
+    searchPlaceholder: 'Căutare știri…',
+    externalUnavailable: 'Fluxul de știri externe este temporar indisponibil.',
+    openOriginal: 'Articolul original',
   },
   clubs: {
     kicker: 'Cluburi',
@@ -540,6 +570,17 @@ const ru: Messages = {
     development: 'Развитие',
     education: 'Образование',
   },
+  newsSources: {
+    federation: 'Федерация',
+    altius: 'Altius',
+    bwf: 'BWF',
+  },
+  newsFeedGroups: {
+    federation: 'Федерация',
+    altius: 'Altius',
+    world: 'Мировой бадминтон',
+    event: 'События',
+  },
   home: {
     headline: 'Соревнования, клубы',
     headlineEm: ' и сборная',
@@ -659,6 +700,10 @@ const ru: Messages = {
     filterAll: 'Все',
     related: 'Другие новости',
     publishedAt: 'Опубликовано',
+    loadMore: 'Показать ещё',
+    searchPlaceholder: 'Поиск новостей…',
+    externalUnavailable: 'Внешняя лента новостей временно недоступна.',
+    openOriginal: 'Оригинал статьи',
   },
   clubs: {
     kicker: 'Клубы',
@@ -792,6 +837,17 @@ const en: Messages = {
     development: 'Development',
     education: 'Education',
   },
+  newsSources: {
+    federation: 'Federation',
+    altius: 'Altius',
+    bwf: 'BWF',
+  },
+  newsFeedGroups: {
+    federation: 'Federation',
+    altius: 'Altius',
+    world: 'World badminton',
+    event: 'Events',
+  },
   home: {
     headline: 'Competitions, clubs',
     headlineEm: ' and the national team',
@@ -911,6 +967,10 @@ const en: Messages = {
     filterAll: 'All',
     related: 'More news',
     publishedAt: 'Published',
+    loadMore: 'Load more',
+    searchPlaceholder: 'Search news…',
+    externalUnavailable: 'The external news feed is temporarily unavailable.',
+    openOriginal: 'Original article',
   },
   clubs: {
     kicker: 'Clubs',

@@ -155,6 +155,13 @@ export type SiteRuleDoc = {
   href: string
 }
 
+export type SiteExternalNewsSettings = {
+  enableAltius: boolean
+  enableBwf: boolean
+  showOnHome: boolean
+  maxHomeItems: number
+}
+
 export type SiteData = {
   contact: SiteContact
   about: SiteAbout
@@ -164,6 +171,7 @@ export type SiteData = {
   tournaments: SiteTournament[]
   generalRules: SiteRuleDoc[]
   team: SiteTeamMember[]
+  externalNews?: SiteExternalNewsSettings
 }
 
 const emptySocial = (): SiteSocial => ({
@@ -553,5 +561,16 @@ export function normalizeSite(raw: unknown): SiteData {
         club: asString(item.club),
       }
     }),
+    externalNews: (() => {
+      const raw = (data.externalNews && typeof data.externalNews === 'object'
+        ? data.externalNews
+        : {}) as LooseRecord
+      return {
+        enableAltius: raw.enableAltius !== false,
+        enableBwf: raw.enableBwf !== false,
+        showOnHome: raw.showOnHome !== false,
+        maxHomeItems: Math.min(12, Math.max(1, Number(raw.maxHomeItems) || 6)),
+      }
+    })(),
   }
 }

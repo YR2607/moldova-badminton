@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
+import { handleExternalNewsRequest } from './external-news.mjs'
 
 const MAX_UPLOAD = 15 * 1024 * 1024
 const ALLOWED_TYPES = {
@@ -147,6 +148,8 @@ async function handleApi(req, res) {
 
   ensureData()
   const { siteFile, uploadDir } = dataPaths()
+
+  if (await handleExternalNewsRequest(req, res, { isAuthorized })) return true
 
   if (req.method === 'GET' && url === '/api/site') {
     const data = fs.readFileSync(siteFile, 'utf8')

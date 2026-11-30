@@ -2,12 +2,11 @@ import { Link } from 'react-router-dom'
 import ClubCard from '../components/ClubCard'
 import CompetitionCard from '../components/CompetitionCard'
 import EmptyState from '../components/EmptyState'
-import NewsCard from '../components/NewsCard'
+import FeedNewsCard from '../components/FeedNewsCard'
 import Section from '../components/Section'
 import StatusChip from '../components/StatusChip'
 import { useSite } from '../content/useSite'
 import {
-  featuredNews,
   pickLocalized,
   publishedNews,
   teamGroups,
@@ -15,6 +14,12 @@ import {
   tournamentStatus,
   upcomingTournaments,
 } from '../data/site'
+import {
+  DEFAULT_EXTERNAL_SETTINGS,
+  interleaveBySource,
+  mergeFeeds,
+  useExternalNews,
+} from '../data/externalNews'
 import { useI18n } from '../i18n/useI18n'
 import { usePageMeta } from '../seo'
 
@@ -38,11 +43,23 @@ export default function Home() {
   const { site } = useSite()
   usePageMeta({ title: t.brand.full, description: t.meta.description })
 
-  const news = publishedNews(site.news)
-  const featured = featuredNews(site.news)
-  const rest = news.filter((item) => item.id !== featured?.id)
-  const secondary = rest.slice(0, featured ? 2 : 3)
-  const compact = rest.slice(featured ? 2 : 3, featured ? 5 : 6)
+  const { feed } = useExternalNews()
+  const settings = { ...DEFAULT_EXTERNAL_SETTINGS, ...site.externalNews }
+  const localNews = publishedNews(site.news)
+  const mergedNews = settings.showOnHome
+    ? mergeFeeds(localNews, feed?.items ?? [], locale, settings)
+    : mergeFeeds(localNews, [], locale, settings)
+  const featured =
+    mergedNews.find((item) => item.source === 'federation' && item.featured) ?? mergedNews[0]
+  const mixed = interleaveBySource(
+    mergedNews.filter((item) => item.key !== featured?.key),
+    settings.maxHomeItems,
+  )
+  const secondary = mixed.slice(0, featured ? 2 : 3)
+  const compact = mixed.slice(featured ? 2 : 3, featured ? 5 : 6)
+  const worldItems = settings.showOnHome
+    ? mergedNews.filter((item) => item.category === 'world').slice(0, 3)
+    : []
   const upcoming = upcomingTournaments(site.tournaments).slice(0, 3)
   const results = site.tournaments.filter((row) => row.resultsHref).slice(0, 4)
   const groups = teamGroups(site.team)
@@ -90,7 +107,7 @@ export default function Home() {
           </Link>
         }
       >
-        {news.length === 0 ? (
+        {mergedNews.length === 0 ? (
           <EmptyState title={t.news.emptyTitle}>
             {t.news.emptyBody}
             {facebook ? (
@@ -105,20 +122,16 @@ export default function Home() {
         ) : (
           <div className="news-feature">
             <div className="news-feature-main">
-              {featured ? (
-                <NewsCard item={featured} variant="featured" />
-              ) : (
-                <NewsCard item={news[0]} variant="featured" />
-              )}
+              {featured ? <FeedNewsCard item={featured} variant="featured" /> : null}
             </div>
             <div className="news-feature-side">
               {secondary.map((item) => (
-                <NewsCard key={item.id} item={item} />
+                <FeedNewsCard key={item.key} item={item} />
               ))}
               {compact.length > 0 ? (
                 <ul className="news-compact">
                   {compact.map((item) => (
-                    <NewsCard key={item.id} item={item} variant="compact" />
+                    <FeedNewsCard key={item.key} item={item} variant="compact" />
                   ))}
                 </ul>
               ) : null}
@@ -126,6 +139,23 @@ export default function Home() {
           </div>
         )}
       </Section>
+
+      {worldItems.length > 0 ? (
+        <Section
+          title={t.newsFeedGroups.world}
+          action={
+            <Link className="section-link" to="/news">
+              {t.home.newsLink}
+            </Link>
+          }
+        >
+          <div className="news-grid">
+            {worldItems.map((item) => (
+              <FeedNewsCard key={item.key} item={item} />
+            ))}
+          </div>
+        </Section>
+      ) : null}
 
       <Section
         title={t.home.upcomingTitle}

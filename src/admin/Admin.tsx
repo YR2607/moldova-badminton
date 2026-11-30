@@ -8,6 +8,7 @@ import AboutTab from './AboutTab'
 import { clearAdminAuth, getAdminAuth, hasAdminSession, setAdminAuth } from './auth'
 import CompetitionsTab from './CompetitionsTab'
 import ContactTab from './ContactTab'
+import ExternalTab from './ExternalTab'
 import NewsTab from './NewsTab'
 import TeamTab from './TeamTab'
 
@@ -16,6 +17,7 @@ const TABS = [
   { id: 'contact', label: 'Контакт' },
   { id: 'documents', label: 'Документы' },
   { id: 'news', label: 'Новости' },
+  { id: 'external', label: 'Внешние источники' },
   { id: 'clubs', label: 'Клубы' },
   { id: 'competitions', label: 'Соревнования' },
   { id: 'team', label: 'Сборная' },
@@ -141,6 +143,7 @@ export default function Admin() {
           {tab === 'contact' ? <ContactTab site={site} onSave={persist} /> : null}
           {tab === 'documents' ? <DocumentsTab site={site} onSave={persist} /> : null}
           {tab === 'news' ? <NewsTab site={site} password={password} onSave={persist} /> : null}
+          {tab === 'external' ? <ExternalTab site={site} onSave={persist} /> : null}
           {tab === 'clubs' ? <ClubsTab site={site} onSave={persist} /> : null}
           {tab === 'competitions' ? (
             <CompetitionsTab site={site} password={password} onSave={persist} />
