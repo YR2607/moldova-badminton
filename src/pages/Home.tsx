@@ -71,7 +71,9 @@ export default function Home() {
             </div>
           </div>
           <div className="hero-art" aria-hidden="true">
-            <img src="/federation-mark.png" alt="" width={380} height={380} />
+            <div className="hero-emblem">
+              <img src="/federation-mark-hi.png" alt="" width={1024} height={675} />
+            </div>
           </div>
         </div>
         <div className="hero-stripes" aria-hidden="true">

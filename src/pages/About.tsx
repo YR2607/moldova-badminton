@@ -29,7 +29,7 @@ export default function About() {
         crumbs={[{ label: t.nav.about }]}
       />
 
-      <div className="page-body">
+      <div className="page-body page-body-wide">
         <div className="prose">
           {intro.map((paragraph) => (
             <p key={paragraph.slice(0, 48)}>{paragraph}</p>

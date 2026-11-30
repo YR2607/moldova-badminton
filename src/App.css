@@ -387,10 +387,22 @@
   justify-content: center;
 }
 
-.hero-art img {
-  width: min(100%, 22rem);
+.hero-emblem {
+  width: min(100%, 21rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--white);
+  display: grid;
+  place-items: center;
+  padding: 9%;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.35),
+    0 24px 60px rgb(0 0 0 / 0.4);
+}
+
+.hero-emblem img {
+  width: 100%;
   height: auto;
-  filter: drop-shadow(0 18px 40px rgb(0 0 0 / 0.45));
 }
 
 @media (min-width: 860px) {
@@ -1169,8 +1181,6 @@
 }
 
 .page-shell-inner {
-  max-width: var(--max);
-  margin: 0 auto;
   width: 100%;
 }
 
@@ -1262,12 +1272,13 @@
 .page-body {
   display: grid;
   gap: 1.5rem;
-  max-width: 44rem;
-  padding-top: clamp(1.5rem, 4vh, 2.25rem);
+  max-width: 52rem;
+  margin-inline: auto;
+  padding: clamp(1.5rem, 4vh, 2.25rem) var(--pad-x) 0;
 }
 
 .page-body-wide {
-  max-width: none;
+  max-width: var(--max);
 }
 
 .article-body {
