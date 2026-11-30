@@ -161,13 +161,10 @@ export type Messages = {
     kicker: string
     listTitle: string
     listLede: string
-    notice: string
     back: string
-    source: string
     emptyTitle: string
     emptyBody: string
     openFacebook: string
-    onFacebook: string
     sourceLink: string
     filterAll: string
     related: string
@@ -419,15 +416,11 @@ const ro: Messages = {
     kicker: 'Știri',
     listTitle: 'Flux',
     listLede: 'Știrile federației, clubul Altius și badmintonul mondial — într-un singur flux.',
-    notice:
-      'Până la un canal nou, arhiva se completează din facebook.com/mbf.md. Importul automat nu este disponibil fără acces de administrator.',
     back: '← Toate știrile',
-    source: 'Facebook',
     emptyTitle: 'Arhiva este încă goală',
     emptyBody:
       'Deschideți pagina Facebook și trimiteți textul sau capturile postărilor. Le publicăm aici cu link către original.',
     openFacebook: 'Deschide pagina Facebook',
-    onFacebook: 'Vezi pe Facebook',
     sourceLink: 'Sursa',
     filterAll: 'Toate',
     related: 'Alte știri',
@@ -687,15 +680,11 @@ const ru: Messages = {
     kicker: 'Новости',
     listTitle: 'Лента',
     listLede: 'Публичные посты со страницы Facebook федерации, в оформлении сайта.',
-    notice:
-      'Пока нет нового канала, архив заполняется с facebook.com/mbf.md. Автоимпорт недоступен без прав администратора.',
     back: '← Все новости',
-    source: 'Facebook',
     emptyTitle: 'Архив пока пуст',
     emptyBody:
       'Откройте страницу Facebook и пришлите текст или скриншоты постов. Опубликуем их здесь со ссылкой на оригинал.',
     openFacebook: 'Открыть страницу Facebook',
-    onFacebook: 'Смотреть в Facebook',
     sourceLink: 'Источник',
     filterAll: 'Все',
     related: 'Другие новости',
@@ -954,15 +943,11 @@ const en: Messages = {
     kicker: 'News',
     listTitle: 'Feed',
     listLede: 'Federation news, Altius club and world badminton — in one feed.',
-    notice:
-      'Until a new channel exists, the archive is filled from facebook.com/mbf.md. Automatic import is unavailable without administrator access.',
     back: '← All news',
-    source: 'Facebook',
     emptyTitle: 'The archive is empty for now',
     emptyBody:
       'Open the Facebook page and send us post text or screenshots. We publish them here with a link to the original.',
     openFacebook: 'Open the Facebook page',
-    onFacebook: 'View on Facebook',
     sourceLink: 'Source',
     filterAll: 'All',
     related: 'More news',
