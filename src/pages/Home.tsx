@@ -55,10 +55,12 @@ export default function Home() {
     mergedNews.filter((item) => item.key !== featured?.key),
     settings.maxHomeItems,
   )
-  const secondary = mixed.slice(0, featured ? 2 : 3)
-  const compact = mixed.slice(featured ? 2 : 3, featured ? 5 : 6)
+  const rail = mixed.slice(0, 6)
+  const shownKeys = new Set([featured, ...rail].filter(Boolean).map((item) => item!.key))
   const worldItems = settings.showOnHome
-    ? mergedNews.filter((item) => item.category === 'world').slice(0, 3)
+    ? mergedNews
+        .filter((item) => item.category === 'world' && !shownKeys.has(item.key))
+        .slice(0, 3)
     : []
   const upcoming = upcomingTournaments(site.tournaments).slice(0, 3)
   const results = site.tournaments.filter((row) => row.resultsHref).slice(0, 4)
@@ -125,16 +127,9 @@ export default function Home() {
               {featured ? <FeedNewsCard item={featured} variant="featured" /> : null}
             </div>
             <div className="news-feature-side">
-              {secondary.map((item) => (
-                <FeedNewsCard key={item.key} item={item} />
+              {rail.map((item) => (
+                <FeedNewsCard key={item.key} item={item} variant="row" />
               ))}
-              {compact.length > 0 ? (
-                <ul className="news-compact">
-                  {compact.map((item) => (
-                    <FeedNewsCard key={item.key} item={item} variant="compact" />
-                  ))}
-                </ul>
-              ) : null}
             </div>
           </div>
         )}

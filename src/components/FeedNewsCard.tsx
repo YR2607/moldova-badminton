@@ -6,7 +6,7 @@ import { useI18n } from '../i18n/useI18n'
 
 type Props = {
   item: FeedItem
-  variant?: 'standard' | 'featured' | 'compact'
+  variant?: 'standard' | 'featured' | 'compact' | 'row'
 }
 
 export default function FeedNewsCard({ item, variant = 'standard' }: Props) {
@@ -35,7 +35,7 @@ export default function FeedNewsCard({ item, variant = 'standard' }: Props) {
           <time dateTime={dateIso}>{formatPostDate(dateIso, locale)}</time>
         </div>
         <h3>{item.title}</h3>
-        {variant !== 'compact' && item.excerpt ? <p>{item.excerpt}</p> : null}
+        {variant !== 'compact' && variant !== 'row' && item.excerpt ? <p>{item.excerpt}</p> : null}
         <span className="news-card-more">
           {item.externalUrl ? t.news.openOriginal : t.common.readMore}
         </span>
