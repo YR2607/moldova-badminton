@@ -4,6 +4,7 @@ import { useI18n } from '../i18n/useI18n'
 const LABELS: Record<Locale, string> = {
   ro: 'RO',
   ru: 'RU',
+  en: 'EN',
 }
 
 export default function LangSwitch() {

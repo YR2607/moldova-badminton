@@ -1,3 +1,4 @@
+import type { NewsCategory } from '../data/site'
 import type { Locale } from './locale'
 
 export type MembershipStep = {
@@ -25,6 +26,7 @@ export type Messages = {
     openMenu: string
     closeMenu: string
     langSwitch: string
+    breadcrumbs: string
   }
   nav: {
     home: string
@@ -43,6 +45,8 @@ export type Messages = {
     federation: string
     sections: string
     partners: string
+    international: string
+    social: string
     blurb: string
     partnersNote: string
     noc: string
@@ -54,13 +58,23 @@ export type Messages = {
     photoLater: string
     membership: string
     foundedNote: string
+    readMore: string
+    details: string
   }
+  status: {
+    upcoming: string
+    ongoing: string
+    completed: string
+  }
+  newsCategories: Record<NewsCategory, string>
   home: {
     headline: string
     headlineEm: string
     lede: string
+    heroBadge: string
     ctaContact: string
     ctaCalendar: string
+    ctaTeam: string
     upcomingTitle: string
     upcomingDesc: string
     upcomingLink: string
@@ -73,6 +87,19 @@ export type Messages = {
     memberDesc: string
     stepLabel: string
     clubsLink: string
+    teamTitle: string
+    teamDesc: string
+    teamLink: string
+    resultsTitle: string
+    resultsDesc: string
+    resultsLink: string
+    clubsTitle: string
+    clubsDesc: string
+    devTitle: string
+    devDesc: string
+    intlTitle: string
+    intlDesc: string
+    partnersTitle: string
   }
   about: {
     kicker: string
@@ -87,6 +114,8 @@ export type Messages = {
     docsTitle: string
     docsBodyBefore: string
     docsLink: string
+    intlTitle: string
+    contactTitle: string
   }
   documents: {
     kicker: string
@@ -123,6 +152,10 @@ export type Messages = {
     resultsNotice: string
     resultsEmptyTitle: string
     resultsEmptyBody: string
+    details: string
+    venue: string
+    pastTitle: string
+    pastLink: string
   }
   news: {
     kicker: string
@@ -136,6 +169,9 @@ export type Messages = {
     openFacebook: string
     onFacebook: string
     sourceLink: string
+    filterAll: string
+    related: string
+    publishedAt: string
   }
   clubs: {
     kicker: string
@@ -143,6 +179,10 @@ export type Messages = {
     lede: string
     emptyTitle: string
     emptyBody: string
+    cityLabel: string
+    hallLabel: string
+    contactLabel: string
+    allCities: string
   }
   team: {
     kicker: string
@@ -154,6 +194,7 @@ export type Messages = {
     rank: string
     coach: string
     club: string
+    membersLabel: string
     categories: {
       u13: string
       u15: string
@@ -169,6 +210,7 @@ export type Messages = {
     phone: string
     email: string
     social: string
+    linksTitle: string
   }
   membershipSteps: MembershipStep[]
 }
@@ -193,6 +235,7 @@ const ro: Messages = {
     openMenu: 'Deschide meniul',
     closeMenu: 'Închide meniul',
     langSwitch: 'Limbă interfață',
+    breadcrumbs: 'Navigare',
   },
   nav: {
     home: 'Acasă',
@@ -211,6 +254,8 @@ const ro: Messages = {
     federation: 'Federație',
     sections: 'Secțiuni',
     partners: 'Parteneri',
+    international: 'Organizații internaționale',
+    social: 'Rețele sociale',
     blurb:
       'Moldavian Badminton Federation (MBF) — organizație națională, membră BWF și Badminton Europe.',
     partnersNote: 'Logo-urile vor apărea după acord.',
@@ -225,26 +270,57 @@ const ro: Messages = {
     membership: 'Membră Badminton World Federation (BWF) și Badminton Europe (BEC).',
     foundedNote:
       'Conform anuarelor publice BEC, federația a fost fondată în 1992 și este membră BEC din 1995 — cifrele necesită confirmarea federației.',
+    readMore: 'Citește',
+    details: 'Detalii',
+  },
+  status: {
+    upcoming: 'Urmează',
+    ongoing: 'În desfășurare',
+    completed: 'Finalizat',
+  },
+  newsCategories: {
+    federation: 'Știri din federație',
+    national: 'Competiții naționale',
+    international: 'Internațional',
+    team: 'Lot național',
+    junior: 'Juniori',
+    development: 'Dezvoltare',
+    education: 'Educație',
   },
   home: {
     headline: 'Competiții, cluburi',
     headlineEm: ' și lot național',
     lede: 'Informații oficiale pentru sportivi, cluburi și părinți din Republica Moldova.',
+    heroBadge: 'Federație oficială · membră BWF & BEC',
     ctaContact: 'Contactează federația',
     ctaCalendar: 'Calendar competiții',
+    ctaTeam: 'Lotul național',
     upcomingTitle: 'Competiții apropiate',
     upcomingDesc: 'Calendarul se va completa după aprobarea datelor oficiale de către federație.',
     upcomingLink: 'Tot calendarul',
     calendarEmptyTitle: 'Calendarul este încă gol',
     calendarEmptyBody:
       'Turneele, regulamentele și rezultatele vor apărea aici. Secțiunea este pregătită pentru publicare.',
-    newsTitle: 'Știri',
+    newsTitle: 'Ultimele știri',
     newsDesc: 'Postări publice de pe facebook.com/mbf.md.',
     newsLink: 'Toate știrile',
     memberTitle: 'Cum devii membru',
     memberDesc: 'Trei pași până la înregistrarea oficială.',
     stepLabel: 'Pas',
     clubsLink: 'Vezi cluburile',
+    teamTitle: 'Lotul național',
+    teamDesc: 'Sportivii și staff-ul care reprezintă Moldova în competițiile internaționale.',
+    teamLink: 'Tot lotul național',
+    resultsTitle: 'Rezultate',
+    resultsDesc: 'Protocoale și linkuri către rezultatele confirmate oficial.',
+    resultsLink: 'Arhiva rezultatelor',
+    clubsTitle: 'Cluburi în Moldova',
+    clubsDesc: 'Cluburi afiliate cu oraș, sală și contact pentru înscriere.',
+    devTitle: 'Dezvoltarea badmintonului',
+    devDesc: 'Activitățile federației pentru sportivi, antrenori și arbitri.',
+    intlTitle: 'Federații internaționale',
+    intlDesc: 'MBF reprezintă Moldova în structurile mondiale și continentale ale badmintonului.',
+    partnersTitle: 'Parteneri',
   },
   about: {
     kicker: 'Despre federație',
@@ -265,6 +341,8 @@ const ro: Messages = {
     docsTitle: 'Documente',
     docsBodyBefore: 'Actele oficiale — în secțiunea Documente oficiale.',
     docsLink: 'Mergi la documente',
+    intlTitle: 'Membru internațional',
+    contactTitle: 'Contact',
   },
   documents: {
     kicker: 'Federație',
@@ -306,6 +384,10 @@ const ro: Messages = {
     resultsEmptyTitle: 'Nu există încă rezultate',
     resultsEmptyBody:
       'După încheierea turneelor aici vor apărea linkuri către protocoale și tabele rezumative.',
+    details: 'Detalii turneu',
+    venue: 'Locație',
+    pastTitle: 'Competiții trecute',
+    pastLink: 'Arhiva',
   },
   news: {
     kicker: 'Știri',
@@ -321,6 +403,9 @@ const ro: Messages = {
     openFacebook: 'Deschide pagina Facebook',
     onFacebook: 'Vezi pe Facebook',
     sourceLink: 'Sursa',
+    filterAll: 'Toate',
+    related: 'Alte știri',
+    publishedAt: 'Publicat',
   },
   clubs: {
     kicker: 'Cluburi',
@@ -329,6 +414,10 @@ const ro: Messages = {
     emptyTitle: 'Lista cluburilor este încă goală',
     emptyBody:
       'Structura e gata: denumire, oraș, sală și contact. Datele vor apărea după publicarea oficială.',
+    cityLabel: 'Oraș',
+    hallLabel: 'Sală',
+    contactLabel: 'Contact',
+    allCities: 'Toate orașele',
   },
   team: {
     kicker: 'Lot național',
@@ -342,6 +431,7 @@ const ro: Messages = {
     rank: 'Clasificare',
     coach: 'Antrenor',
     club: 'Club',
+    membersLabel: 'sportivi',
     categories: {
       u13: 'U13',
       u15: 'U15',
@@ -357,6 +447,7 @@ const ro: Messages = {
     phone: 'Telefon',
     email: 'E-mail',
     social: 'Rețele',
+    linksTitle: 'Linkuri utile',
   },
   membershipSteps: [
     {
@@ -397,6 +488,7 @@ const ru: Messages = {
     openMenu: 'Открыть меню',
     closeMenu: 'Закрыть меню',
     langSwitch: 'Язык интерфейса',
+    breadcrumbs: 'Навигация',
   },
   nav: {
     home: 'Главная',
@@ -415,6 +507,8 @@ const ru: Messages = {
     federation: 'Федерация',
     sections: 'Разделы',
     partners: 'Партнёры',
+    international: 'Международные организации',
+    social: 'Соцсети',
     blurb:
       'Moldavian Badminton Federation (MBF) — национальная организация, член BWF и Badminton Europe.',
     partnersNote: 'Логотипы появятся после согласования.',
@@ -429,26 +523,57 @@ const ru: Messages = {
     membership: 'Член Badminton World Federation (BWF) и Badminton Europe (BEC).',
     foundedNote:
       'По публичным справочникам BEC федерация основана в 1992 году и входит в BEC с 1995 года — цифры требуют подтверждения федерацией.',
+    readMore: 'Читать',
+    details: 'Подробнее',
+  },
+  status: {
+    upcoming: 'Предстоит',
+    ongoing: 'Идёт сейчас',
+    completed: 'Завершено',
+  },
+  newsCategories: {
+    federation: 'Новости федерации',
+    national: 'Национальные соревнования',
+    international: 'Международные',
+    team: 'Сборная',
+    junior: 'Юниоры',
+    development: 'Развитие',
+    education: 'Образование',
   },
   home: {
     headline: 'Соревнования, клубы',
     headlineEm: ' и сборная',
     lede: 'Официальная информация для спортсменов, клубов и родителей в Республике Молдова.',
+    heroBadge: 'Официальная федерация · член BWF & BEC',
     ctaContact: 'Связаться с федерацией',
     ctaCalendar: 'Календарь соревнований',
+    ctaTeam: 'Национальная сборная',
     upcomingTitle: 'Ближайшие соревнования',
     upcomingDesc: 'Календарь заполнится после утверждения официальных дат федерацией.',
     upcomingLink: 'Весь календарь',
     calendarEmptyTitle: 'Календарь пока пуст',
     calendarEmptyBody:
       'Турниры, регламенты и результаты появятся здесь. Раздел уже готов к публикации.',
-    newsTitle: 'Новости',
+    newsTitle: 'Последние новости',
     newsDesc: 'Публичные посты с facebook.com/mbf.md.',
     newsLink: 'Все новости',
     memberTitle: 'Как стать членом',
     memberDesc: 'Три шага до официальной регистрации.',
     stepLabel: 'Шаг',
     clubsLink: 'Смотреть клубы',
+    teamTitle: 'Национальная сборная',
+    teamDesc: 'Спортсмены и тренерский штаб, представляющие Молдову на международной арене.',
+    teamLink: 'Вся сборная',
+    resultsTitle: 'Результаты',
+    resultsDesc: 'Протоколы и ссылки на официально подтверждённые итоги.',
+    resultsLink: 'Архив результатов',
+    clubsTitle: 'Клубы Молдовы',
+    clubsDesc: 'Аффилиированные клубы с городом, залом и контактом для записи.',
+    devTitle: 'Развитие бадминтона',
+    devDesc: 'Деятельность федерации для спортсменов, тренеров и судей.',
+    intlTitle: 'Международные федерации',
+    intlDesc: 'MBF представляет Молдову в мировых и континентальных структурах бадминтона.',
+    partnersTitle: 'Партнёры',
   },
   about: {
     kicker: 'О федерации',
@@ -469,6 +594,8 @@ const ru: Messages = {
     docsTitle: 'Документы',
     docsBodyBefore: 'Официальные акты — в разделе «Официальные документы».',
     docsLink: 'Перейти к документам',
+    intlTitle: 'Международное членство',
+    contactTitle: 'Контакты',
   },
   documents: {
     kicker: 'Федерация',
@@ -510,6 +637,10 @@ const ru: Messages = {
     resultsEmptyTitle: 'Результатов пока нет',
     resultsEmptyBody:
       'После завершения турниров здесь появятся ссылки на протоколы и сводные таблицы.',
+    details: 'Подробнее о турнире',
+    venue: 'Площадка',
+    pastTitle: 'Прошедшие соревнования',
+    pastLink: 'Архив',
   },
   news: {
     kicker: 'Новости',
@@ -525,6 +656,9 @@ const ru: Messages = {
     openFacebook: 'Открыть страницу Facebook',
     onFacebook: 'Смотреть в Facebook',
     sourceLink: 'Источник',
+    filterAll: 'Все',
+    related: 'Другие новости',
+    publishedAt: 'Опубликовано',
   },
   clubs: {
     kicker: 'Клубы',
@@ -533,6 +667,10 @@ const ru: Messages = {
     emptyTitle: 'Список клубов пока пуст',
     emptyBody:
       'Структура готова: название, город, зал и контакт. Данные появятся после официальной публикации.',
+    cityLabel: 'Город',
+    hallLabel: 'Зал',
+    contactLabel: 'Контакт',
+    allCities: 'Все города',
   },
   team: {
     kicker: 'Сборная',
@@ -545,6 +683,7 @@ const ru: Messages = {
     rank: 'Разряд',
     coach: 'Тренер',
     club: 'Клуб',
+    membersLabel: 'спортсменов',
     categories: {
       u13: 'U13',
       u15: 'U15',
@@ -560,6 +699,7 @@ const ru: Messages = {
     phone: 'Телефон',
     email: 'Почта',
     social: 'Соцсети',
+    linksTitle: 'Полезные ссылки',
   },
   membershipSteps: [
     {
@@ -580,4 +720,256 @@ const ru: Messages = {
   ],
 }
 
-export const messages: Record<Locale, Messages> = { ro, ru }
+const en: Messages = {
+  meta: {
+    title: 'Moldavian Badminton Federation',
+    description:
+      'Moldavian Badminton Federation — official website. Competitions, clubs, national team.',
+  },
+  brand: {
+    line1: 'Moldavian Badminton',
+    line2: 'Federation',
+    full: 'Moldavian Badminton Federation',
+    abbr: 'MBF',
+  },
+  a11y: {
+    skip: 'Skip to content',
+    mainNav: 'Main navigation',
+    mobileNav: 'Mobile menu',
+    partners: 'Partner logo slots',
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
+    langSwitch: 'Interface language',
+    breadcrumbs: 'Breadcrumb',
+  },
+  nav: {
+    home: 'Home',
+    about: 'Federation',
+    competitions: 'Competitions',
+    news: 'News',
+    clubs: 'Clubs',
+    team: 'National team',
+    contact: 'Contact',
+    documents: 'Official documents',
+    calendar: 'Calendar',
+    rules: 'Regulations',
+    results: 'Results',
+  },
+  footer: {
+    federation: 'Federation',
+    sections: 'Sections',
+    partners: 'Partners',
+    international: 'International organisations',
+    social: 'Social media',
+    blurb:
+      'Moldavian Badminton Federation (MBF) — the national governing body, member of BWF and Badminton Europe.',
+    partnersNote: 'Logos will appear once agreed.',
+    noc: 'NOC',
+    dataNote: 'Official data is published by the federation.',
+  },
+  common: {
+    waitingNote:
+      'Official data (calendar, clubs, leadership) will appear once published by the federation.',
+    draftChip: 'Structure',
+    photoLater: 'Image',
+    membership: 'Member of Badminton World Federation (BWF) and Badminton Europe (BEC).',
+    foundedNote:
+      'According to public BEC yearbooks, the federation was founded in 1992 and joined BEC in 1995 — the figures require federation confirmation.',
+    readMore: 'Read more',
+    details: 'Details',
+  },
+  status: {
+    upcoming: 'Upcoming',
+    ongoing: 'Ongoing',
+    completed: 'Completed',
+  },
+  newsCategories: {
+    federation: 'Federation news',
+    national: 'National competitions',
+    international: 'International',
+    team: 'National team',
+    junior: 'Junior badminton',
+    development: 'Development',
+    education: 'Education',
+  },
+  home: {
+    headline: 'Competitions, clubs',
+    headlineEm: ' and the national team',
+    lede: 'Official information for athletes, clubs and parents in the Republic of Moldova.',
+    heroBadge: 'Official federation · BWF & BEC member',
+    ctaContact: 'Contact the federation',
+    ctaCalendar: 'Competition calendar',
+    ctaTeam: 'National team',
+    upcomingTitle: 'Upcoming competitions',
+    upcomingDesc: 'The calendar will fill in once official dates are approved by the federation.',
+    upcomingLink: 'Full calendar',
+    calendarEmptyTitle: 'The calendar is empty for now',
+    calendarEmptyBody:
+      'Tournaments, regulations and results will appear here. The section is ready for publication.',
+    newsTitle: 'Latest news',
+    newsDesc: 'Public posts from facebook.com/mbf.md.',
+    newsLink: 'All news',
+    memberTitle: 'How to become a member',
+    memberDesc: 'Three steps to official registration.',
+    stepLabel: 'Step',
+    clubsLink: 'See clubs',
+    teamTitle: 'National team',
+    teamDesc: 'The athletes and staff representing Moldova in international competition.',
+    teamLink: 'Full national team',
+    resultsTitle: 'Results',
+    resultsDesc: 'Protocols and links to officially confirmed results.',
+    resultsLink: 'Results archive',
+    clubsTitle: 'Clubs in Moldova',
+    clubsDesc: 'Affiliated clubs with city, hall and registration contact.',
+    devTitle: 'Badminton development',
+    devDesc: 'Federation activities for athletes, coaches and referees.',
+    intlTitle: 'International federations',
+    intlDesc: 'MBF represents Moldova in the world and continental badminton structures.',
+    partnersTitle: 'Partners',
+  },
+  about: {
+    kicker: 'About the federation',
+    title: 'Who we are',
+    lede: 'Moldavian Badminton Federation — the national organisation developing badminton in the country.',
+    notice: 'The wording on this page is a working draft.',
+    p1: 'We unite clubs and athletes, run national competitions and represent Moldova in international structures.',
+    activitiesTitle: 'What we do',
+    activities: [
+      'National tournament calendar and age categories',
+      'Support for clubs and grassroots badminton',
+      'Links with BWF / Badminton Europe and partners',
+      'Information for athletes, coaches and referees',
+    ],
+    leadershipTitle: 'Leadership',
+    leadershipBody:
+      'Officials’ names and roles will appear after federation confirmation. We do not publish leadership without written consent.',
+    docsTitle: 'Documents',
+    docsBodyBefore: 'Official acts are in the Official documents section.',
+    docsLink: 'Go to documents',
+    intlTitle: 'International membership',
+    contactTitle: 'Contact',
+  },
+  documents: {
+    kicker: 'Federation',
+    title: 'Official documents',
+    lede: 'Acts from the legis.md registry and other public federation documents.',
+    open: 'Open',
+  },
+  competitions: {
+    kicker: 'Competitions',
+    calendarTitle: 'Calendar',
+    calendarLede:
+      'National tournaments with a full cycle: regulations, event page and results — as they are published.',
+    rulesTitle: 'Regulations',
+    rulesLede: 'Tournament regulations and provisions for download.',
+    resultsTitle: 'Results',
+    resultsLede: 'National competition results and links to official protocols.',
+    subnavLabel: 'Competitions section',
+    calendarNotice:
+      'Tournament dates and names are not invented. The table is ready for the official calendar.',
+    emptyTitle: 'No tournaments published',
+    emptyBody:
+      'When the federation approves the season, a table with dates, venues and links to regulations and results will appear here.',
+    tableCaption: 'Competition calendar',
+    colName: 'Competition',
+    colDates: 'Dates',
+    colPlace: 'Venue',
+    colRules: 'Regulations',
+    colResults: 'Results',
+    register: 'Register',
+    contacts: 'Contact',
+    back: '← Calendar',
+    rulesNotice: 'Files will appear together with the official season calendar.',
+    rulesEmptyTitle: 'Regulations are not published yet',
+    rulesEmptyBody:
+      'Tournament regulation PDFs and general organisation rules will be posted here.',
+    generalRules: 'General regulations',
+    tournamentRules: 'Tournament regulations',
+    resultsNotice: 'Results are published only after official confirmation.',
+    resultsEmptyTitle: 'No results yet',
+    resultsEmptyBody:
+      'After tournaments finish, links to protocols and summary tables will appear here.',
+    details: 'Tournament details',
+    venue: 'Venue',
+    pastTitle: 'Past competitions',
+    pastLink: 'Archive',
+  },
+  news: {
+    kicker: 'News',
+    listTitle: 'Feed',
+    listLede: 'Public posts from the federation’s Facebook page, styled for the website.',
+    notice:
+      'Until a new channel exists, the archive is filled from facebook.com/mbf.md. Automatic import is unavailable without administrator access.',
+    back: '← All news',
+    source: 'Facebook',
+    emptyTitle: 'The archive is empty for now',
+    emptyBody:
+      'Open the Facebook page and send us post text or screenshots. We publish them here with a link to the original.',
+    openFacebook: 'Open the Facebook page',
+    onFacebook: 'View on Facebook',
+    sourceLink: 'Source',
+    filterAll: 'All',
+    related: 'More news',
+    publishedAt: 'Published',
+  },
+  clubs: {
+    kicker: 'Clubs',
+    title: 'Where to play',
+    lede: 'Affiliated clubs with city, hall and contact — once the federation list arrives.',
+    emptyTitle: 'The club list is empty for now',
+    emptyBody:
+      'The structure is ready: name, city, hall and contact. Data will appear after official publication.',
+    cityLabel: 'City',
+    hallLabel: 'Hall',
+    contactLabel: 'Contact',
+    allCities: 'All cities',
+  },
+  team: {
+    kicker: 'National team',
+    title: 'National team',
+    lede: 'Roster, technical staff and selection criteria — in the official federation publication.',
+    intro: 'The national team roster is published only after official federation approval.',
+    emptyTitle: 'Roster not published',
+    emptyBody:
+      'We do not list athlete and coach names yet. The section is reserved for age groups and selection criteria.',
+    rank: 'Rank',
+    coach: 'Coach',
+    club: 'Club',
+    membersLabel: 'athletes',
+    categories: {
+      u13: 'U13',
+      u15: 'U15',
+      u17: 'U17',
+      senior: 'Senior',
+    },
+  },
+  contact: {
+    kicker: 'Contact',
+    title: 'Contact the federation',
+    lede: 'The federation’s contact person.',
+    name: 'Name',
+    phone: 'Phone',
+    email: 'E-mail',
+    social: 'Social',
+    linksTitle: 'Useful links',
+  },
+  membershipSteps: [
+    {
+      n: '01',
+      title: 'Contact the federation or a club',
+      text: 'Check the current membership order and age categories with the federation or an affiliated club.',
+    },
+    {
+      n: '02',
+      title: 'Complete the paperwork',
+      text: 'Once standard forms are published on the site, applications and fees will follow the official regulations.',
+    },
+    {
+      n: '03',
+      title: 'Get registered',
+      text: 'Member registration status and competition eligibility are confirmed by the federation.',
+    },
+  ],
+}
+
+export const messages: Record<Locale, Messages> = { ro, ru, en }

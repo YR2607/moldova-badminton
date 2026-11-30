@@ -1,4 +1,14 @@
-export type Localized = { ro: string; ru: string }
+export type Localized = { ro: string; ru: string; en?: string }
+
+export function pickLocalized(field: Localized | undefined | null, locale: string): string {
+  if (!field) return ''
+  const direct = field[locale as keyof Localized]
+  return direct || field.ro || field.ru || field.en || ''
+}
+
+export function localized(field: Localized | undefined | null): Localized {
+  return { ro: field?.ro ?? '', ru: field?.ru ?? '', en: field?.en ?? '' }
+}
 
 export type ContactPerson = {
   id: string
@@ -29,6 +39,28 @@ export type SiteDocument = {
 
 export type NewsStatus = 'draft' | 'published'
 
+export const NEWS_CATEGORIES = [
+  'federation',
+  'national',
+  'international',
+  'team',
+  'junior',
+  'development',
+  'education',
+] as const
+
+export type NewsCategory = (typeof NEWS_CATEGORIES)[number]
+
+export function isNewsCategory(value: string): value is NewsCategory {
+  return (NEWS_CATEGORIES as readonly string[]).includes(value)
+}
+
+export type SiteNewsTranslation = {
+  title: string
+  excerpt: string
+  body: string
+}
+
 export type SiteNews = {
   id: string
   slug: string
@@ -38,8 +70,23 @@ export type SiteNews = {
   excerpt: string
   body: string
   image?: string
+  imageAlt?: string
   sourceUrl?: string
   category?: string
+  featured?: boolean
+  pinned?: boolean
+  seoTitle?: string
+  seoDesc?: string
+  translations?: Partial<Record<'ro' | 'ru' | 'en', SiteNewsTranslation>>
+}
+
+export function localizedNews(item: SiteNews, locale: string): SiteNewsTranslation {
+  const overlay = item.translations?.[locale as 'ro' | 'ru' | 'en']
+  return {
+    title: overlay?.title || item.title,
+    excerpt: overlay?.excerpt || item.excerpt,
+    body: overlay?.body || item.body,
+  }
 }
 
 export type SiteClub = {
@@ -199,24 +246,30 @@ export function formatPhone(phone: string) {
   return digits ? `+${digits}` : phone
 }
 
-export function formatPostDate(isoDate: string, locale: 'ro' | 'ru') {
+const DATE_TAGS: Record<string, string> = {
+  ro: 'ro-MD',
+  ru: 'ru-RU',
+  en: 'en-GB',
+}
+
+export function formatPostDate(isoDate: string, locale: string) {
   if (!isoDate) return ''
   const date = new Date(`${isoDate.slice(0, 10)}T12:00:00`)
   if (Number.isNaN(date.getTime())) return isoDate
-  return new Intl.DateTimeFormat(locale === 'ro' ? 'ro-MD' : 'ru-RU', {
+  return new Intl.DateTimeFormat(DATE_TAGS[locale] || 'ro-MD', {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
   }).format(date)
 }
 
-export function formatDateRange(start: string, end: string, locale: 'ro' | 'ru') {
+export function formatDateRange(start: string, end: string, locale: string) {
   if (!start) return formatPostDate(end, locale)
   if (!end || end === start) return formatPostDate(start, locale)
   return `${formatPostDate(start, locale)} – ${formatPostDate(end, locale)}`
 }
 
-export function tournamentDates(row: SiteTournament, locale: 'ro' | 'ru') {
+export function tournamentDates(row: SiteTournament, locale: string) {
   return formatDateRange(row.dateStart, row.dateEnd, locale)
 }
 
@@ -244,11 +297,34 @@ export function publishedNews(news: SiteNews[]) {
   return news
     .filter((item) => item.status !== 'draft')
     .slice()
-    .sort((a, b) => b.date.localeCompare(a.date))
+    .sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)) || b.date.localeCompare(a.date))
 }
 
-export function upcomingTournaments(rows: SiteTournament[]) {
-  return rows.slice().sort((a, b) => (a.dateStart || '').localeCompare(b.dateStart || ''))
+export function featuredNews(news: SiteNews[]) {
+  return publishedNews(news).find((item) => item.featured)
+}
+
+export type TournamentStatus = 'upcoming' | 'ongoing' | 'completed'
+
+export function tournamentStatus(row: SiteTournament, today = todayIso()): TournamentStatus {
+  const start = (row.dateStart || '').slice(0, 10)
+  const end = (row.dateEnd || row.dateStart || '').slice(0, 10)
+  if (!start) return 'upcoming'
+  if (end && end < today) return 'completed'
+  if (start > today) return 'upcoming'
+  return 'ongoing'
+}
+
+export function upcomingTournaments(rows: SiteTournament[], today = todayIso()) {
+  return rows
+    .filter((row) => tournamentStatus(row, today) !== 'completed')
+    .sort((a, b) => (a.dateStart || '').localeCompare(b.dateStart || ''))
+}
+
+export function pastTournaments(rows: SiteTournament[], today = todayIso()) {
+  return rows
+    .filter((row) => tournamentStatus(row, today) === 'completed')
+    .sort((a, b) => (b.dateStart || '').localeCompare(a.dateStart || ''))
 }
 
 export function isTeamCategory(value: string): value is TeamCategory {
@@ -310,12 +386,23 @@ function asLocalized(value: unknown, fallback: Localized = emptyLocalized()): Lo
     return {
       ro: asString(item.ro) || fallback.ro,
       ru: asString(item.ru) || fallback.ru,
+      en: asString(item.en) || fallback.en,
     }
   }
   if (typeof value === 'string' && value) {
     return { ro: value, ru: value }
   }
   return { ...fallback }
+}
+
+function asTranslation(value: unknown): SiteNewsTranslation | undefined {
+  if (!value || typeof value !== 'object') return undefined
+  const item = value as LooseRecord
+  const title = asString(item.title)
+  const excerpt = asString(item.excerpt)
+  const body = asString(item.body)
+  if (!title && !excerpt && !body) return undefined
+  return { title, excerpt, body }
 }
 
 export function normalizeSite(raw: unknown): SiteData {
@@ -396,6 +483,14 @@ export function normalizeSite(raw: unknown): SiteData {
     news: asArray(data.news).map((entry) => {
       const item = (entry && typeof entry === 'object' ? entry : {}) as LooseRecord
       const title = asString(item.title)
+      const translationsRaw = (item.translations && typeof item.translations === 'object'
+        ? item.translations
+        : {}) as LooseRecord
+      const translations: SiteNews['translations'] = {}
+      for (const code of ['ro', 'ru', 'en'] as const) {
+        const translation = asTranslation(translationsRaw[code])
+        if (translation) translations[code] = translation
+      }
       return {
         id: asString(item.id) || newId(),
         slug: asString(item.slug) || slugify(title) || asString(item.id),
@@ -405,8 +500,14 @@ export function normalizeSite(raw: unknown): SiteData {
         excerpt: asString(item.excerpt),
         body: asString(item.body),
         image: asString(item.image) || undefined,
+        imageAlt: asString(item.imageAlt) || undefined,
         sourceUrl: asString(item.sourceUrl) || asString(item.facebookUrl) || undefined,
         category: asString(item.category) || undefined,
+        featured: item.featured === true || undefined,
+        pinned: item.pinned === true || undefined,
+        seoTitle: asString(item.seoTitle) || undefined,
+        seoDesc: asString(item.seoDesc) || undefined,
+        translations: Object.keys(translations).length > 0 ? translations : undefined,
       }
     }),
     clubs: asArray(data.clubs) as SiteClub[],

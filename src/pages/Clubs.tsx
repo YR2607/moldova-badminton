@@ -1,31 +1,64 @@
+import { useMemo, useState } from 'react'
+import ClubCard from '../components/ClubCard'
 import EmptyState from '../components/EmptyState'
-import PageHeader from '../components/PageHeader'
+import PageHero from '../components/PageHero'
 import PageShell from '../components/PageShell'
 import { useSite } from '../content/useSite'
 import { useI18n } from '../i18n/useI18n'
+import { usePageMeta } from '../seo'
 
 export default function Clubs() {
   const { t } = useI18n()
   const { site } = useSite()
+  const [city, setCity] = useState('')
+  usePageMeta({ title: t.clubs.title, description: t.clubs.lede })
+
+  const cities = useMemo(
+    () => [...new Set(site.clubs.map((club) => club.city).filter(Boolean))].sort(),
+    [site.clubs],
+  )
+  const clubs = city ? site.clubs.filter((club) => club.city === city) : site.clubs
 
   return (
     <PageShell>
-      <PageHeader kicker={t.clubs.kicker} title={t.clubs.title} lede={t.clubs.lede} />
+      <PageHero
+        kicker={t.clubs.kicker}
+        title={t.clubs.title}
+        lede={t.clubs.lede}
+        crumbs={[{ label: t.nav.clubs }]}
+      />
 
       <div className="page-body page-body-wide">
-        {site.clubs.length === 0 ? (
+        {cities.length > 1 ? (
+          <div className="filters" role="group" aria-label={t.clubs.cityLabel}>
+            <button
+              type="button"
+              className={city === '' ? 'active' : undefined}
+              onClick={() => setCity('')}
+            >
+              {t.clubs.allCities}
+            </button>
+            {cities.map((name) => (
+              <button
+                key={name}
+                type="button"
+                className={city === name ? 'active' : undefined}
+                onClick={() => setCity(name)}
+              >
+                {name}
+              </button>
+            ))}
+          </div>
+        ) : null}
+
+        {clubs.length === 0 ? (
           <EmptyState title={t.clubs.emptyTitle}>{t.clubs.emptyBody}</EmptyState>
         ) : (
-          <ul className="club-list">
-            {site.clubs.map((club) => (
-              <li key={club.id}>
-                <strong>{club.name}</strong>
-                {club.city ? <span>{club.city}</span> : null}
-                {club.hall ? <span>{club.hall}</span> : null}
-                {club.contact ? <span>{club.contact}</span> : null}
-              </li>
+          <div className="club-grid">
+            {clubs.map((club) => (
+              <ClubCard key={club.id} club={club} />
             ))}
-          </ul>
+          </div>
         )}
       </div>
     </PageShell>

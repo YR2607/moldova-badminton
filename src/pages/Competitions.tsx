@@ -1,21 +1,32 @@
-import { Link, NavLink } from 'react-router-dom'
+import { NavLink } from 'react-router-dom'
+import CompetitionCard from '../components/CompetitionCard'
 import EmptyState from '../components/EmptyState'
-import PageHeader from '../components/PageHeader'
+import PageHero from '../components/PageHero'
 import PageShell from '../components/PageShell'
 import Subnav from '../components/Subnav'
 import { useSite } from '../content/useSite'
-import { tournamentDates, upcomingTournaments } from '../data/site'
+import { pastTournaments, tournamentDates, tournamentStatus, upcomingTournaments } from '../data/site'
 import { useI18n } from '../i18n/useI18n'
+import { usePageMeta } from '../seo'
+import StatusChip from '../components/StatusChip'
+import { Link } from 'react-router-dom'
 
 export default function Competitions() {
   const { locale, t } = useI18n()
   const { site } = useSite()
   const c = t.competitions
+  usePageMeta({ title: c.calendarTitle, description: c.calendarLede })
   const rows = upcomingTournaments(site.tournaments)
+  const past = pastTournaments(site.tournaments).slice(0, 6)
 
   return (
     <PageShell>
-      <PageHeader kicker={c.kicker} title={c.calendarTitle} lede={c.calendarLede} />
+      <PageHero
+        kicker={c.kicker}
+        title={c.calendarTitle}
+        lede={c.calendarLede}
+        crumbs={[{ label: t.nav.competitions }, { label: c.calendarTitle }]}
+      />
 
       <Subnav label={c.subnavLabel}>
         <NavLink to="/competitions" end>
@@ -29,38 +40,36 @@ export default function Competitions() {
         {rows.length === 0 ? (
           <EmptyState title={c.emptyTitle}>{c.emptyBody}</EmptyState>
         ) : (
-          <ul className="event-list">
+          <div className="comp-grid">
             {rows.map((row) => (
-              <li key={row.id}>
-                <Link to={`/competitions/${row.id}`}>
-                  {row.image ? (
-                    <img className="event-thumb" src={row.image} alt="" />
-                  ) : (
-                    <div className="media-ph" aria-hidden="true">
-                      {t.common.photoLater}
-                    </div>
-                  )}
-                  <div>
-                    <time dateTime={row.dateStart}>{tournamentDates(row, locale)}</time>
-                    <h2>{row.name}</h2>
-                    {row.place ? <p>{row.place}</p> : null}
-                    {row.description ? <p>{row.description}</p> : null}
-                  </div>
-                </Link>
-                {row.registrationHref ? (
-                  <a
-                    className="cta subtle"
-                    href={row.registrationHref}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {c.register}
-                  </a>
-                ) : null}
-              </li>
+              <CompetitionCard key={row.id} row={row} />
             ))}
-          </ul>
+          </div>
         )}
+
+        {past.length > 0 ? (
+          <section className="past-block" aria-labelledby="past-title">
+            <h2 id="past-title">{c.pastTitle}</h2>
+            <ul className="result-rows">
+              {past.map((row) => (
+                <li key={row.id}>
+                  <StatusChip status={tournamentStatus(row)} />
+                  <div>
+                    <strong>
+                      <Link to={`/competitions/${row.id}`}>{row.name}</Link>
+                    </strong>
+                    <span className="muted">{tournamentDates(row, locale)}</span>
+                  </div>
+                  {row.resultsHref ? (
+                    <a className="doc-open" href={row.resultsHref} target="_blank" rel="noreferrer" aria-label={c.colResults}>
+                      ↗
+                    </a>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
       </div>
     </PageShell>
   )

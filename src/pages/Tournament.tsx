@@ -1,10 +1,13 @@
-import { Link, Navigate, NavLink, useParams } from 'react-router-dom'
-import PageHeader from '../components/PageHeader'
+import { Navigate, NavLink, useParams } from 'react-router-dom'
+import MediaImage from '../components/MediaImage'
+import PageHero from '../components/PageHero'
 import PageShell from '../components/PageShell'
+import StatusChip from '../components/StatusChip'
 import Subnav from '../components/Subnav'
 import { useSite } from '../content/useSite'
-import { formatPhone, tournamentDates } from '../data/site'
+import { formatPhone, tournamentDates, tournamentStatus } from '../data/site'
 import { useI18n } from '../i18n/useI18n'
+import { usePageMeta } from '../seo'
 
 export default function Tournament() {
   const { id } = useParams()
@@ -12,22 +15,35 @@ export default function Tournament() {
   const { site } = useSite()
   const c = t.competitions
   const row = site.tournaments.find((item) => item.id === id)
+  usePageMeta({ title: row?.name || c.calendarTitle, description: row?.description, image: row?.image })
 
   if (!row) {
     return <Navigate to="/competitions" replace />
   }
 
+  const status = tournamentStatus(row)
+  const links = [
+    { href: row.registrationHref, label: c.register, show: status !== 'completed' },
+    { href: row.rulesHref, label: c.colRules, show: true },
+    { href: row.resultsHref, label: c.colResults, show: true },
+  ].filter((link) => link.href && link.show)
+
   return (
     <PageShell>
-      <PageHeader
+      <PageHero
         kicker={c.kicker}
         title={row.name}
-        back={
-          <Link className="section-link" to="/competitions">
-            {c.back}
-          </Link>
+        crumbs={[
+          { to: '/competitions', label: t.nav.competitions },
+          { label: row.name },
+        ]}
+        meta={
+          <>
+            <StatusChip status={status} />{' '}
+            <time dateTime={row.dateStart}>{tournamentDates(row, locale)}</time>
+            {row.place ? <span> · {row.place}</span> : null}
+          </>
         }
-        meta={<time dateTime={row.dateStart}>{tournamentDates(row, locale)}</time>}
       />
 
       <Subnav label={c.subnavLabel}>
@@ -38,10 +54,11 @@ export default function Tournament() {
         <NavLink to="/competitions/results">{t.nav.results}</NavLink>
       </Subnav>
 
-      <div className="page-body">
-        {row.image ? <img className="article-image" src={row.image} alt="" /> : null}
+      <div className="page-body article-body">
+        {row.image ? (
+          <MediaImage src={row.image} alt={row.name} ratio="wide" eager className="article-media" />
+        ) : null}
         <div className="prose">
-          {row.place ? <p>{row.place}</p> : null}
           {row.description
             ? row.description.split(/\n{2,}/).map((part) => <p key={part.slice(0, 40)}>{part}</p>)
             : null}
@@ -53,28 +70,16 @@ export default function Tournament() {
                 .join(' · ')}
             </p>
           ) : null}
-          {row.registrationHref ? (
-            <p>
-              <a href={row.registrationHref} target="_blank" rel="noreferrer">
-                {c.register}
-              </a>
-            </p>
-          ) : null}
-          {row.rulesHref ? (
-            <p>
-              <a href={row.rulesHref} target="_blank" rel="noreferrer">
-                {c.colRules}
-              </a>
-            </p>
-          ) : null}
-          {row.resultsHref ? (
-            <p>
-              <a href={row.resultsHref} target="_blank" rel="noreferrer">
-                {c.colResults}
-              </a>
-            </p>
-          ) : null}
         </div>
+        {links.length > 0 ? (
+          <div className="cta-row">
+            {links.map((link) => (
+              <a key={link.href} className="cta subtle" href={link.href} target="_blank" rel="noreferrer">
+                {link.label} ↗
+              </a>
+            ))}
+          </div>
+        ) : null}
       </div>
     </PageShell>
   )

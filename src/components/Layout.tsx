@@ -1,42 +1,40 @@
 import { useId, useState } from 'react'
 import { Link, NavLink, Outlet } from 'react-router-dom'
-import { useSite } from '../content/useSite'
 import { formatPhone, primaryPerson, primaryPhone, socialEntries } from '../data/site'
 import { useI18n } from '../i18n/useI18n'
 import LangSwitch from './LangSwitch'
+import { useSite } from '../content/useSite'
 
 const NAV_KEYS = [
-  { key: 'about', to: '/about' },
-  { key: 'documents', to: '/documents' },
-  { key: 'competitions', to: '/competitions' },
-  { key: 'news', to: '/news' },
-  { key: 'clubs', to: '/clubs' },
-  { key: 'team', to: '/team' },
-  { key: 'contact', to: '/contact' },
-] as const
+  { to: '/', key: 'home' as const },
+  { to: '/about', key: 'about' as const },
+  { to: '/competitions', key: 'competitions' as const },
+  { to: '/news', key: 'news' as const },
+  { to: '/clubs', key: 'clubs' as const },
+  { to: '/team', key: 'team' as const },
+  { to: '/documents', key: 'documents' as const },
+  { to: '/contact', key: 'contact' as const },
+]
 
-const FOOT_KEYS = [
-  { key: 'about', to: '/about' },
-  { key: 'documents', to: '/documents' },
-  { key: 'calendar', to: '/competitions' },
-  { key: 'news', to: '/news' },
-  { key: 'clubs', to: '/clubs' },
-  { key: 'team', to: '/team' },
-  { key: 'contact', to: '/contact' },
-] as const
+const FOOT_KEYS = NAV_KEYS.filter((item) => item.to !== '/')
+
+const INTL_ORGS = [
+  { key: 'bwf', label: 'Badminton World Federation', href: 'https://bwfbadminton.com' },
+  { key: 'bec', label: 'Badminton Europe', href: 'https://badmintoneurope.com' },
+]
 
 const COPYRIGHT_YEAR = new Date().getFullYear()
 
 export default function Layout() {
-  const [menuOpen, setMenuOpen] = useState(false)
-  const menuId = useId()
   const { t } = useI18n()
   const { site } = useSite()
+  const [menuOpen, setMenuOpen] = useState(false)
+  const menuId = useId()
+  const closeMenu = () => setMenuOpen(false)
+
   const person = primaryPerson(site.contact)
   const phone = primaryPhone(site.contact)
   const socials = socialEntries(site.contact.social)
-
-  const closeMenu = () => setMenuOpen(false)
 
   return (
     <div className="page">
@@ -64,6 +62,7 @@ export default function Layout() {
             <NavLink
               key={item.to}
               to={item.to}
+              end={item.to === '/'}
               className={({ isActive }) => (isActive ? 'active' : undefined)}
             >
               {t.nav[item.key]}
@@ -88,11 +87,8 @@ export default function Layout() {
 
       {menuOpen ? (
         <nav id={menuId} className="mobile-nav" aria-label={t.a11y.mobileNav}>
-          <NavLink to="/" onClick={closeMenu} end>
-            {t.nav.home}
-          </NavLink>
           {NAV_KEYS.map((item) => (
-            <NavLink key={item.to} to={item.to} onClick={closeMenu}>
+            <NavLink key={item.to} to={item.to} end={item.to === '/'} onClick={closeMenu}>
               {t.nav[item.key]}
             </NavLink>
           ))}
@@ -105,46 +101,32 @@ export default function Layout() {
 
       <footer className="foot">
         <div className="foot-grid">
-          <div>
-            <h2>{t.footer.federation}</h2>
+          <div className="foot-col foot-col-brand">
             <img
               className="foot-logo"
-              src="/federation-logo.png"
-              alt=""
-              width={160}
-              height={160}
+              src="/federation-mark.png"
+              alt={t.brand.full}
+              width={64}
+              height={64}
             />
+            <h2>{t.footer.federation}</h2>
             <p className="muted foot-blurb">{t.footer.blurb}</p>
-            <p className="muted foot-blurb">
-              {person?.name}
+            <ul className="foot-contact">
+              {person?.name ? <li>{person.name}</li> : null}
               {site.contact.email ? (
-                <>
-                  <br />
+                <li>
                   <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
-                </>
+                </li>
               ) : null}
               {phone ? (
-                <>
-                  <br />
+                <li>
                   <a href={`tel:${phone}`}>{formatPhone(phone)}</a>
-                </>
+                </li>
               ) : null}
-              {socials.length > 0 ? (
-                <>
-                  <br />
-                  {socials.map((item, index) => (
-                    <span key={item.key}>
-                      {index > 0 ? ' · ' : null}
-                      <a href={item.href} target="_blank" rel="noreferrer">
-                        {item.label}
-                      </a>
-                    </span>
-                  ))}
-                </>
-              ) : null}
-            </p>
+            </ul>
           </div>
-          <div>
+
+          <nav className="foot-col" aria-label={t.footer.sections}>
             <h2>{t.footer.sections}</h2>
             <ul className="foot-links">
               {FOOT_KEYS.map((item) => (
@@ -153,15 +135,41 @@ export default function Layout() {
                 </li>
               ))}
             </ul>
-          </div>
-          <div>
-            <h2>{t.footer.partners}</h2>
+          </nav>
+
+          <div className="foot-col">
+            <h2>{t.footer.international}</h2>
+            <ul className="foot-links">
+              {INTL_ORGS.map((org) => (
+                <li key={org.key}>
+                  <a href={org.href} target="_blank" rel="noreferrer">
+                    {org.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
             <div className="partners" aria-label={t.a11y.partners}>
               <span className="partner-slot">BWF</span>
               <span className="partner-slot">BEC</span>
               <span className="partner-slot">{t.footer.noc}</span>
             </div>
-            <p className="muted foot-note">{t.footer.partnersNote}</p>
+          </div>
+
+          <div className="foot-col">
+            <h2>{t.footer.social}</h2>
+            {socials.length > 0 ? (
+              <ul className="foot-links">
+                {socials.map((item) => (
+                  <li key={item.key}>
+                    <a href={item.href} target="_blank" rel="noreferrer">
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="muted foot-note">{t.footer.partnersNote}</p>
+            )}
           </div>
         </div>
         <div className="foot-bottom">

@@ -1,65 +1,111 @@
 import { Link } from 'react-router-dom'
-import PageHeader from '../components/PageHeader'
+import MediaImage from '../components/MediaImage'
+import PageHero from '../components/PageHero'
 import PageShell from '../components/PageShell'
 import { useSite } from '../content/useSite'
-import { newsParagraphs } from '../data/site'
+import { newsParagraphs, pickLocalized, socialEntries } from '../data/site'
 import { useI18n } from '../i18n/useI18n'
+import { usePageMeta } from '../seo'
+
+const INTL = [
+  { abbr: 'BWF', name: 'Badminton World Federation', href: 'https://bwfbadminton.com' },
+  { abbr: 'BEC', name: 'Badminton Europe', href: 'https://badmintoneurope.com' },
+]
 
 export default function About() {
   const { locale, t } = useI18n()
   const { site } = useSite()
   const about = site.about
-  const intro = newsParagraphs(about.intro[locale] || about.intro.ro)
+  usePageMeta({ title: pickLocalized(about.title, locale), description: pickLocalized(about.lede, locale) })
+  const intro = newsParagraphs(pickLocalized(about.intro, locale) || about.intro.ro)
+  const socials = socialEntries(site.contact.social)
 
   return (
     <PageShell>
-      <PageHeader kicker={t.about.kicker} title={about.title[locale]} lede={about.lede[locale]} />
+      <PageHero
+        kicker={t.about.kicker}
+        title={pickLocalized(about.title, locale)}
+        lede={pickLocalized(about.lede, locale)}
+        crumbs={[{ label: t.nav.about }]}
+      />
 
       <div className="page-body">
         <div className="prose">
           {intro.map((paragraph) => (
             <p key={paragraph.slice(0, 48)}>{paragraph}</p>
           ))}
-
-          {about.activities.length > 0 ? (
-            <>
-              <h2>{about.activitiesTitle[locale]}</h2>
-              <ul>
-                {about.activities.map((item) => (
-                  <li key={item.id}>{item.text[locale] || item.text.ro}</li>
-                ))}
-              </ul>
-            </>
-          ) : null}
-
-          <h2>{about.leadershipTitle[locale]}</h2>
         </div>
-        {about.leadership.length === 0 ? (
-          <p className="placeholder">{t.about.leadershipBody}</p>
-        ) : (
-          <ul className="team-grid">
-            {about.leadership.map((person) => (
-              <li key={person.id}>
-                {person.photo ? (
-                  <img src={person.photo} alt="" />
-                ) : (
-                  <div className="media-ph" aria-hidden="true">
-                    {t.common.photoLater}
-                  </div>
-                )}
-                <strong>{person.name}</strong>
-                {person.role[locale] || person.role.ro ? (
-                  <span>{person.role[locale] || person.role.ro}</span>
-                ) : null}
-              </li>
+
+        {about.activities.length > 0 ? (
+          <section aria-labelledby="about-activities">
+            <h2 className="list-heading" id="about-activities">
+              {pickLocalized(about.activitiesTitle, locale)}
+            </h2>
+            <ul className="dev-list">
+              {about.activities.map((item) => (
+                <li key={item.id}>{pickLocalized(item.text, locale)}</li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+
+        <section aria-labelledby="about-intl">
+          <h2 className="list-heading" id="about-intl">
+            {t.about.intlTitle}
+          </h2>
+          <div className="intl-grid">
+            {INTL.map((org) => (
+              <a key={org.abbr} className="intl-card" href={org.href} target="_blank" rel="noreferrer">
+                <strong>{org.abbr}</strong>
+                <span>{org.name}</span>
+              </a>
             ))}
-          </ul>
-        )}
+          </div>
+        </section>
+
+        <section aria-labelledby="about-leadership">
+          <h2 className="list-heading" id="about-leadership">
+            {pickLocalized(about.leadershipTitle, locale)}
+          </h2>
+          {about.leadership.length === 0 ? (
+            <p className="placeholder">{t.about.leadershipBody}</p>
+          ) : (
+            <div className="athlete-grid">
+              {about.leadership.map((person) => (
+                <article className="athlete-card" key={person.id}>
+                  <MediaImage src={person.photo} alt={person.name} ratio="square" />
+                  <div className="athlete-card-body">
+                    <h3>{person.name}</h3>
+                    {pickLocalized(person.role, locale) ? (
+                      <ul>
+                        <li>{pickLocalized(person.role, locale)}</li>
+                      </ul>
+                    ) : null}
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+        </section>
+
         <div className="prose">
-          <h2>{t.about.docsTitle}</h2>
+          <h2 className="list-heading">{t.about.docsTitle}</h2>
           <p>
             {t.about.docsBodyBefore} <Link to="/documents">{t.about.docsLink}</Link>
           </p>
+          {socials.length > 0 ? (
+            <p>
+              {t.contact.social}:{' '}
+              {socials.map((item, index) => (
+                <span key={item.key}>
+                  {index > 0 ? ' · ' : null}
+                  <a href={item.href} target="_blank" rel="noreferrer">
+                    {item.label}
+                  </a>
+                </span>
+              ))}
+            </p>
+          ) : null}
         </div>
       </div>
     </PageShell>

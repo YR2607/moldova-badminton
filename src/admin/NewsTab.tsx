@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
-import type { SiteData, SiteNews } from '../data/site'
-import { newId, slugify, todayIso } from '../data/site'
+import type { SiteData, SiteNews, SiteNewsTranslation } from '../data/site'
+import { NEWS_CATEGORIES, isNewsCategory, newId, slugify, todayIso } from '../data/site'
 import MediaField from './MediaField'
 import RichEditor from './RichEditor'
 
@@ -9,6 +9,28 @@ type Props = {
   site: SiteData
   password: string
   onSave: (site: SiteData) => Promise<void>
+}
+
+type FormLang = 'ro' | 'ru' | 'en'
+
+const FORM_LANGS: { code: FormLang; label: string }[] = [
+  { code: 'ro', label: 'RO' },
+  { code: 'ru', label: 'RU' },
+  { code: 'en', label: 'EN' },
+]
+
+const CATEGORY_LABELS: Record<string, string> = {
+  federation: 'Федерация',
+  national: 'Соревнования Молдовы',
+  international: 'Международные',
+  team: 'Сборная',
+  junior: 'Юниоры',
+  development: 'Развитие',
+  education: 'Образование',
+}
+
+function emptyTranslation(): SiteNewsTranslation {
+  return { title: '', excerpt: '', body: '' }
 }
 
 function emptyNews(): SiteNews {
@@ -21,8 +43,10 @@ function emptyNews(): SiteNews {
     excerpt: '',
     body: '',
     image: '',
+    imageAlt: '',
     sourceUrl: '',
     category: '',
+    translations: {},
   }
 }
 
@@ -30,21 +54,35 @@ export default function NewsTab({ site, password, onSave }: Props) {
   const [form, setForm] = useState<SiteNews>(emptyNews)
   const [editing, setEditing] = useState(false)
   const [slugLocked, setSlugLocked] = useState(false)
+  const [lang, setLang] = useState<FormLang>('ro')
+
+  function hydrate(item: SiteNews): SiteNews {
+    return {
+      ...item,
+      image: item.image ?? '',
+      imageAlt: item.imageAlt ?? '',
+      sourceUrl: item.sourceUrl ?? '',
+      category: item.category ?? '',
+      seoTitle: item.seoTitle ?? '',
+      seoDesc: item.seoDesc ?? '',
+      translations: {
+        ru: item.translations?.ru ?? emptyTranslation(),
+        en: item.translations?.en ?? emptyTranslation(),
+      },
+    }
+  }
 
   function openNew() {
-    setForm(emptyNews())
+    setForm(hydrate(emptyNews()))
     setSlugLocked(false)
+    setLang('ro')
     setEditing(true)
   }
 
   function openEdit(item: SiteNews) {
-    setForm({
-      ...item,
-      image: item.image ?? '',
-      sourceUrl: item.sourceUrl ?? '',
-      category: item.category ?? '',
-    })
+    setForm(hydrate(item))
     setSlugLocked(true)
+    setLang('ro')
     setEditing(true)
   }
 
@@ -52,31 +90,65 @@ export default function NewsTab({ site, password, onSave }: Props) {
     setForm(emptyNews())
     setEditing(false)
     setSlugLocked(false)
+    setLang('ro')
   }
 
-  function setTitle(title: string) {
+  function setContent(field: keyof SiteNewsTranslation, value: string) {
+    if (lang === 'ro') {
+      setForm((current) => ({
+        ...current,
+        [field]: value,
+        slug:
+          field === 'title' && !slugLocked && !current.id
+            ? slugify(value)
+            : current.slug,
+      }))
+      return
+    }
     setForm((current) => ({
       ...current,
-      title,
-      slug: slugLocked || current.id ? current.slug : slugify(title),
+      translations: {
+        ...current.translations,
+        [lang]: {
+          ...emptyTranslation(),
+          ...current.translations?.[lang],
+          [field]: value,
+        },
+      },
     }))
   }
 
+  function contentValue(field: keyof SiteNewsTranslation): string {
+    if (lang === 'ro') return form[field]
+    return form.translations?.[lang]?.[field] ?? ''
+  }
+
   function persist(status: SiteNews['status']) {
+    const translations: SiteNews['translations'] = {}
+    for (const code of ['ru', 'en'] as const) {
+      const entry = form.translations?.[code]
+      if (entry && (entry.title || entry.excerpt || entry.body)) {
+        translations[code] = entry
+      }
+    }
     const item: SiteNews = {
       ...form,
       id: form.id || newId(),
       status,
       slug: slugify(form.slug || form.title),
       image: form.image || undefined,
+      imageAlt: form.imageAlt || undefined,
       sourceUrl: form.sourceUrl || undefined,
       category: form.category || undefined,
+      seoTitle: form.seoTitle || undefined,
+      seoDesc: form.seoDesc || undefined,
+      translations: Object.keys(translations).length > 0 ? translations : undefined,
     }
     const news = form.id
       ? site.news.map((entry) => (entry.id === form.id ? item : entry))
       : [item, ...site.news]
     return onSave({ ...site, news }).then(() => {
-      setForm({ ...item, image: item.image ?? '', sourceUrl: item.sourceUrl ?? '', category: item.category ?? '' })
+      setForm(hydrate(item))
       setSlugLocked(true)
     })
   }
@@ -84,6 +156,13 @@ export default function NewsTab({ site, password, onSave }: Props) {
   function submit(event: FormEvent) {
     event.preventDefault()
     void persist(form.status || 'published')
+  }
+
+  function removeTranslation(code: Exclude<FormLang, 'ro'>) {
+    setForm((current) => ({
+      ...current,
+      translations: { ...current.translations, [code]: emptyTranslation() },
+    }))
   }
 
   if (!editing) {
@@ -100,6 +179,7 @@ export default function NewsTab({ site, password, onSave }: Props) {
             <tr>
               <th>Дата</th>
               <th>Заголовок</th>
+              <th>Рубрика</th>
               <th>Статус</th>
               <th />
             </tr>
@@ -107,13 +187,18 @@ export default function NewsTab({ site, password, onSave }: Props) {
           <tbody>
             {site.news.length === 0 ? (
               <tr>
-                <td colSpan={4}>Записей пока нет</td>
+                <td colSpan={5}>Записей пока нет</td>
               </tr>
             ) : (
               site.news.map((item) => (
                 <tr key={item.id}>
                   <td>{item.date}</td>
-                  <td>{item.title}</td>
+                  <td>
+                    {item.title}
+                    {item.featured ? ' ★' : ''}
+                    {item.pinned ? ' 📌' : ''}
+                  </td>
+                  <td>{item.category ? CATEGORY_LABELS[item.category] ?? item.category : '—'}</td>
                   <td>{item.status === 'draft' ? 'Черновик' : 'Опубликовано'}</td>
                   <td>
                     <button type="button" onClick={() => openEdit(item)}>
@@ -153,43 +238,80 @@ export default function NewsTab({ site, password, onSave }: Props) {
       </div>
       <form className="wp-layout" onSubmit={submit}>
         <div className="wp-main">
+          <div className="lang-tabs">
+            {FORM_LANGS.map(({ code, label }) => (
+              <button
+                key={code}
+                type="button"
+                className={lang === code ? 'active' : ''}
+                onClick={() => setLang(code)}
+              >
+                {label}
+                {code !== 'ro' &&
+                (form.translations?.[code]?.title || form.translations?.[code]?.body)
+                  ? ' ●'
+                  : ''}
+              </button>
+            ))}
+            {lang !== 'ro' ? (
+              <span className="lang-hint">
+                Перевод {lang.toUpperCase()} — пустые поля покажут румынский текст.
+              </span>
+            ) : (
+              <span className="lang-hint">RO — основной язык записи.</span>
+            )}
+          </div>
           <label>
             Заголовок
             <input
               className="wp-title"
-              value={form.title}
-              onChange={(event) => setTitle(event.target.value)}
-              required
+              value={contentValue('title')}
+              onChange={(event) => setContent('title', event.target.value)}
+              required={lang === 'ro'}
               placeholder="Заголовок"
             />
           </label>
-          <label>
-            Постоянная ссылка
-            <input
-              value={form.slug}
-              onChange={(event) => {
-                setSlugLocked(true)
-                setForm({ ...form, slug: event.target.value })
-              }}
-              placeholder="slug"
-            />
-          </label>
+          {lang === 'ro' ? (
+            <label>
+              Постоянная ссылка
+              <input
+                value={form.slug}
+                onChange={(event) => {
+                  setSlugLocked(true)
+                  setForm({ ...form, slug: event.target.value })
+                }}
+                placeholder="slug"
+              />
+            </label>
+          ) : null}
           <div>
             <span className="admin-label">Текст</span>
             <RichEditor
-              editorKey={form.id || 'new'}
-              value={form.body}
+              editorKey={`${form.id || 'new'}-${lang}`}
+              value={contentValue('body')}
               password={password}
-              onChange={(body) => setForm({ ...form, body })}
+              onChange={(body) => setContent('body', body)}
             />
           </div>
           <label>
             Краткое описание (анонс)
             <textarea
-              value={form.excerpt}
-              onChange={(event) => setForm({ ...form, excerpt: event.target.value })}
+              value={contentValue('excerpt')}
+              onChange={(event) => setContent('excerpt', event.target.value)}
             />
           </label>
+          {lang !== 'ro' &&
+          (form.translations?.[lang]?.title ||
+            form.translations?.[lang]?.excerpt ||
+            form.translations?.[lang]?.body) ? (
+            <button
+              className="cta subtle"
+              type="button"
+              onClick={() => removeTranslation(lang)}
+            >
+              Удалить перевод {lang.toUpperCase()}
+            </button>
+          ) : null}
         </div>
         <aside className="wp-side">
           <div className="wp-box">
@@ -215,6 +337,22 @@ export default function NewsTab({ site, password, onSave }: Props) {
                 required
               />
             </label>
+            <label className="check">
+              <input
+                type="checkbox"
+                checked={form.featured === true}
+                onChange={(event) => setForm({ ...form, featured: event.target.checked })}
+              />
+              Главная новость (featured)
+            </label>
+            <label className="check">
+              <input
+                type="checkbox"
+                checked={form.pinned === true}
+                onChange={(event) => setForm({ ...form, pinned: event.target.checked })}
+              />
+              Закрепить вверху архива
+            </label>
             <div className="admin-actions">
               <button className="cta ghost" type="button" onClick={() => void persist('draft')}>
                 В черновик
@@ -232,16 +370,33 @@ export default function NewsTab({ site, password, onSave }: Props) {
               password={password}
               onChange={(image) => setForm({ ...form, image })}
             />
+            <label>
+              Alt-текст изображения
+              <input
+                value={form.imageAlt ?? ''}
+                onChange={(event) => setForm({ ...form, imageAlt: event.target.value })}
+                placeholder="Описание фото"
+              />
+            </label>
           </div>
           <div className="wp-box">
             <h2>Свойства</h2>
             <label>
               Рубрика
-              <input
+              <select
                 value={form.category ?? ''}
                 onChange={(event) => setForm({ ...form, category: event.target.value })}
-                placeholder="Турнир, клуб, сборная…"
-              />
+              >
+                <option value="">—</option>
+                {NEWS_CATEGORIES.map((cat) => (
+                  <option key={cat} value={cat}>
+                    {CATEGORY_LABELS[cat] ?? cat}
+                  </option>
+                ))}
+                {form.category && !isNewsCategory(form.category) ? (
+                  <option value={form.category}>{form.category}</option>
+                ) : null}
+              </select>
             </label>
             <label>
               Источник / Facebook
@@ -249,6 +404,26 @@ export default function NewsTab({ site, password, onSave }: Props) {
                 value={form.sourceUrl ?? ''}
                 onChange={(event) => setForm({ ...form, sourceUrl: event.target.value })}
                 placeholder="https://"
+              />
+            </label>
+          </div>
+          <div className="wp-box">
+            <h2>SEO</h2>
+            <label>
+              SEO title
+              <input
+                value={form.seoTitle ?? ''}
+                onChange={(event) => setForm({ ...form, seoTitle: event.target.value })}
+                placeholder="По умолчанию — заголовок"
+              />
+            </label>
+            <label>
+              SEO description
+              <textarea
+                rows={3}
+                value={form.seoDesc ?? ''}
+                onChange={(event) => setForm({ ...form, seoDesc: event.target.value })}
+                placeholder="По умолчанию — анонс"
               />
             </label>
           </div>
