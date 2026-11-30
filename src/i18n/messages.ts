@@ -49,7 +49,6 @@ export type Messages = {
     social: string
     blurb: string
     partnersNote: string
-    noc: string
     dataNote: string
   }
   common: {
@@ -272,10 +271,9 @@ const ro: Messages = {
     international: 'Organizații internaționale',
     social: 'Rețele sociale',
     blurb:
-      'Moldavian Badminton Federation (MBF) — organizație națională, membră BWF și Badminton Europe.',
+      'Federația Sportivă Națională de Badminton din Republica Moldova — fondată în 1992, membră Badminton Europe din 1995 și parte a Badminton World Federation.',
     partnersNote: 'Logo-urile vor apărea după acord.',
-    noc: 'COC',
-    dataNote: 'Datele oficiale vor fi publicate de federație.',
+    dataNote: 'Informațiile oficiale sunt publicate după confirmarea federației.',
   },
   common: {
     waitingNote:
@@ -543,10 +541,9 @@ const ru: Messages = {
     international: 'Международные организации',
     social: 'Соцсети',
     blurb:
-      'Moldavian Badminton Federation (MBF) — национальная организация, член BWF и Badminton Europe.',
+      'Федерация бадминтона Республики Молдова — основана в 1992 году, член Badminton Europe с 1995 года и часть системы BWF.',
     partnersNote: 'Логотипы появятся после согласования.',
-    noc: 'НОК',
-    dataNote: 'Официальные данные будут опубликованы федерацией.',
+    dataNote: 'Официальная информация публикуется после подтверждения федерацией.',
   },
   common: {
     waitingNote:
@@ -813,10 +810,9 @@ const en: Messages = {
     international: 'International organisations',
     social: 'Social media',
     blurb:
-      'Moldavian Badminton Federation (MBF) — the national governing body, member of BWF and Badminton Europe.',
+      'The Moldavian Badminton Federation — founded in 1992, member of Badminton Europe since 1995 and part of the Badminton World Federation.',
     partnersNote: 'Logos will appear once agreed.',
-    noc: 'NOC',
-    dataNote: 'Official data is published by the federation.',
+    dataNote: 'Official information is published following federation confirmation.',
   },
   common: {
     waitingNote:

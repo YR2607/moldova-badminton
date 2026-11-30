@@ -151,7 +151,6 @@ export default function Layout() {
             <div className="partners" aria-label={t.a11y.partners}>
               <span className="partner-slot">BWF</span>
               <span className="partner-slot">BEC</span>
-              <span className="partner-slot">{t.footer.noc}</span>
             </div>
           </div>
 
