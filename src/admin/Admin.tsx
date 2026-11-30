@@ -106,7 +106,7 @@ export default function Admin() {
     <div className="admin">
       <header className="admin-top">
         <strong className="admin-brand">
-          <img src="/federation-mark.png" alt="" width={28} height={28} />
+          <img src="/federation-mark-hi.png" alt="" width={28} height={28} />
           Админка MBF
         </strong>
         <span>

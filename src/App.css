@@ -387,22 +387,10 @@
   justify-content: center;
 }
 
-.hero-emblem {
-  width: min(100%, 21rem);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--white);
-  display: grid;
-  place-items: center;
-  padding: 9%;
-  box-shadow:
-    0 0 0 1px rgb(255 255 255 / 0.35),
-    0 24px 60px rgb(0 0 0 / 0.4);
-}
-
-.hero-emblem img {
-  width: 100%;
+.hero-art img {
+  width: min(100%, 24rem);
   height: auto;
+  filter: drop-shadow(0 16px 36px rgb(0 0 0 / 0.4));
 }
 
 @media (min-width: 860px) {

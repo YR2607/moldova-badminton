@@ -46,7 +46,7 @@ export default function Layout() {
         <Link to="/" className="brand-link" onClick={closeMenu}>
           <img
             className="brand-logo"
-            src="/federation-mark.png"
+            src="/federation-mark-hi.png"
             alt=""
             width={48}
             height={48}
@@ -104,7 +104,7 @@ export default function Layout() {
           <div className="foot-col foot-col-brand">
             <img
               className="foot-logo"
-              src="/federation-mark.png"
+              src="/federation-mark-hi.png"
               alt={t.brand.full}
               width={64}
               height={64}
