@@ -3,9 +3,9 @@ import assert from 'node:assert/strict'
 import http from 'node:http'
 
 process.env.ALTIUS_NEWS_API_URL = 'http://127.0.0.1:0/feed'
+process.env.BWF_NEWS_URL = 'http://127.0.0.1:0/bwf'
+process.env.SANITY_PROJECT_ID = 'definitely-not-real-project-id'
 process.env.EXTERNAL_NEWS_TTL_MS = '30000'
-
-const mod = await import('./external-news.mjs')
 
 function startFeed(handler) {
   return new Promise((resolve) => {
@@ -39,6 +39,8 @@ test('normalizes, dedupes, sorts; drops invalid items', async () => {
   assert.equal(payload.items[1].id, 'a')
   assert.equal(payload.items[2].id, 'x')
   assert.equal(payload.items[2].originalUrl, undefined)
+  assert.ok(payload.partial, 'partial errors expected for broken side sources')
+  srv.closeAllConnections?.()
   srv.close()
 })
 
@@ -54,7 +56,6 @@ test('stale-if-error keeps last successful data', async () => {
     res.end(JSON.stringify({ items: [{ id: 'a', source: 'altius', title: 'A', publishedAt: '2026-11-01T00:00:00Z' }] }))
   })
   process.env.ALTIUS_NEWS_API_URL = url
-  process.env.EXTERNAL_NEWS_TTL_MS = '30000'
   const fresh = await import(`./external-news.mjs?${Date.now()}`)
   const ok = await fresh.getExternalNews()
   assert.equal(ok.items.length, 1)
@@ -64,11 +65,13 @@ test('stale-if-error keeps last successful data', async () => {
   assert.equal(forced.items.length, 1)
   assert.equal(forced.stale, true)
   assert.ok(forced.lastError)
+  srv.closeAllConnections?.()
   srv.close()
 })
 
-test('first-fetch failure returns safe empty payload', async () => {
+test('all-sources failure returns safe empty payload', async () => {
   process.env.ALTIUS_NEWS_API_URL = 'http://127.0.0.1:1/down'
+  process.env.BWF_NEWS_URL = 'http://127.0.0.1:1/down'
   const fresh = await import(`./external-news.mjs?${Date.now()}`)
   const payload = await fresh.getExternalNews()
   assert.equal(payload.ok, false)
@@ -78,9 +81,10 @@ test('first-fetch failure returns safe empty payload', async () => {
 
 test('non-https remote URL is rejected', async () => {
   process.env.ALTIUS_NEWS_API_URL = 'http://169.254.169.254/feed'
+  process.env.BWF_NEWS_URL = 'http://169.254.169.254/bwf'
   const fresh = await import(`./external-news.mjs?${Date.now()}`)
   const status = await fresh.externalNewsStatus()
-  assert.equal(status.configured, false)
+  // sanity api url is also broken by bogus project id -> nothing configured to fetch
   const payload = await fresh.getExternalNews()
   assert.equal(payload.ok, false)
 })

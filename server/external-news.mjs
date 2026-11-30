@@ -1,4 +1,8 @@
 const DEFAULT_FEED_URL = 'https://altius.md/api/public-news'
+const DEFAULT_BWF_URL = 'https://altius.md/data/bwf_news.json'
+const DEFAULT_SANITY_PROJECT = 'ctgwxc8c'
+const DEFAULT_SANITY_DATASET = 'production'
+const DEFAULT_SANITY_VERSION = '2024-01-01'
 const DEFAULT_TTL_MS = 10 * 60 * 1000
 const FETCH_TIMEOUT_MS = 8000
 const MAX_BYTES = 4 * 1024 * 1024
@@ -126,19 +130,163 @@ async function readJsonLimited(res) {
   return JSON.parse(Buffer.concat(chunks).toString('utf8'))
 }
 
-async function fetchRemote() {
-  const url = feedUrl()
-  if (!url) throw new Error('feed URL is not configured')
+async function fetchJson(url, limitBytes = MAX_BYTES) {
   const res = await fetch(url, {
     headers: { accept: 'application/json', 'user-agent': 'moldova-badminton/1.0' },
     signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
     redirect: 'follow',
   })
   if (!res.ok) throw new Error(`upstream ${res.status}`)
-  const data = await readJsonLimited(res)
+  return readJsonLimited(res, limitBytes)
+}
+
+async function fetchAltiusApi() {
+  const url = feedUrl()
+  if (!url) return []
+  const data = await fetchJson(url)
   const items = Array.isArray(data?.items) ? data.items.map(normalizeItem).filter(Boolean) : []
+  return items
+}
+
+function sanityQueryUrl(groq) {
+  const project = process.env.SANITY_PROJECT_ID || DEFAULT_SANITY_PROJECT
+  const dataset = process.env.SANITY_DATASET || DEFAULT_SANITY_DATASET
+  const version = process.env.SANITY_API_VERSION || DEFAULT_SANITY_VERSION
+  return `https://${project}.apicdn.sanity.io/v${version}/data/query/${dataset}?query=${encodeURIComponent(groq)}`
+}
+
+function mapAltiusCategory(cat) {
+  const c = String(cat || '').toLowerCase()
+  if (c === 'event') return 'event'
+  if (c === 'world') return 'world'
+  return 'news'
+}
+
+async function fetchSanity() {
+  const postQuery = String.raw`*[_type == "post" && !(_id in path("drafts.**")) && defined(slug.current)] | order(coalesce(date, _createdAt) desc) {
+    _id, _updatedAt, title, "slug": slug.current, excerpt,
+    "image": image.asset->url, "imageAlt": image.alt, date, featured,
+    "author": author->name,
+    "category": select(defined(category->slug.current) => category->slug.current, "news")
+  }`
+  const embedQuery = String.raw`*[_type == "clubEmbed" && !(_id in path("drafts.**"))] | order(publishedAt desc) {
+    _id, _updatedAt, title, kind, publishedAt, url, description, coverAlt, coverUrl,
+    "cover": cover.asset->url
+  }`
+  const [postsRes, embedsRes] = await Promise.all([
+    fetchJson(sanityQueryUrl(postQuery)),
+    fetchJson(sanityQueryUrl(embedQuery)),
+  ])
+  const out = []
+  for (const p of postsRes?.result || []) {
+    const slug = asString(p?.slug)
+    const item = normalizeItem({
+      id: asString(p?._id),
+      source: 'altius',
+      sourceType: 'cms_post',
+      title: asString(p?.title),
+      excerpt: asString(p?.excerpt) || undefined,
+      image: safeHttpUrl(p?.image),
+      imageAlt: asString(p?.imageAlt) || undefined,
+      publishedAt: p?.date,
+      category: mapAltiusCategory(p?.category),
+      author: asString(p?.author) || undefined,
+      featured: p?.featured === true,
+      originalUrl: slug ? `https://altius.md/ro/blog/${slug}` : undefined,
+      slug,
+      language: 'ru',
+    })
+    if (item) out.push(item)
+  }
+  for (const e of embedsRes?.result || []) {
+    const url = asString(e?.url)
+    const external = url && !/<\s*iframe/i.test(url) ? safeHttpUrl(url) : extractIframeUrl(url)
+    const item = normalizeItem({
+      id: asString(e?._id),
+      source: 'altius',
+      sourceType: 'club_embed',
+      title: asString(e?.title),
+      excerpt: asString(e?.description) || undefined,
+      image: safeHttpUrl(e?.cover) || safeHttpUrl(e?.coverUrl),
+      imageAlt: asString(e?.coverAlt) || undefined,
+      publishedAt: e?.publishedAt,
+      category: asString(e?.kind) === 'event' ? 'event' : 'news',
+      originalUrl: external,
+      language: 'ru',
+    })
+    if (item) out.push(item)
+  }
+  return out
+}
+
+function extractIframeUrl(raw) {
+  const m = String(raw || '').match(/<iframe[^>]*\s+src=["']([^"']+)["'][^>]*>/i)
+  const src = m?.[1]
+  if (!src) return undefined
+  try {
+    const u = new URL(src, 'https://altius.md')
+    const href = u.searchParams.get('href')
+    return href ? safeHttpUrl(decodeURIComponent(href)) : safeHttpUrl(u.toString())
+  } catch {
+    return undefined
+  }
+}
+
+function bwfUrl() {
+  const raw = process.env.BWF_NEWS_URL || DEFAULT_BWF_URL
+  try {
+    const u = new URL(raw)
+    const local = u.hostname === 'localhost' || u.hostname === '127.0.0.1'
+    if (u.protocol !== 'https:' && !(u.protocol === 'http:' && local)) return null
+    return u
+  } catch {
+    return null
+  }
+}
+
+async function fetchBwf() {
+  const url = bwfUrl()
+  if (!url) return []
+  const data = await fetchJson(url)
+  const items = Array.isArray(data?.items) ? data.items : []
+  return items
+    .map((it) =>
+      normalizeItem({
+        id: `bwf-${normalizeUrlKey(asString(it?.href) || asString(it?.title))}`,
+        source: 'bwf',
+        sourceType: 'world_news',
+        title: asString(it?.title),
+        excerpt: asString(it?.preview) || undefined,
+        image: safeHttpUrl(it?.img),
+        publishedAt: it?.date,
+        category: 'world',
+        originalUrl: safeHttpUrl(it?.href),
+        language: 'en',
+      }),
+    )
+    .filter(Boolean)
+}
+
+async function fetchRemote() {
+  const sources = [
+    ['altius_api', fetchAltiusApi()],
+    ['sanity', fetchSanity()],
+    ['bwf', fetchBwf()],
+  ]
+  const settled = await Promise.allSettled(sources.map(([, p]) => p))
+  const items = []
+  const errors = []
+  settled.forEach((r, i) => {
+    if (r.status === 'fulfilled') items.push(...r.value)
+    else errors.push(`${sources[i][0]}: ${r.reason?.message || 'failed'}`)
+  })
+  if (items.length === 0 && errors.length > 0) throw new Error(errors[0])
+  if (errors.length > 0) lastPartialErrors = errors
+  else lastPartialErrors = null
   return mergeAndSort(items)
 }
+
+let lastPartialErrors = null
 
 function buildPayload(items, { stale = false, lastError = null, fetchedAt } = {}) {
   const counts = { altius: 0, bwf: 0 }
@@ -149,6 +297,7 @@ function buildPayload(items, { stale = false, lastError = null, fetchedAt } = {}
     fetchedAt: fetchedAt || new Date().toISOString(),
     stale,
     lastError: lastError || undefined,
+    partial: lastPartialErrors || undefined,
     counts,
     items,
   }

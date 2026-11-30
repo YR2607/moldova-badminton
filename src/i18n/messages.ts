@@ -418,7 +418,7 @@ const ro: Messages = {
   news: {
     kicker: 'Știri',
     listTitle: 'Flux',
-    listLede: 'Postări publice de pe pagina Facebook a federației, în stilul site-ului.',
+    listLede: 'Știrile federației, clubul Altius și badmintonul mondial — într-un singur flux.',
     notice:
       'Până la un canal nou, arhiva se completează din facebook.com/mbf.md. Importul automat nu este disponibil fără acces de administrator.',
     back: '← Toate știrile',
@@ -596,7 +596,7 @@ const ru: Messages = {
     calendarEmptyBody:
       'Турниры, регламенты и результаты появятся здесь. Раздел уже готов к публикации.',
     newsTitle: 'Последние новости',
-    newsDesc: 'Публичные посты с facebook.com/mbf.md.',
+    newsDesc: 'Новости федерации, клуба Altius и мирового бадминтона — в одной ленте.',
     newsLink: 'Все новости',
     memberTitle: 'Как стать членом',
     memberDesc: 'Три шага до официальной регистрации.',
@@ -953,7 +953,7 @@ const en: Messages = {
   news: {
     kicker: 'News',
     listTitle: 'Feed',
-    listLede: 'Public posts from the federation’s Facebook page, styled for the website.',
+    listLede: 'Federation news, Altius club and world badminton — in one feed.',
     notice:
       'Until a new channel exists, the archive is filled from facebook.com/mbf.md. Automatic import is unavailable without administrator access.',
     back: '← All news',
