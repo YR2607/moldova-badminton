@@ -46,6 +46,7 @@ export function dataPaths() {
     root,
     seedFile,
     siteFile: path.join(root, 'site.json'),
+    backupDir: path.join(root, 'backups'),
     uploadDir: path.join(root, 'uploads'),
   }
 }
@@ -96,9 +97,29 @@ function isAuthorized(req) {
   return same(String(user ?? ''), expected.user) && same(String(password ?? ''), expected.password)
 }
 
-function writeSiteFile(siteFile, body) {
+const BACKUP_KEEP = 10
+
+function backupSiteFile(siteFile, backupDir) {
+  if (!fs.existsSync(siteFile)) return
+  try {
+    fs.mkdirSync(backupDir, { recursive: true })
+    const stamp = new Date().toISOString().replace(/[:.]/g, '-')
+    fs.copyFileSync(siteFile, path.join(backupDir, `site-${stamp}.json`))
+    const old = fs
+      .readdirSync(backupDir)
+      .filter((name) => name.startsWith('site-') && name.endsWith('.json'))
+      .sort()
+      .slice(0, -BACKUP_KEEP)
+    for (const name of old) fs.unlinkSync(path.join(backupDir, name))
+  } catch {
+    // backup must never block a save
+  }
+}
+
+function writeSiteFile(siteFile, backupDir, body) {
   const parsed = JSON.parse(body)
   const payload = `${JSON.stringify(parsed, null, 2)}\n`
+  backupSiteFile(siteFile, backupDir)
   const tmp = `${siteFile}.${process.pid}.tmp`
   fs.writeFileSync(tmp, payload)
   fs.renameSync(tmp, siteFile)
@@ -147,7 +168,7 @@ async function handleApi(req, res) {
   if (!url.startsWith('/api/')) return false
 
   ensureData()
-  const { siteFile, uploadDir } = dataPaths()
+  const { siteFile, backupDir, uploadDir } = dataPaths()
 
   if (await handleExternalNewsRequest(req, res, { isAuthorized })) return true
 
@@ -180,7 +201,7 @@ async function handleApi(req, res) {
       send(res, 401, { ok: false, error: 'unauthorized' })
       return true
     }
-    writeSiteFile(siteFile, await readBody(req))
+    writeSiteFile(siteFile, backupDir, await readBody(req))
     send(res, 200, { ok: true })
     return true
   }
