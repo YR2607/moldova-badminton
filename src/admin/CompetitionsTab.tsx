@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import type { SiteData, SiteRuleDoc, SiteTournament } from '../data/site'
 import { newId, tournamentDates } from '../data/site'
 import CalendarTab from './CalendarTab'
+import IntlEventsTab from './IntlEventsTab'
 import FileField from './FileField'
 
 type Props = {
@@ -12,6 +13,7 @@ type Props = {
 
 const SUBS = [
   { id: 'calendar', label: 'Календарь' },
+  { id: 'intl', label: 'Международный' },
   { id: 'rules', label: 'Регламенты' },
   { id: 'results', label: 'Результаты' },
 ] as const
@@ -36,6 +38,7 @@ export default function CompetitionsTab({ site, password, onSave }: Props) {
         ))}
       </nav>
       {sub === 'calendar' ? <CalendarTab site={site} password={password} onSave={onSave} /> : null}
+      {sub === 'intl' ? <IntlEventsTab site={site} onSave={onSave} /> : null}
       {sub === 'rules' ? <RulesPanel site={site} password={password} onSave={onSave} /> : null}
       {sub === 'results' ? <ResultsPanel site={site} password={password} onSave={onSave} /> : null}
     </>

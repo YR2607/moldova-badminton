@@ -939,6 +939,102 @@
   align-self: flex-start;
 }
 
+/* ——— International calendar ——— */
+.intl-block .intl-lede {
+  margin: -0.35rem 0 1rem;
+  font-size: 0.9rem;
+}
+
+.intl-block .intl-lede a {
+  color: var(--court);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.intl-block .intl-lede a:hover,
+.intl-block .intl-lede a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.result-rows li:has(.intl-row) {
+  display: block;
+  padding: 0;
+}
+
+.intl-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.9rem 1.1rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+a.intl-row:hover strong {
+  color: var(--court);
+}
+
+.evt-src {
+  display: inline-grid;
+  place-content: center;
+  min-width: 3rem;
+  padding: 0.3rem 0.55rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.evt-src-bec {
+  background: rgb(0 90 170 / 0.12);
+  color: #005aaa;
+}
+
+.evt-src-bwf {
+  background: rgb(178 34 52 / 0.1);
+  color: #b22234;
+}
+
+.result-rows li.intl-past {
+  background: var(--paper);
+}
+
+.result-rows li.intl-past .intl-row strong {
+  color: var(--secondary);
+}
+
+.result-rows li.intl-past .evt-src {
+  opacity: 0.55;
+  filter: grayscale(0.5);
+}
+
+.intl-row > div {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.intl-more {
+  margin-top: 0.75rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  color: var(--court);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.intl-more:hover,
+.intl-more:focus-visible {
+  border-color: var(--court);
+}
+
 /* ——— Result / doc rows ——— */
 .result-rows {
   list-style: none;

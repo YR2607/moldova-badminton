@@ -10,6 +10,7 @@ import CompetitionsTab from './CompetitionsTab'
 import ContactTab from './ContactTab'
 import DocumentsTab from './DocumentsTab'
 import ExternalTab from './ExternalTab'
+import IntlEventsTab from './IntlEventsTab'
 import NewsTab from './NewsTab'
 import SeoTab from './SeoTab'
 import TeamTab from './TeamTab'
@@ -21,6 +22,7 @@ const TAB_GROUPS = [
       { id: 'news', label: 'Новости' },
       { id: 'external', label: 'Внешние источники' },
       { id: 'competitions', label: 'Соревнования' },
+      { id: 'intl', label: 'Международные' },
       { id: 'team', label: 'Сборная' },
       { id: 'clubs', label: 'Клубы' },
       { id: 'documents', label: 'Документы' },
@@ -168,6 +170,7 @@ export default function Admin() {
           {tab === 'competitions' ? (
             <CompetitionsTab site={site} password={password} onSave={persist} />
           ) : null}
+          {tab === 'intl' ? <IntlEventsTab site={site} onSave={persist} /> : null}
           {tab === 'team' ? <TeamTab site={site} password={password} onSave={persist} /> : null}
           {tab === 'seo' ? <SeoTab /> : null}
         </main>

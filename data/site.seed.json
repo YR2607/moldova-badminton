@@ -1,178 +1,1910 @@
 {
-  "about": {
-    "title": {
-      "ro": "Cine suntem",
-      "ru": "Кто мы",
-      "en": "Who We Are"
-    },
-    "lede": {
-      "ro": "Federația Sportivă Națională de Badminton din Republica Moldova (Moldavian Badminton Federation — MBF) este organizația sportivă națională care contribuie la dezvoltarea și promovarea badmintonului în Republica Moldova.",
-      "ru": "Федерация бадминтона Республики Молдова (Moldavian Badminton Federation — MBF) — национальная спортивная организация, ответственная за развитие и популяризацию бадминтона в Республике Молдова.",
-      "en": "The Moldavian Badminton Federation (MBF) is the national sports organization dedicated to the development and promotion of badminton in the Republic of Moldova."
-    },
-    "intro": {
-      "ro": "Fondată în anul 1992, Federația reprezintă badmintonul moldovenesc la nivel internațional și contribuie la integrarea Republicii Moldova în comunitatea sportivă europeană și mondială.\n\nDin anul 1995, Federația este membră a Badminton Europe (BEC). De asemenea, aceasta face parte din sistemul internațional al badmintonului, coordonat de Badminton World Federation (BWF).\n\nMisiunea noastră este de a contribui la dezvoltarea durabilă a badmintonului în Republica Moldova, de a încuraja practicarea acestui sport și de a susține dezvoltarea sportivilor, antrenorilor, arbitrilor și cluburilor sportive.",
-      "ru": "Основанная в 1992 году, Федерация последовательно представляет молдавский бадминтон на международном уровне и способствует интеграции страны в европейское и мировое спортивное сообщество.\n\nС 1995 года Федерация является членом Европейской конфедерации бадминтона (Badminton Europe). Также она входит в международную систему управления бадминтоном, представленную Всемирной федерацией бадминтона (Badminton World Federation — BWF).\n\nНаша цель — содействовать устойчивому развитию бадминтона в Молдове, создавать условия для занятий этим видом спорта и поддерживать развитие спортсменов, тренеров, судей и спортивных клубов.",
-      "en": "Founded in 1992, the Federation represents Moldovan badminton at the international level and contributes to the country's integration into the European and global badminton community.\n\nSince 1995, the Federation has been a member of Badminton Europe (BEC). It is also part of the international badminton governance structure represented by the Badminton World Federation (BWF).\n\nOur mission is to contribute to the sustainable development of badminton in Moldova, encourage participation in the sport, and support the development of athletes, coaches, officials and badminton clubs."
-    },
-    "activitiesTitle": {
-      "ro": "Domenii de activitate",
-      "ru": "Наша деятельность",
-      "en": "What We Do"
-    },
-    "activities": [
-      {
-        "id": "national",
-        "text": {
-          "ro": "Dezvoltarea badmintonului național — susținerea dezvoltării și consolidării sistemului național de badminton.",
-          "ru": "Развитие национального бадминтона — содействие развитию спорта и совершенствованию национальной системы бадминтона.",
-          "en": "National Badminton Development — contributing to the growth and strengthening of the national badminton system."
-        }
-      },
-      {
-        "id": "competitions",
-        "text": {
-          "ro": "Competiții și campionate — contribuția la dezvoltarea sistemului competițional național și a calendarului sportiv.",
-          "ru": "Соревнования и чемпионаты — развитие национальной соревновательной системы и поддержка спортивного календаря.",
-          "en": "Competitions and Championships — supporting the development of national competitions and the sporting calendar."
-        }
-      },
-      {
-        "id": "clubs-dev",
-        "text": {
-          "ro": "Dezvoltarea cluburilor sportive — susținerea activității cluburilor și extinderea oportunităților de practicare a badmintonului.",
-          "ru": "Развитие клубного спорта — содействие деятельности спортивных клубов и расширению возможностей для занятий бадминтоном.",
-          "en": "Club Development — supporting badminton clubs and expanding opportunities to participate in the sport."
-        }
-      },
-      {
-        "id": "youth",
-        "text": {
-          "ro": "Susținerea tinerilor sportivi — încurajarea copiilor și tinerilor să descopere și să practice badmintonul.",
-          "ru": "Поддержка молодых спортсменов — создание возможностей для привлечения детей и молодёжи к занятиям бадминтоном.",
-          "en": "Youth Development — encouraging children and young people to discover and take part in badminton."
-        }
-      },
-      {
-        "id": "intl-coop",
-        "text": {
-          "ro": "Cooperare internațională — colaborarea cu BWF, Badminton Europe și alte organizații sportive.",
-          "ru": "Международное сотрудничество — взаимодействие с BWF, Badminton Europe и другими спортивными организациями.",
-          "en": "International Cooperation — maintaining cooperation with BWF, Badminton Europe and other sports organizations."
-        }
-      },
-      {
-        "id": "pro-community",
-        "text": {
-          "ro": "Dezvoltarea comunității profesionale — susținerea dezvoltării activității antrenorilor și arbitrilor.",
-          "ru": "Развитие профессионального сообщества — содействие развитию тренерской и судейской деятельности.",
-          "en": "Professional Development — supporting the development of coaching and officiating within the sport."
-        }
-      }
-    ],
-    "leadershipTitle": {
-      "ro": "Conducerea",
-      "ru": "Руководство",
-      "en": "Leadership"
-    },
-    "leadership": []
+ "about": {
+  "title": {
+   "ro": "Cine suntem",
+   "ru": "Кто мы",
+   "en": "Who We Are"
   },
-  "contact": {
-    "email": "",
-    "phones": [
-      "+37369509892"
-    ],
-    "people": [
-      {
-        "id": "dumitru",
-        "name": "Dumitru Dmitriev",
-        "phone": "+37369509892"
-      }
-    ],
-    "social": {
-      "facebook": "https://www.facebook.com/mbf.md",
-      "instagram": "",
-      "tiktok": "",
-      "youtube": ""
-    }
+  "lede": {
+   "ro": "Federația Sportivă Națională de Badminton din Republica Moldova (Moldavian Badminton Federation — MBF) este organizația sportivă națională care contribuie la dezvoltarea și promovarea badmintonului în Republica Moldova.",
+   "ru": "Федерация бадминтона Республики Молдова (Moldavian Badminton Federation — MBF) — национальная спортивная организация, ответственная за развитие и популяризацию бадминтона в Республике Молдова.",
+   "en": "The Moldavian Badminton Federation (MBF) is the national sports organization dedicated to the development and promotion of badminton in the Republic of Moldova."
   },
-  "documents": [
-    {
-      "id": "723b7b3b-6326-4a0c-b27c-2992250334c7",
-      "href": "https://www.legis.md/cautare/getResults?doc_id=135851&lang=ro",
-      "title": {
-        "ro": "Legea nr. 24/2023 pentru prevenirea și combaterea dopajului în sport ",
-        "ru": "Закон № 24/2023 о предупреждении и борьбе с допингом в спорте"
-      },
-      "citation": {
-        "ro": "",
-        "ru": ""
-      }
-    },
-    {
-      "id": "a19f5e8b-f71c-4845-9edf-6ad58aa25074",
-      "href": "https://www.legis.md/cautare/getResults?doc_id=125043&lang=ro",
-      "title": {
-        "ro": "Codul Civil al Republicii Moldova (Cartea I, Titlul II – Persoana juridică) – Dispoziții generale privind capacitatea juridică, reprezentarea și răspunderea persoanelor juridice fără scop lucrativ",
-        "ru": "Гражданский кодекс Республики Молдова (Книга I, раздел II — Юридическое лицо) — общие положения о правоспособности, представительстве и ответственности юридических лиц, не преследующих цель извлечения прибыли."
-      },
-      "citation": {
-        "ro": "",
-        "ru": ""
-      }
-    },
-    {
-      "id": "847d2f67-52de-4e3e-b7ea-320d42652cb9",
-      "href": "https://www.legis.md/cautare/getResults?doc_id=129338&lang=ro",
-      "title": {
-        "ro": "Legea nr. 86/2020 cu privire la organizațiile necomerciale ",
-        "ru": "Закон № 86/2020 о некоммерческих организациях."
-      },
-      "citation": {
-        "ro": "",
-        "ru": ""
-      }
-    },
-    {
-      "id": "lp110-2025",
-      "href": "https://www.legis.md/cautare/getResults?doc_id=149120&lang=ro",
-      "title": {
-        "ro": "Legea nr. 110/2025 cu privire la educația fizică și sport",
-        "ru": "Закон № 110/2025 о физической культуре и спорте"
-      },
-      "citation": {
-        "ro": "LP110/2025 · 22.05.2025 · legis.md",
-        "ru": "LP110/2025 · 22.05.2025 · legis.md"
-      }
+  "intro": {
+   "ro": "Fondată în anul 1992, Federația reprezintă badmintonul moldovenesc la nivel internațional și contribuie la integrarea Republicii Moldova în comunitatea sportivă europeană și mondială.\n\nDin anul 1995, Federația este membră a Badminton Europe (BEC). De asemenea, aceasta face parte din sistemul internațional al badmintonului, coordonat de Badminton World Federation (BWF).\n\nMisiunea noastră este de a contribui la dezvoltarea durabilă a badmintonului în Republica Moldova, de a încuraja practicarea acestui sport și de a susține dezvoltarea sportivilor, antrenorilor, arbitrilor și cluburilor sportive.",
+   "ru": "Основанная в 1992 году, Федерация последовательно представляет молдавский бадминтон на международном уровне и способствует интеграции страны в европейское и мировое спортивное сообщество.\n\nС 1995 года Федерация является членом Европейской конфедерации бадминтона (Badminton Europe). Также она входит в международную систему управления бадминтоном, представленную Всемирной федерацией бадминтона (Badminton World Federation — BWF).\n\nНаша цель — содействовать устойчивому развитию бадминтона в Молдове, создавать условия для занятий этим видом спорта и поддерживать развитие спортсменов, тренеров, судей и спортивных клубов.",
+   "en": "Founded in 1992, the Federation represents Moldovan badminton at the international level and contributes to the country's integration into the European and global badminton community.\n\nSince 1995, the Federation has been a member of Badminton Europe (BEC). It is also part of the international badminton governance structure represented by the Badminton World Federation (BWF).\n\nOur mission is to contribute to the sustainable development of badminton in Moldova, encourage participation in the sport, and support the development of athletes, coaches, officials and badminton clubs."
+  },
+  "activitiesTitle": {
+   "ro": "Domenii de activitate",
+   "ru": "Наша деятельность",
+   "en": "What We Do"
+  },
+  "activities": [
+   {
+    "id": "national",
+    "text": {
+     "ro": "Dezvoltarea badmintonului național — susținerea dezvoltării și consolidării sistemului național de badminton.",
+     "ru": "Развитие национального бадминтона — содействие развитию спорта и совершенствованию национальной системы бадминтона.",
+     "en": "National Badminton Development — contributing to the growth and strengthening of the national badminton system."
     }
-  ],
-  "news": [],
-  "clubs": [],
-  "generalRules": [],
-  "tournaments": [
-    {
-      "id": "053d59e8-87cc-43c6-9cde-221765ecdf1b",
-      "name": "EUROPEAN U15 CHAMPIONSHIPS",
-      "dateStart": "2026-10-07",
-      "dateEnd": "2026-10-10",
-      "place": "Norvegia, SOTRA",
-      "image": "/uploads/1795987946412-7e4ba5f9.jpg",
-      "description": "",
-      "contactName": "",
-      "contactPhone": ""
-    },
-    {
-      "id": "faaa93b6-8f4f-4bbe-908b-fc7b5f1692d6",
-      "name": "Campionatul Național la Badminton, Republica Moldova",
-      "dateStart": "2026-11-27",
-      "dateEnd": "2026-11-29",
-      "place": "",
-      "image": "/uploads/1795987502038-9d9dcc5e.jpg",
-      "description": "",
-      "contactName": "",
-      "contactPhone": "",
-      "resultsHref": "https://www.tournamentsoftware.com/sport/winners.aspx?id=5607cc0b-98ec-4701-897e-3a9abcbb3700"
+   },
+   {
+    "id": "competitions",
+    "text": {
+     "ro": "Competiții și campionate — contribuția la dezvoltarea sistemului competițional național și a calendarului sportiv.",
+     "ru": "Соревнования и чемпионаты — развитие национальной соревновательной системы и поддержка спортивного календаря.",
+     "en": "Competitions and Championships — supporting the development of national competitions and the sporting calendar."
     }
+   },
+   {
+    "id": "clubs-dev",
+    "text": {
+     "ro": "Dezvoltarea cluburilor sportive — susținerea activității cluburilor și extinderea oportunităților de practicare a badmintonului.",
+     "ru": "Развитие клубного спорта — содействие деятельности спортивных клубов и расширению возможностей для занятий бадминтоном.",
+     "en": "Club Development — supporting badminton clubs and expanding opportunities to participate in the sport."
+    }
+   },
+   {
+    "id": "youth",
+    "text": {
+     "ro": "Susținerea tinerilor sportivi — încurajarea copiilor și tinerilor să descopere și să practice badmintonul.",
+     "ru": "Поддержка молодых спортсменов — создание возможностей для привлечения детей и молодёжи к занятиям бадминтоном.",
+     "en": "Youth Development — encouraging children and young people to discover and take part in badminton."
+    }
+   },
+   {
+    "id": "intl-coop",
+    "text": {
+     "ro": "Cooperare internațională — colaborarea cu BWF, Badminton Europe și alte organizații sportive.",
+     "ru": "Международное сотрудничество — взаимодействие с BWF, Badminton Europe и другими спортивными организациями.",
+     "en": "International Cooperation — maintaining cooperation with BWF, Badminton Europe and other sports organizations."
+    }
+   },
+   {
+    "id": "pro-community",
+    "text": {
+     "ro": "Dezvoltarea comunității profesionale — susținerea dezvoltării activității antrenorilor și arbitrilor.",
+     "ru": "Развитие профессионального сообщества — содействие развитию тренерской и судейской деятельности.",
+     "en": "Professional Development — supporting the development of coaching and officiating within the sport."
+    }
+   }
   ],
-  "team": []
+  "leadershipTitle": {
+   "ro": "Conducerea",
+   "ru": "Руководство",
+   "en": "Leadership"
+  },
+  "leadership": []
+ },
+ "contact": {
+  "email": "",
+  "phones": [
+   "+37369509892"
+  ],
+  "people": [
+   {
+    "id": "dumitru",
+    "name": "Dumitru Dmitriev",
+    "phone": "+37369509892"
+   }
+  ],
+  "social": {
+   "facebook": "https://www.facebook.com/mbf.md",
+   "instagram": "",
+   "tiktok": "",
+   "youtube": ""
+  }
+ },
+ "documents": [
+  {
+   "id": "723b7b3b-6326-4a0c-b27c-2992250334c7",
+   "href": "https://www.legis.md/cautare/getResults?doc_id=135851&lang=ro",
+   "title": {
+    "ro": "Legea nr. 24/2023 pentru prevenirea și combaterea dopajului în sport ",
+    "ru": "Закон № 24/2023 о предупреждении и борьбе с допингом в спорте"
+   },
+   "citation": {
+    "ro": "",
+    "ru": ""
+   }
+  },
+  {
+   "id": "a19f5e8b-f71c-4845-9edf-6ad58aa25074",
+   "href": "https://www.legis.md/cautare/getResults?doc_id=125043&lang=ro",
+   "title": {
+    "ro": "Codul Civil al Republicii Moldova (Cartea I, Titlul II – Persoana juridică) – Dispoziții generale privind capacitatea juridică, reprezentarea și răspunderea persoanelor juridice fără scop lucrativ",
+    "ru": "Гражданский кодекс Республики Молдова (Книга I, раздел II — Юридическое лицо) — общие положения о правоспособности, представительстве и ответственности юридических лиц, не преследующих цель извлечения прибыли."
+   },
+   "citation": {
+    "ro": "",
+    "ru": ""
+   }
+  },
+  {
+   "id": "847d2f67-52de-4e3e-b7ea-320d42652cb9",
+   "href": "https://www.legis.md/cautare/getResults?doc_id=129338&lang=ro",
+   "title": {
+    "ro": "Legea nr. 86/2020 cu privire la organizațiile necomerciale ",
+    "ru": "Закон № 86/2020 о некоммерческих организациях."
+   },
+   "citation": {
+    "ro": "",
+    "ru": ""
+   }
+  },
+  {
+   "id": "lp110-2025",
+   "href": "https://www.legis.md/cautare/getResults?doc_id=149120&lang=ro",
+   "title": {
+    "ro": "Legea nr. 110/2025 cu privire la educația fizică și sport",
+    "ru": "Закон № 110/2025 о физической культуре и спорте"
+   },
+   "citation": {
+    "ro": "LP110/2025 · 22.05.2025 · legis.md",
+    "ru": "LP110/2025 · 22.05.2025 · legis.md"
+   }
+  }
+ ],
+ "news": [],
+ "clubs": [],
+ "generalRules": [],
+ "tournaments": [
+  {
+   "id": "053d59e8-87cc-43c6-9cde-221765ecdf1b",
+   "name": "EUROPEAN U15 CHAMPIONSHIPS",
+   "dateStart": "2026-10-07",
+   "dateEnd": "2026-10-10",
+   "place": "Norvegia, SOTRA",
+   "image": "/uploads/1795987946412-7e4ba5f9.jpg",
+   "description": "",
+   "contactName": "",
+   "contactPhone": ""
+  },
+  {
+   "id": "faaa93b6-8f4f-4bbe-908b-fc7b5f1692d6",
+   "name": "Campionatul Național la Badminton, Republica Moldova",
+   "dateStart": "2026-11-27",
+   "dateEnd": "2026-11-29",
+   "place": "",
+   "image": "/uploads/1795987502038-9d9dcc5e.jpg",
+   "description": "",
+   "contactName": "",
+   "contactPhone": "",
+   "resultsHref": "https://www.tournamentsoftware.com/sport/winners.aspx?id=5607cc0b-98ec-4701-897e-3a9abcbb3700"
+  }
+ ],
+ "team": [],
+ "externalEvents": [
+  {
+   "id": "3241a392",
+   "source": "bec",
+   "name": "YONEX Estonian International 2026",
+   "dateStart": "2026-01-08",
+   "dateEnd": "2026-01-11",
+   "place": "Estonia",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=615C8565-158C-4541-8452-D02FDEC1E608&tournament_tab=overview"
+  },
+  {
+   "id": "1bc6a400",
+   "source": "bec",
+   "name": "VICTOR Swedish Open 2026 hosted by PONG",
+   "dateStart": "2026-01-15",
+   "dateEnd": "2026-01-18",
+   "place": "Sweden",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=9E8674CD-EBFE-40D6-B83F-857F6120452C&tournament_tab=overview"
+  },
+  {
+   "id": "da5d8758",
+   "source": "bec",
+   "name": "Scottish International Masters Championships 2026",
+   "dateStart": "2026-01-16",
+   "dateEnd": "2026-01-18",
+   "place": "",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=6477f656-5510-4b78-bae5-34f3f91b7e05&tournament_tab=overview"
+  },
+  {
+   "id": "d6040805",
+   "source": "bec",
+   "name": "RSL Iceland International 2026",
+   "dateStart": "2026-01-22",
+   "dateEnd": "2026-01-25",
+   "place": "Iceland",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=BCC7F4FE-B921-4F91-94D7-3A70D0290A32&tournament_tab=overview"
+  },
+  {
+   "id": "eed6d100",
+   "source": "bec",
+   "name": "Spanish U15 Open 2026",
+   "dateStart": "2026-01-29",
+   "dateEnd": "2026-02-01",
+   "place": "",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=e49f31f0-ff26-49f3-84a5-b1b2000581db&tournament_tab=overview"
+  },
+  {
+   "id": "6d2b06d0",
+   "source": "bec",
+   "name": "Spanish Open U17 2026",
+   "dateStart": "2026-01-29",
+   "dateEnd": "2026-02-01",
+   "place": "Spain",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=0165CB65-18E0-43CA-B528-BA62E138E4E5&tournament_tab=overview"
+  },
+  {
+   "id": "d5689bd0",
+   "source": "bec",
+   "name": "BABOLAT French International Borders 2026",
+   "dateStart": "2026-01-30",
+   "dateEnd": "2026-02-01",
+   "place": "",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=eb749d2c-cf05-4a64-9c22-717fec00aaa3&tournament_tab=overview"
+  },
+  {
+   "id": "70e3d9aa",
+   "source": "bec",
+   "name": "Azerbaijan International 2026",
+   "dateStart": "2026-02-03",
+   "dateEnd": "2026-02-08",
+   "place": "Azerbaijan",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=1A8E447A-C681-4881-AE97-2FD75E46792A&tournament_tab=overview"
+  },
+  {
+   "id": "57016482",
+   "source": "bec",
+   "name": "16th Multi Alarm Hungarian Junior Championships 2026 presented by VICTOR",
+   "dateStart": "2026-02-05",
+   "dateEnd": "2026-02-08",
+   "place": "Hungary",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=4BEE50AC-7378-4294-A0EA-BE2DAEB62456&tournament_tab=overview"
+  },
+  {
+   "id": "2f6eacb4",
+   "source": "bec",
+   "name": "2026 European Men's & Women's Team Championships",
+   "dateStart": "2026-02-11",
+   "dateEnd": "2026-02-15",
+   "place": "Türkiye",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=5F5010CC-F2A2-4E0C-ABF1-1540993110C0&tournament_tab=overview"
+  },
+  {
+   "id": "8091af1d",
+   "source": "bec",
+   "name": "YONEX France U17 Open 2026",
+   "dateStart": "2026-02-19",
+   "dateEnd": "2026-02-21",
+   "place": "France",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=4DBCAE72-8D13-468E-9DEA-A29484CF9CCC&tournament_tab=overview"
+  },
+  {
+   "id": "7b4b4195",
+   "source": "bec",
+   "name": "Czech Senior Open 2026",
+   "dateStart": "2026-02-20",
+   "dateEnd": "2026-02-22",
+   "place": "",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=01d9ae0c-f87c-449d-8437-accb5a0c072e&tournament_tab=overview"
+  },
+  {
+   "id": "059366d1",
+   "source": "bec",
+   "name": "YONEX German Open 2026",
+   "dateStart": "2026-02-24",
+   "dateEnd": "2026-03-01",
+   "place": "Germany",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=0E719D29-897E-4BB9-86A7-A9A9C52A3B7A&tournament_tab=overview"
+  },
+  {
+   "id": "f9970616",
+   "source": "bec",
+   "name": "YONEX Dutch Junior International 2026",
+   "dateStart": "2026-02-25",
+   "dateEnd": "2026-03-01",
+   "place": "Netherlands",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=4F77A335-D726-439E-B60A-6798BA49D9B4&tournament_tab=overview"
+  },
+  {
+   "id": "f5fac711",
+   "source": "bec",
+   "name": "2. Living Sport Hungarian International U17 2026 powered by VICTOR",
+   "dateStart": "2026-02-27",
+   "dateEnd": "2026-03-01",
+   "place": "Hungary",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=B81BA6FA-F1CB-4DD2-9BE9-8B3A4DF36740&tournament_tab=overview"
+  },
+  {
+   "id": "3a683bae",
+   "source": "bec",
+   "name": "All England Open Badminton Championships 2026",
+   "dateStart": "2026-03-03",
+   "dateEnd": "2026-03-08",
+   "place": "England",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=1A1AB550-BF1E-4CE9-A774-82414E3D4405&tournament_tab=overview"
+  },
+  {
+   "id": "f026c7f8",
+   "source": "bec",
+   "name": "61st Portugal International Championships 2026",
+   "dateStart": "2026-03-04",
+   "dateEnd": "2026-03-08",
+   "place": "Portugal",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=CA2271FA-E9DD-4D4C-A305-F0EA6B476AAB&tournament_tab=overview"
+  },
+  {
+   "id": "e4b74703",
+   "source": "bec",
+   "name": "YONEX German Junior 2026",
+   "dateStart": "2026-03-04",
+   "dateEnd": "2026-03-08",
+   "place": "Germany",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=5D3CCE74-B42D-447B-8F00-0F1A9F10B2FA&tournament_tab=overview"
+  },
+  {
+   "id": "f88e9357",
+   "source": "bec",
+   "name": "YONEX Swiss Open 2026",
+   "dateStart": "2026-03-10",
+   "dateEnd": "2026-03-15",
+   "place": "Switzerland",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=CB5214B2-C4BB-42B6-B01A-C235234AD3DB&tournament_tab=overview"
+  },
+  {
+   "id": "f3c778d1",
+   "source": "bec",
+   "name": "2nd Multi Alarm Youth International 2026 - EU15C seeding tournament",
+   "dateStart": "2026-03-12",
+   "dateEnd": "2026-03-15",
+   "place": "",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=2f6c0149-62b7-4fda-b31c-a3e66d626d22&tournament_tab=overview"
+  },
+  {
+   "id": "37b3b79d",
+   "source": "bec",
+   "name": "IBERDROLA Spanish Open 2026",
+   "dateStart": "2026-03-13",
+   "dateEnd": "2026-03-15",
+   "place": "Spain",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=9EE9D937-2883-4446-AA95-D52528037F4E&tournament_tab=overview"
+  },
+  {
+   "id": "3288d8d7",
+   "source": "bec",
+   "name": "MALOW YONEX Polish U17 International 2026",
+   "dateStart": "2026-03-13",
+   "dateEnd": "2026-03-15",
+   "place": "Poland",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=8FF7092A-97BF-490A-ADC1-D5E1AE3176FA&tournament_tab=overview"
+  },
+  {
+   "id": "a2a7d1e1",
+   "source": "bec",
+   "name": "Spanish Para Badminton International 2026 - II",
+   "dateStart": "2026-03-16",
+   "dateEnd": "2026-03-22",
+   "place": "Spain",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=58A28401-D407-402E-8153-D535C0CFEBF2&tournament_tab=overview"
+  },
+  {
+   "id": "79bfba45",
+   "source": "bec",
+   "name": "Orleans Masters Badminton 2026 presented by VICTOR",
+   "dateStart": "2026-03-17",
+   "dateEnd": "2026-03-22",
+   "place": "France",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=FE0B73DA-C309-4636-9A64-C98F30A38315&tournament_tab=overview"
+  },
+  {
+   "id": "577c0ccb",
+   "source": "bec",
+   "name": "Polish Open 2026 presented by YONEX",
+   "dateStart": "2026-03-18",
+   "dateEnd": "2026-03-22",
+   "place": "Poland",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=C6292EA7-0C6B-425D-8680-C453D43309E0&tournament_tab=overview"
+  },
+  {
+   "id": "8631d069",
+   "source": "bec",
+   "name": "Spanish Para Badminton International 2026 - I",
+   "dateStart": "2026-03-25",
+   "dateEnd": "2026-03-29",
+   "place": "Spain",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=073D8129-C292-4E17-80FB-A346C9CF809B&tournament_tab=overview"
+  },
+  {
+   "id": "78ea4546",
+   "source": "bec",
+   "name": "OLIVER Czech U17 International 2026",
+   "dateStart": "2026-03-26",
+   "dateEnd": "2026-03-28",
+   "place": "Czechia",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=3EDA5F70-81F4-459E-B406-EDC302BDCA8C&tournament_tab=overview"
+  },
+  {
+   "id": "2ab2d2dd",
+   "source": "bec",
+   "name": "IV Polish Open Seniors 2026",
+   "dateStart": "2026-03-27",
+   "dateEnd": "2026-03-29",
+   "place": "",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=b16ca3e8-ba40-42dc-bd3f-242a10b19970&tournament_tab=overview"
+  },
+  {
+   "id": "301b6ce2",
+   "source": "bec",
+   "name": "1st Hungarian Future Series 2026 presented by VICTOR",
+   "dateStart": "2026-04-01",
+   "dateEnd": "2026-04-04",
+   "place": "Hungary",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=2FB4F82D-BA69-4943-BB10-3415E5816668&tournament_tab=overview"
+  },
+  {
+   "id": "405bc973",
+   "source": "bec",
+   "name": "FZ FORZA Alpes International U19 2026",
+   "dateStart": "2026-04-02",
+   "dateEnd": "2026-04-05",
+   "place": "France",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=3D40E0B6-96A1-40BB-B7F1-9898184C35BC&tournament_tab=overview"
+  },
+  {
+   "id": "5b15e0f8",
+   "source": "bec",
+   "name": "VICTOR JOT U17 2026",
+   "dateStart": "2026-04-03",
+   "dateEnd": "2026-04-05",
+   "place": "Belgium",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=A17CED7C-4A02-4313-805E-7612E1EA67F3&tournament_tab=overview"
+  },
+  {
+   "id": "4c062ec7",
+   "source": "bec",
+   "name": "VICTOR JOT U15 2026 - EU15C seeding tournament",
+   "dateStart": "2026-04-04",
+   "dateEnd": "2026-04-06",
+   "place": "",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=444b9f9d-7e57-406c-b92d-6c63b5b492b7&tournament_tab=overview"
+  },
+  {
+   "id": "ba98612f",
+   "source": "bec",
+   "name": "2026 European Championships",
+   "dateStart": "2026-04-06",
+   "dateEnd": "2026-04-12",
+   "place": "Spain",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=25A4DDB1-A76C-4A9C-B486-B5E9588D8C4A&tournament_tab=overview"
+  },
+  {
+   "id": "37832415",
+   "source": "bec",
+   "name": "Bulgarian U11, U13, U15 International 2026",
+   "dateStart": "2026-04-06",
+   "dateEnd": "2026-04-09",
+   "place": "",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=16610c7a-ef67-4465-bedc-d92d1a2a39e1&tournament_tab=overview"
+  },
+  {
+   "id": "fc0e65ea",
+   "source": "bec",
+   "name": "Bulgaria U17 International 2026",
+   "dateStart": "2026-04-07",
+   "dateEnd": "2026-04-09",
+   "place": "Bulgaria",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=2B627D52-AA8D-4559-811F-E0A2429254CE&tournament_tab=overview"
+  },
+  {
+   "id": "0d605eb7",
+   "source": "bec",
+   "name": "14. International YONEX Refrath-Cup U15 2026",
+   "dateStart": "2026-04-07",
+   "dateEnd": "2026-04-09",
+   "place": "",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=98b7f074-7a51-4616-939e-527387871cc6&tournament_tab=overview"
+  },
+  {
+   "id": "35fdbcd8",
+   "source": "bec",
+   "name": "Kawasaki Youth International Trenčín 2026",
+   "dateStart": "2026-04-09",
+   "dateEnd": "2026-04-12",
+   "place": "",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=8579114e-366a-4291-b78b-cf6398459798&tournament_tab=overview"
+  },
+  {
+   "id": "2fc660cf",
+   "source": "bec",
+   "name": "I Portugal Youth 2026",
+   "dateStart": "2026-04-09",
+   "dateEnd": "2026-04-11",
+   "place": "",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=7bd4fb46-099a-4883-ada0-e3d77a8a8df1&tournament_tab=overview"
+  },
+  {
+   "id": "2e3b804e",
+   "source": "bec",
+   "name": "Swedish U17 International 2026",
+   "dateStart": "2026-04-10",
+   "dateEnd": "2026-04-12",
+   "place": "Sweden",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=76A7DF87-78B3-452A-BAE2-ED7877106DBD&tournament_tab=overview"
+  },
+  {
+   "id": "ba4aa3c1",
+   "source": "bec",
+   "name": "Swedish Junior 2026",
+   "dateStart": "2026-04-10",
+   "dateEnd": "2026-04-12",
+   "place": "Sweden",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=C4D6E463-A974-410E-98B7-BD3DAF929230&tournament_tab=overview"
+  },
+  {
+   "id": "1a232745",
+   "source": "bec",
+   "name": "108th YONEX All England Seniors (Masters) Badminton Championships 2026",
+   "dateStart": "2026-04-10",
+   "dateEnd": "2026-04-12",
+   "place": "",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=9fff8391-5250-4d80-87a1-baf11298a7c4&tournament_tab=overview"
+  },
+  {
+   "id": "34303214",
+   "source": "bec",
+   "name": "Czechia Para Badminton International 2026 (Tournament with Classification)",
+   "dateStart": "2026-04-14",
+   "dateEnd": "2026-04-19",
+   "place": "Czechia",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=EAECD98D-17D4-42DF-B9E5-A413DAFCD29D&tournament_tab=overview"
+  },
+  {
+   "id": "a3e2aa36",
+   "source": "bec",
+   "name": "2026 Bulgarian Junior U19 International",
+   "dateStart": "2026-04-16",
+   "dateEnd": "2026-04-19",
+   "place": "Bulgaria",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=F3B970B7-3FCE-4CEA-8339-2527E3A37293&tournament_tab=overview"
+  },
+  {
+   "id": "0c1c129c",
+   "source": "bec",
+   "name": "Malta International 2026 presented by VICTOR",
+   "dateStart": "2026-04-16",
+   "dateEnd": "2026-04-19",
+   "place": "Malta",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=3DAC0DBC-EAEC-409B-B627-994A4B6B84C2&tournament_tab=overview"
+  },
+  {
+   "id": "7dfb8aa8",
+   "source": "bec",
+   "name": "YONEX Finnish International 2026",
+   "dateStart": "2026-04-23",
+   "dateEnd": "2026-04-26",
+   "place": "Finland",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=F9C2D890-591F-4208-BA1C-E80DBA1E3BD6&tournament_tab=overview"
+  },
+  {
+   "id": "e924c9ae",
+   "source": "bec",
+   "name": "VICTOR Cyprus Junior 2026",
+   "dateStart": "2026-04-24",
+   "dateEnd": "2026-04-26",
+   "place": "Cyprus",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=00DA15B5-44BD-4F86-A28B-B704E6100282&tournament_tab=overview"
+  },
+  {
+   "id": "5497efdc",
+   "source": "bec",
+   "name": "YONEX Bozner Cup U17 International 2026",
+   "dateStart": "2026-04-24",
+   "dateEnd": "2026-04-26",
+   "place": "Italy",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=E25ACEA1-E59B-4B58-8781-D99D563E0400&tournament_tab=overview"
+  },
+  {
+   "id": "4f8a91f1",
+   "source": "bec",
+   "name": "YONEX Luxembourg Open 2026",
+   "dateStart": "2026-04-30",
+   "dateEnd": "2026-05-03",
+   "place": "Luxembourg",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=B0204676-8DA1-45B2-AD59-5270201E79CE&tournament_tab=overview"
+  },
+  {
+   "id": "6a4ddc5d",
+   "source": "bec",
+   "name": "VICTOR Irish Masters Open 2026",
+   "dateStart": "2026-05-01",
+   "dateEnd": "2026-05-03",
+   "place": "",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=730cfeca-5299-47a4-b0f8-687d15cd40a2&tournament_tab=overview"
+  },
+  {
+   "id": "0f627cee",
+   "source": "bec",
+   "name": "DUBROVNIK VALAMAR Junior Open 2026 presented by YONEX",
+   "dateStart": "2026-05-01",
+   "dateEnd": "2026-05-03",
+   "place": "Croatia",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=62F76378-BB42-4843-A9CF-F748103E0ACE&tournament_tab=overview"
+  },
+  {
+   "id": "0aa14124",
+   "source": "bec",
+   "name": "Austrian U17 Open 2026",
+   "dateStart": "2026-05-01",
+   "dateEnd": "2026-05-03",
+   "place": "Austria",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=032D9949-31EA-48CC-A82A-3D8F72345B11&tournament_tab=overview"
+  },
+  {
+   "id": "e739cbfb",
+   "source": "bec",
+   "name": "7th Austrian Senior Open 2026 sponsored by VICTOR Austria",
+   "dateStart": "2026-05-01",
+   "dateEnd": "2026-05-03",
+   "place": "",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=6ece2abe-033b-4847-9ecd-76a41d1df26f&tournament_tab=overview"
+  },
+  {
+   "id": "8709d0d6",
+   "source": "bec",
+   "name": "BOZNER FRÜEHLING Youth Tournament 2026",
+   "dateStart": "2026-05-01",
+   "dateEnd": "2026-05-03",
+   "place": "",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=16355f7f-0153-466f-9389-3df5486f98e8&tournament_tab=overview"
+  },
+  {
+   "id": "ad1adb63",
+   "source": "bec",
+   "name": "1st Living Sport Hungarian Youth International 2026",
+   "dateStart": "2026-05-01",
+   "dateEnd": "2026-05-03",
+   "place": "",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=6366a40e-2c6a-417f-a972-7636b9cdf654&tournament_tab=overview"
+  },
+  {
+   "id": "9912827d",
+   "source": "bec",
+   "name": "KAWASAKI Slovak Open 2026",
+   "dateStart": "2026-05-06",
+   "dateEnd": "2026-05-09",
+   "place": "Slovakia",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=04115E23-C4E4-4911-9888-397DE48BD947&tournament_tab=overview"
+  },
+  {
+   "id": "12825c8f",
+   "source": "bec",
+   "name": "I FEEL SLOVENIA LI-NING Open 2026",
+   "dateStart": "2026-05-13",
+   "dateEnd": "2026-05-17",
+   "place": "Slovenia",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=968054AD-3788-4559-8D12-A9AE2CC8390E&tournament_tab=overview"
+  },
+  {
+   "id": "905491a2",
+   "source": "bec",
+   "name": "Adria U17 International 2026",
+   "dateStart": "2026-05-15",
+   "dateEnd": "2026-05-17",
+   "place": "Croatia",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=9D3FC820-BFE1-47C9-98D0-A27139F32B0A&tournament_tab=overview"
+  },
+  {
+   "id": "77cc792d",
+   "source": "bec",
+   "name": "Adria Youth International 2026",
+   "dateStart": "2026-05-15",
+   "dateEnd": "2026-05-17",
+   "place": "",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=f207b6dd-1dfd-44aa-b941-e1a41ffe499c&tournament_tab=overview"
+  },
+  {
+   "id": "c1cf84b2",
+   "source": "bec",
+   "name": "Danish Junior Open 2026 - EU15C seeding tournament",
+   "dateStart": "2026-05-16",
+   "dateEnd": "2026-05-17",
+   "place": "",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=12842bbb-9aa9-431d-a628-c34574d942f9&tournament_tab=overview"
+  },
+  {
+   "id": "84400329",
+   "source": "bec",
+   "name": "VICTOR Bulgaria Junior Open 2026",
+   "dateStart": "2026-05-21",
+   "dateEnd": "2026-05-24",
+   "place": "Bulgaria",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=6A995567-371A-4189-9C73-2DAD7822B59A&tournament_tab=overview"
+  },
+  {
+   "id": "7e8995ef",
+   "source": "bec",
+   "name": "Austrian Open 2026",
+   "dateStart": "2026-05-21",
+   "dateEnd": "2026-05-24",
+   "place": "Austria",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=08E9C88E-0904-4703-9EDB-B2976233ADE6&tournament_tab=overview"
+  },
+  {
+   "id": "f4426ddb",
+   "source": "bec",
+   "name": "RSL Lithuanian U17 International 2026",
+   "dateStart": "2026-05-22",
+   "dateEnd": "2026-05-24",
+   "place": "Lithuania",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=06B2AF0F-0A79-4F7E-BF34-00176AB65502&tournament_tab=overview"
+  },
+  {
+   "id": "df3c3712",
+   "source": "bec",
+   "name": "RSL Lithuanian Junior 2026",
+   "dateStart": "2026-05-22",
+   "dateEnd": "2026-05-24",
+   "place": "Lithuania",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=005248BE-6CD5-4887-B5BB-9C94891C11CB&tournament_tab=overview"
+  },
+  {
+   "id": "527f25e8",
+   "source": "bec",
+   "name": "XLI SELL Student Games 2026",
+   "dateStart": "2026-05-22",
+   "dateEnd": "2026-05-24",
+   "place": "",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=369bc161-aa86-46b4-ba40-2a517863d81d&tournament_tab=overview"
+  },
+  {
+   "id": "c34d5f0a",
+   "source": "bec",
+   "name": "International Lithuanian Open Grand Prix 2026 (Cancelled)",
+   "dateStart": "2026-05-22",
+   "dateEnd": "2026-05-24",
+   "place": "",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=ca521a1d-7b8b-4ee8-8304-0e9eaa77e9f0&tournament_tab=overview"
+  },
+  {
+   "id": "4dd02984",
+   "source": "bec",
+   "name": "YONEX Bonn International 2026",
+   "dateStart": "2026-05-27",
+   "dateEnd": "2026-05-30",
+   "place": "Germany",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=E447E449-79B8-4779-9A37-225FC585171C&tournament_tab=overview"
+  },
+  {
+   "id": "ce6c4d73",
+   "source": "bec",
+   "name": "YONEX Czech Youth International 2026 - EU15C seeding tournament",
+   "dateStart": "2026-05-28",
+   "dateEnd": "2026-05-31",
+   "place": "",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=3ebffffe-b277-4227-978e-4c6249fb9cc4&tournament_tab=overview"
+  },
+  {
+   "id": "d1914417",
+   "source": "bec",
+   "name": "STATE Denmark Challenge 2026 presented by RSL",
+   "dateStart": "2026-05-28",
+   "dateEnd": "2026-05-31",
+   "place": "Denmark",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=D51E89F1-3A71-4129-9AE6-9972D33A937F&tournament_tab=overview"
+  },
+  {
+   "id": "f22bdb8c",
+   "source": "bec",
+   "name": "YONEX 3 Borders 2026",
+   "dateStart": "2026-05-29",
+   "dateEnd": "2026-05-31",
+   "place": "France",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=A1C99411-0DD5-43AD-BA0F-7591BBCD9B53&tournament_tab=overview"
+  },
+  {
+   "id": "a310408d",
+   "source": "bec",
+   "name": "YONEX Polish International Festival 2026",
+   "dateStart": "2026-05-29",
+   "dateEnd": "2026-05-31",
+   "place": "",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=a5418962-910c-4f4c-a1b1-37eef7ed2fb3&tournament_tab=overview"
+  },
+  {
+   "id": "ba566188",
+   "source": "bec",
+   "name": "YONEX Polish Masters U17 2026",
+   "dateStart": "2026-05-29",
+   "dateEnd": "2026-05-31",
+   "place": "Poland",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=28573B27-C1A9-44DD-84F4-E6C170342145&tournament_tab=overview"
+  },
+  {
+   "id": "362d4ea0",
+   "source": "bec",
+   "name": "RSL Latvia International 2026",
+   "dateStart": "2026-06-03",
+   "dateEnd": "2026-06-07",
+   "place": "Latvia",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=4B4BDBC9-6023-4589-8B2D-463E1FFFFC0B&tournament_tab=overview"
+  },
+  {
+   "id": "1660bd69",
+   "source": "bec",
+   "name": "Spanish International 2026",
+   "dateStart": "2026-06-05",
+   "dateEnd": "2026-06-07",
+   "place": "Spain",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=8AEA09B6-8134-4A1D-944F-902A8302ED55&tournament_tab=overview"
+  },
+  {
+   "id": "e46f1da3",
+   "source": "bec",
+   "name": "13. VICTOR Hofsteig Youth International 2026",
+   "dateStart": "2026-06-05",
+   "dateEnd": "2026-06-07",
+   "place": "",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=c76ccf4e-f293-463a-a2c1-81ccf2b6c5b7&tournament_tab=overview"
+  },
+  {
+   "id": "097fe81c",
+   "source": "bec",
+   "name": "1st MULTI ALARM International Senior Tournament 2026",
+   "dateStart": "2026-06-05",
+   "dateEnd": "2026-06-07",
+   "place": "",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=754850bf-a3f1-4e20-b1e7-b886f8e1e3c5&tournament_tab=overview"
+  },
+  {
+   "id": "06fb546e",
+   "source": "bec",
+   "name": "YONEX German U17 Open 2026",
+   "dateStart": "2026-06-05",
+   "dateEnd": "2026-06-07",
+   "place": "Germany",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=6CF26A7A-FBFF-4F6E-AD38-F7504C87DF2D&tournament_tab=overview"
+  },
+  {
+   "id": "857d7771",
+   "source": "bec",
+   "name": "Valence Alpes International 2026 presented by FZ FORZA",
+   "dateStart": "2026-06-11",
+   "dateEnd": "2026-06-14",
+   "place": "France",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=897C9596-FC78-4368-8190-B6ADDC778507&tournament_tab=overview"
+  },
+  {
+   "id": "d6e054a2",
+   "source": "bec",
+   "name": "Armenian Youth Open 2026",
+   "dateStart": "2026-06-11",
+   "dateEnd": "2026-06-14",
+   "place": "",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=5c0c9d5a-e856-4363-9bc1-35e8af1c66ac&tournament_tab=overview"
+  },
+  {
+   "id": "3c5a6390",
+   "source": "bec",
+   "name": "4. Slovenia Senior International 2026",
+   "dateStart": "2026-06-12",
+   "dateEnd": "2026-06-14",
+   "place": "",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=f3734bbf-3b9c-4dd2-b608-3d7ed18fa8de&tournament_tab=overview"
+  },
+  {
+   "id": "d15704df",
+   "source": "bec",
+   "name": "BABOLAT French Para Badminton International 2026",
+   "dateStart": "2026-06-16",
+   "dateEnd": "2026-06-21",
+   "place": "France",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=31D420DF-7240-42FA-A2CB-C333F05BE559&tournament_tab=overview"
+  },
+  {
+   "id": "a35c52d9",
+   "source": "bec",
+   "name": "Serbian Youth International - Novi Sad 2026",
+   "dateStart": "2026-06-17",
+   "dateEnd": "2026-06-20",
+   "place": "",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=f4d4d339-e4f6-4dd3-9bab-730a341c8362&tournament_tab=overview"
+  },
+  {
+   "id": "afd87f7a",
+   "source": "bec",
+   "name": "Czech International Future Series 2026",
+   "dateStart": "2026-06-18",
+   "dateEnd": "2026-06-21",
+   "place": "Czechia",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=6914818D-1070-42D1-A123-CB0F432A9AE6&tournament_tab=overview"
+  },
+  {
+   "id": "db99cc2d",
+   "source": "bec",
+   "name": "Serbian U17 International - Novi Sad 2026",
+   "dateStart": "2026-06-19",
+   "dateEnd": "2026-06-21",
+   "place": "Serbia",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=0BD939CC-A631-4B6B-92FA-75A8C33B0299&tournament_tab=overview"
+  },
+  {
+   "id": "dff14507",
+   "source": "bec",
+   "name": "British & Irish Para Badminton International 2026",
+   "dateStart": "2026-06-24",
+   "dateEnd": "2026-06-28",
+   "place": "Ireland",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=30629C0F-B26A-4BFD-9E2E-2313C03BAC44&tournament_tab=overview"
+  },
+  {
+   "id": "d0a77a5a",
+   "source": "bec",
+   "name": "YONEX Italian Open 2026",
+   "dateStart": "2026-06-25",
+   "dateEnd": "2026-06-28",
+   "place": "Italy",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=A5BAFB03-C795-4881-A861-228FA6FF8CA8&tournament_tab=overview"
+  },
+  {
+   "id": "267fa23a",
+   "source": "bec",
+   "name": "RSL Liepaja Beach U17 2026",
+   "dateStart": "2026-06-25",
+   "dateEnd": "2026-06-27",
+   "place": "Latvia",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=14B54F90-9E1C-4C9B-9BA2-2E6CCFB199CA&tournament_tab=overview"
+  },
+  {
+   "id": "9515b593",
+   "source": "bec",
+   "name": "23. International Hexen-Cup Konstanz 2026",
+   "dateStart": "2026-06-27",
+   "dateEnd": "2026-06-28",
+   "place": "",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=d2959799-c073-40e0-ac92-cf3b5d4b7080&tournament_tab=overview"
+  },
+  {
+   "id": "3b9a8023",
+   "source": "bec",
+   "name": "HEBAR U17 Bulgaria Open 2026",
+   "dateStart": "2026-07-02",
+   "dateEnd": "2026-07-05",
+   "place": "Bulgaria",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=49393747-DE64-4F33-8217-4527AF255CA9&tournament_tab=overview"
+  },
+  {
+   "id": "5c6dd21a",
+   "source": "bec",
+   "name": "FZ FORZA Future Series Nouvelle-Aquitaine 2026",
+   "dateStart": "2026-07-02",
+   "dateEnd": "2026-07-05",
+   "place": "France",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=7FC45D5B-632F-4C65-BA44-AB2F1CC19F4E&tournament_tab=overview"
+  },
+  {
+   "id": "8b1959a2",
+   "source": "bec",
+   "name": "Beround NK AirBadminton 2026 & Beround AirBadminton Experience 2026 TRIPLES",
+   "dateStart": "2026-07-04",
+   "dateEnd": "2026-07-05",
+   "place": "Netherlands",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=5BB7A515-2FB9-4FC8-B57E-A5473237F0CF&tournament_tab=overview"
+  },
+  {
+   "id": "499a8f97",
+   "source": "bec",
+   "name": "Italian Junior 2026 (Cancelled)",
+   "dateStart": "2026-07-09",
+   "dateEnd": "2026-07-12",
+   "place": "Italy",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=E24A32E0-5BAA-4BBF-BF62-587654E36D0A&tournament_tab=overview"
+  },
+  {
+   "id": "e7132232",
+   "source": "bec",
+   "name": "Istanbul Youth Open 2026",
+   "dateStart": "2026-07-09",
+   "dateEnd": "2026-07-12",
+   "place": "",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=11ab016a-8ad1-4496-979f-5148d0fe6a35&tournament_tab=overview"
+  },
+  {
+   "id": "fcb7b615",
+   "source": "bec",
+   "name": "Istanbul U17 Open 2026",
+   "dateStart": "2026-07-10",
+   "dateEnd": "2026-07-12",
+   "place": "Türkiye",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=B0B1FD74-1A5F-44F1-B8C3-7584FC3088E5&tournament_tab=overview"
+  },
+  {
+   "id": "319a74fb",
+   "source": "bec",
+   "name": "YONEX All England Junior Badminton Championships 2026",
+   "dateStart": "2026-07-17",
+   "dateEnd": "2026-07-19",
+   "place": "England",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=5FAA0B83-15B8-449B-A767-E7538FAAF879&tournament_tab=overview"
+  },
+  {
+   "id": "ee286096",
+   "source": "bec",
+   "name": "NAVEK Türkiye Junior International 2026",
+   "dateStart": "2026-07-22",
+   "dateEnd": "2026-07-25",
+   "place": "Türkiye",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=DBCDD8FA-2B31-4C97-80EE-654022BEB59C&tournament_tab=overview"
+  },
+  {
+   "id": "3c95cb88",
+   "source": "bec",
+   "name": "VICTOR AirBadminton Bulgarian International 2026",
+   "dateStart": "2026-07-24",
+   "dateEnd": "2026-07-26",
+   "place": "",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=c9c682e9-828c-4284-a1aa-bb028deefd27&tournament_tab=overview"
+  },
+  {
+   "id": "6575eba6",
+   "source": "bec",
+   "name": "EUSA - Badminton 2026",
+   "dateStart": "2026-07-26",
+   "dateEnd": "2026-08-01",
+   "place": "",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=8b914eaa-3e3f-4def-991c-c8a45adffd6f&tournament_tab=overview"
+  },
+  {
+   "id": "4f76d644",
+   "source": "bec",
+   "name": "VICTOR U19 Irish Open 2026",
+   "dateStart": "2026-08-07",
+   "dateEnd": "2026-08-09",
+   "place": "Ireland",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=9B0977B9-F434-467D-9464-8A3B1B4B13F8&tournament_tab=overview"
+  },
+  {
+   "id": "05072a89",
+   "source": "bec",
+   "name": "Belgian Senior Open 2026",
+   "dateStart": "2026-08-07",
+   "dateEnd": "2026-08-09",
+   "place": "",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=d964b34a-a42e-453b-81b2-837516ef7269&tournament_tab=overview"
+  },
+  {
+   "id": "9355b9b9",
+   "source": "bec",
+   "name": "FZ FORZA French U17 International 2026",
+   "dateStart": "2026-08-14",
+   "dateEnd": "2026-08-16",
+   "place": "France",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=E508963D-AC6E-424B-BA5B-F8BE45E4E524&tournament_tab=overview"
+  },
+  {
+   "id": "69fe3e2a",
+   "source": "bec",
+   "name": "Azerbaijan Junior Open 2026",
+   "dateStart": "2026-08-14",
+   "dateEnd": "2026-08-16",
+   "place": "Azerbaijan",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=04960BA2-4FDD-4171-903A-E76DBC84371C&tournament_tab=overview"
+  },
+  {
+   "id": "27a313ee",
+   "source": "bec",
+   "name": "2026 European Junior Team Championships",
+   "dateStart": "2026-08-18",
+   "dateEnd": "2026-08-22",
+   "place": "Hungary",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=61EF6F5F-A05A-40DA-B58B-2216225ED496&tournament_tab=overview"
+  },
+  {
+   "id": "94f66c40",
+   "source": "bec",
+   "name": "Danish Junior Cup U17 2026",
+   "dateStart": "2026-08-21",
+   "dateEnd": "2026-08-23",
+   "place": "Denmark",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=C8C2BC83-C109-4DE1-B447-406D5D74DAB4&tournament_tab=overview"
+  },
+  {
+   "id": "71f5ee62",
+   "source": "bec",
+   "name": "2026 European Junior Championships",
+   "dateStart": "2026-08-22",
+   "dateEnd": "2026-08-27",
+   "place": "Hungary",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=3C2CF768-BB05-40CA-BDCE-A68109B5B613&tournament_tab=overview"
+  },
+  {
+   "id": "3a4ab2a6",
+   "source": "bec",
+   "name": "Mediterranean Games",
+   "dateStart": "2026-08-22",
+   "dateEnd": "2026-08-28",
+   "place": "",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=c7ee04c0-0b1a-40dd-b6ed-978c9deec43f&tournament_tab=overview"
+  },
+  {
+   "id": "b4fb8d09",
+   "source": "bec",
+   "name": "32. TEM MIRNA U17 International 2026",
+   "dateStart": "2026-08-28",
+   "dateEnd": "2026-08-30",
+   "place": "Slovenia",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=154A73D5-EF56-44CE-B91F-5E3AD317562B&tournament_tab=overview"
+  },
+  {
+   "id": "763bbb2d",
+   "source": "bec",
+   "name": "PUZANT KASSABIAN YOUTH 2026",
+   "dateStart": "2026-08-28",
+   "dateEnd": "2026-08-30",
+   "place": "",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=b118e3fe-a87d-4d73-b376-98508fa83b9a&tournament_tab=overview"
+  },
+  {
+   "id": "4d0cb49d",
+   "source": "bec",
+   "name": "32nd Tem Mirna Youth International 2027",
+   "dateStart": "2026-08-28",
+   "dateEnd": "2026-08-30",
+   "place": "",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=2d08ed6d-a5a6-4d1b-b2df-eee709c51176&tournament_tab=overview"
+  },
+  {
+   "id": "245654d2",
+   "source": "bec",
+   "name": "Polish U19 Open 2026 presented by VICTOR",
+   "dateStart": "2026-09-04",
+   "dateEnd": "2026-09-06",
+   "place": "Poland",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=C10FEC3D-EB7F-4B05-9CE4-3C1B85F2A500&tournament_tab=overview"
+  },
+  {
+   "id": "f6f9f9f8",
+   "source": "bec",
+   "name": "International Badminton Festival 2026",
+   "dateStart": "2026-09-04",
+   "dateEnd": "2026-09-06",
+   "place": "",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=ef571c31-1336-4001-b664-84f878f893a4&tournament_tab=overview"
+  },
+  {
+   "id": "29864772",
+   "source": "bec",
+   "name": "YONEX Belgian International 2026",
+   "dateStart": "2026-09-09",
+   "dateEnd": "2026-09-12",
+   "place": "Belgium",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=E7302B68-B6C9-4A0C-B3EF-2A2C50B65DA5&tournament_tab=overview"
+  },
+  {
+   "id": "cd593f8d",
+   "source": "bec",
+   "name": "RSL Lithuanian International 2026",
+   "dateStart": "2026-09-10",
+   "dateEnd": "2026-09-13",
+   "place": "Lithuania",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=6590D99D-CBBD-4136-8363-029CE2C27328&tournament_tab=overview"
+  },
+  {
+   "id": "c69c962e",
+   "source": "bec",
+   "name": "Danish Junior Cup 2026",
+   "dateStart": "2026-09-11",
+   "dateEnd": "2026-09-13",
+   "place": "Denmark",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=A6CA3E96-B6D4-4332-B631-E136729B70FE&tournament_tab=overview"
+  },
+  {
+   "id": "a47d8289",
+   "source": "bec",
+   "name": "RSL Sigulda U17 Open 2026",
+   "dateStart": "2026-09-11",
+   "dateEnd": "2026-09-13",
+   "place": "Latvia",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=D04C850E-BF86-4AA3-8450-3B7CF026BDCB&tournament_tab=overview"
+  },
+  {
+   "id": "9ef6897f",
+   "source": "bec",
+   "name": "Polish International 2026 presented by YONEX",
+   "dateStart": "2026-09-16",
+   "dateEnd": "2026-09-20",
+   "place": "Poland",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=2B2D8CD9-EDF8-47BA-8970-DE8110083C3E&tournament_tab=overview"
+  },
+  {
+   "id": "361ffedd",
+   "source": "bec",
+   "name": "YONEX Belgian Junior 2026",
+   "dateStart": "2026-09-18",
+   "dateEnd": "2026-09-20",
+   "place": "Belgium",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=0A656852-9996-48F4-8FB7-542C2D2C5C8A&tournament_tab=overview"
+  },
+  {
+   "id": "09c20473",
+   "source": "bec",
+   "name": "10th LI-NING Zagreb U17 Open 2026",
+   "dateStart": "2026-09-18",
+   "dateEnd": "2026-09-20",
+   "place": "Croatia",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=B94210E8-F0F8-4BCF-8472-4EFEA6FA3EF1&tournament_tab=overview"
+  },
+  {
+   "id": "10c19996",
+   "source": "bec",
+   "name": "13th Li-Ning Zagreb Youth Open 2026",
+   "dateStart": "2026-09-18",
+   "dateEnd": "2026-09-20",
+   "place": "",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=c715584a-27c1-4271-a813-967ae2168e9e&tournament_tab=overview"
+  },
+  {
+   "id": "da66692e",
+   "source": "bec",
+   "name": "2026 European Senior Championships",
+   "dateStart": "2026-09-19",
+   "dateEnd": "2026-09-27",
+   "place": "Italy",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=CC7C6F6B-949E-4A29-B7FF-54D537610F5B&tournament_tab=overview"
+  },
+  {
+   "id": "03a7cc37",
+   "source": "bec",
+   "name": "VICTOR Croatian International 2026",
+   "dateStart": "2026-09-24",
+   "dateEnd": "2026-09-27",
+   "place": "Croatia",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=B6E0D058-2810-4605-A7A1-288B8B92E89B&tournament_tab=overview"
+  },
+  {
+   "id": "06c26090",
+   "source": "bec",
+   "name": "Slovak Youth U17 International 2026",
+   "dateStart": "2026-09-25",
+   "dateEnd": "2026-09-27",
+   "place": "Slovakia",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=8209A855-108F-42B5-9FBC-53E6AFAEA013&tournament_tab=overview"
+  },
+  {
+   "id": "90e305cd",
+   "source": "bec",
+   "name": "Slovak Youth International U13 2026",
+   "dateStart": "2026-09-25",
+   "dateEnd": "2026-09-27",
+   "place": "",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=ad350de4-2694-4207-9dd7-a09ca26564aa&tournament_tab=overview"
+  },
+  {
+   "id": "1774697e",
+   "source": "bec",
+   "name": "YONEX Dutch Open 2026",
+   "dateStart": "2026-09-30",
+   "dateEnd": "2026-10-04",
+   "place": "Netherlands",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=16D87ED8-FDD3-480A-94E6-04FC8212C7D1&tournament_tab=overview"
+  },
+  {
+   "id": "cf9e6149",
+   "source": "bec",
+   "name": "YONEX Bulgarian International Championship 2026",
+   "dateStart": "2026-10-01",
+   "dateEnd": "2026-10-04",
+   "place": "Bulgaria",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=06C8C4BA-B4D5-4C28-8504-E7D566E8AC3A&tournament_tab=overview"
+  },
+  {
+   "id": "445e644e",
+   "source": "bec",
+   "name": "CLASH OF CLANS Arctic Open 2026 powered by YONEX",
+   "dateStart": "2026-10-06",
+   "dateEnd": "2026-10-11",
+   "place": "Finland",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=A0E6DE07-D611-4333-BAF3-2D53D2C3A0E1&tournament_tab=overview"
+  },
+  {
+   "id": "cc0f1baf",
+   "source": "bec",
+   "name": "2026 European U15 Championships",
+   "dateStart": "2026-10-07",
+   "dateEnd": "2026-10-10",
+   "place": "Norway",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=F8CB3888-9B68-4FB8-9280-B636A44A39F7&tournament_tab=overview"
+  },
+  {
+   "id": "43e70d02",
+   "source": "bec",
+   "name": "NAVEK Türkiye International Challenge 2026",
+   "dateStart": "2026-10-07",
+   "dateEnd": "2026-10-11",
+   "place": "Türkiye",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=9316B88B-27D4-4D88-ADA5-4C7120500809&tournament_tab=overview"
+  },
+  {
+   "id": "03f9926e",
+   "source": "bec",
+   "name": "YONEX German Ruhr U17 International 2026",
+   "dateStart": "2026-10-07",
+   "dateEnd": "2026-10-10",
+   "place": "Germany",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=AA888146-573F-465B-9215-AA703FC94CEF&tournament_tab=overview"
+  },
+  {
+   "id": "bd4dd878",
+   "source": "bec",
+   "name": "YONEX German Ruhr U19 International 2026",
+   "dateStart": "2026-10-07",
+   "dateEnd": "2026-10-10",
+   "place": "Germany",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=E639D1EC-759A-4C4D-9F63-7E060F50DD66&tournament_tab=overview"
+  },
+  {
+   "id": "767053a7",
+   "source": "bec",
+   "name": "YONEX German Ruhr U15 International 2026",
+   "dateStart": "2026-10-09",
+   "dateEnd": "2026-10-11",
+   "place": "",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=90e8d948-c410-4e88-97fa-12279398374b&tournament_tab=overview"
+  },
+  {
+   "id": "621f6aa1",
+   "source": "bec",
+   "name": "VICTOR Denmark Open 2026",
+   "dateStart": "2026-10-13",
+   "dateEnd": "2026-10-18",
+   "place": "Denmark",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=280293F8-8DB0-437B-8290-4A65B4A3A494&tournament_tab=overview"
+  },
+  {
+   "id": "1ad5641f",
+   "source": "bec",
+   "name": "Yerevan Mayor's Cup 2026",
+   "dateStart": "2026-10-14",
+   "dateEnd": "2026-10-17",
+   "place": "",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=097b41c3-0e08-4275-a1c4-56d8a8a33fcf&tournament_tab=overview"
+  },
+  {
+   "id": "4f2a16a9",
+   "source": "bec",
+   "name": "YONEX BYD Czech Open 2026",
+   "dateStart": "2026-10-15",
+   "dateEnd": "2026-10-18",
+   "place": "Czechia",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=67AA1D4C-A174-4A52-93FE-90958D364790&tournament_tab=overview"
+  },
+  {
+   "id": "fd805539",
+   "source": "bec",
+   "name": "VICTOR DENMARK Junior 2026",
+   "dateStart": "2026-10-15",
+   "dateEnd": "2026-10-17",
+   "place": "Denmark",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=62C94641-3E8C-419E-80EB-D747B154EEAC&tournament_tab=overview"
+  },
+  {
+   "id": "bc93c919",
+   "source": "bec",
+   "name": "VICTOR Denmark Junior U17 2026",
+   "dateStart": "2026-10-15",
+   "dateEnd": "2026-10-17",
+   "place": "Denmark",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=F05DB9B2-FC47-448B-9F97-8C4DAC539F3F&tournament_tab=overview"
+  },
+  {
+   "id": "20a66f72",
+   "source": "bec",
+   "name": "VICTOR Denmark Senior 2026",
+   "dateStart": "2026-10-16",
+   "dateEnd": "2026-10-18",
+   "place": "",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=d23772b0-91d8-41e8-93d1-859e957ccccc&tournament_tab=overview"
+  },
+  {
+   "id": "f71c1f1b",
+   "source": "bec",
+   "name": "YONEX French Open 2026",
+   "dateStart": "2026-10-20",
+   "dateEnd": "2026-10-25",
+   "place": "France",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=02C81098-27CE-498C-AABD-8C520607CEAD&tournament_tab=overview"
+  },
+  {
+   "id": "db39f4c1",
+   "source": "bec",
+   "name": "Hellas International 2026",
+   "dateStart": "2026-10-20",
+   "dateEnd": "2026-10-23",
+   "place": "Greece",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=FD0483F1-A943-43D3-B74A-AE283E91D815&tournament_tab=overview"
+  },
+  {
+   "id": "9529102c",
+   "source": "bec",
+   "name": "Luxembourg U17 2026",
+   "dateStart": "2026-10-23",
+   "dateEnd": "2026-10-25",
+   "place": "Luxembourg",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=E1C0A097-D226-49DE-97A9-14EDA49D81A5&tournament_tab=overview"
+  },
+  {
+   "id": "d9ae113f",
+   "source": "bec",
+   "name": "RSL Finnish Youth 2026",
+   "dateStart": "2026-10-23",
+   "dateEnd": "2026-10-25",
+   "place": "",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=f0663166-6834-4662-8e20-f767bc589697&tournament_tab=overview"
+  },
+  {
+   "id": "139b4505",
+   "source": "bec",
+   "name": "RSL Finnish U17 Open 2026",
+   "dateStart": "2026-10-24",
+   "dateEnd": "2026-10-25",
+   "place": "Finland",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=623AE814-CAAD-49E1-A271-9E52CADE7016&tournament_tab=overview"
+  },
+  {
+   "id": "dac0309c",
+   "source": "bec",
+   "name": "HYLO Open 2026",
+   "dateStart": "2026-10-27",
+   "dateEnd": "2026-11-01",
+   "place": "Germany",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=A2064CBE-3609-4248-82A6-A51558F34FB9&tournament_tab=overview"
+  },
+  {
+   "id": "76be690f",
+   "source": "bec",
+   "name": "51th VICTOR FZ FORZA Hungarian International Championships",
+   "dateStart": "2026-10-28",
+   "dateEnd": "2026-10-31",
+   "place": "Hungary",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=C3C2B600-2CFB-4535-8F73-008B62A7F83A&tournament_tab=overview"
+  },
+  {
+   "id": "fe8e3bc6",
+   "source": "bec",
+   "name": "LI-NING Slovenia Junior International 2026",
+   "dateStart": "2026-10-29",
+   "dateEnd": "2026-10-31",
+   "place": "Slovenia",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=679B677E-C5DE-449A-BBAA-E382F8F3EF5C&tournament_tab=overview"
+  },
+  {
+   "id": "3098bfe8",
+   "source": "bec",
+   "name": "Hellas Youth International 2026",
+   "dateStart": "2026-10-29",
+   "dateEnd": "2026-11-01",
+   "place": "",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=4e78e9c6-9467-4133-aa04-cbebfb7a0998&tournament_tab=overview"
+  },
+  {
+   "id": "ce008f53",
+   "source": "bec",
+   "name": "Austrian U17 International 2026 (Cancelled)",
+   "dateStart": "2026-10-30",
+   "dateEnd": "2026-11-01",
+   "place": "Austria",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=7FF54EE6-5801-4F48-AD7D-2F63A154F6EB&tournament_tab=overview"
+  },
+  {
+   "id": "e6182300",
+   "source": "bec",
+   "name": "Hellas U17 International 2026",
+   "dateStart": "2026-10-30",
+   "dateEnd": "2026-11-01",
+   "place": "Greece",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=1A116FCE-E653-47DE-9F24-660FAB468972&tournament_tab=overview"
+  },
+  {
+   "id": "3b871bbe",
+   "source": "bec",
+   "name": "FZ FORZA Norwegian International 2026",
+   "dateStart": "2026-11-05",
+   "dateEnd": "2026-11-08",
+   "place": "Norway",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=0F6E06C8-B825-4C38-BA07-23DDF9E5CDD6&tournament_tab=overview"
+  },
+  {
+   "id": "166bdb0a",
+   "source": "bec",
+   "name": "YONEX Polish International U19 2026",
+   "dateStart": "2026-11-06",
+   "dateEnd": "2026-11-08",
+   "place": "Poland",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=91D9C6C4-5529-49EF-B0D4-062008CD3C09&tournament_tab=overview"
+  },
+  {
+   "id": "1d7c9b48",
+   "source": "bec",
+   "name": "LI-NING Ljubljana U17 Cup 2026",
+   "dateStart": "2026-11-06",
+   "dateEnd": "2026-11-08",
+   "place": "Slovenia",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=41BB170A-F1C1-479D-8A61-98FA8054D12F&tournament_tab=overview"
+  },
+  {
+   "id": "af73322e",
+   "source": "bec",
+   "name": "YONEX Polish international festival 2026",
+   "dateStart": "2026-11-06",
+   "dateEnd": "2026-11-08",
+   "place": "",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=349827f4-168f-4782-9188-570f996f87ec&tournament_tab=overview"
+  },
+  {
+   "id": "43db15e5",
+   "source": "bec",
+   "name": "AIG VICTOR Irish Open 2026",
+   "dateStart": "2026-11-11",
+   "dateEnd": "2026-11-14",
+   "place": "Ireland",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=29E421F7-9592-4FBC-98F7-D92BD0ECD960&tournament_tab=overview"
+  },
+  {
+   "id": "e951d735",
+   "source": "bec",
+   "name": "Ibiza Spanish International U15 2026",
+   "dateStart": "2026-11-13",
+   "dateEnd": "2026-11-15",
+   "place": "",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=dd5e43b6-d2a4-43d8-a263-2dd2c32b8c78&tournament_tab=overview"
+  },
+  {
+   "id": "ff345aea",
+   "source": "bec",
+   "name": "Spanish International U17 2026",
+   "dateStart": "2026-11-13",
+   "dateEnd": "2026-11-15",
+   "place": "Spain",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=3E6B8192-12D7-4B49-A95B-85B03D2F3F01&tournament_tab=overview"
+  },
+  {
+   "id": "3e6aebcc",
+   "source": "bec",
+   "name": "Czech Junior Orlová International 2026",
+   "dateStart": "2026-11-13",
+   "dateEnd": "2026-11-15",
+   "place": "Czechia",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=646379DE-C3B5-4B96-AD1E-2A9A92E9A723&tournament_tab=overview"
+  },
+  {
+   "id": "5baee574",
+   "source": "bec",
+   "name": "Swedish Youth Games 2026",
+   "dateStart": "2026-11-13",
+   "dateEnd": "2026-11-15",
+   "place": "Sweden",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=E26A1297-DD01-45C8-827C-C2AD29F09DDA&tournament_tab=overview"
+  },
+  {
+   "id": "5e3797f9",
+   "source": "bec",
+   "name": "Hellas Seniors International 2026",
+   "dateStart": "2026-11-13",
+   "dateEnd": "2026-11-15",
+   "place": "",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=d8b41015-37ba-4158-a627-7e607e5fcc8f&tournament_tab=overview"
+  },
+  {
+   "id": "67a8a98f",
+   "source": "bec",
+   "name": "NAVEK Türkiye International Future Series 2026",
+   "dateStart": "2026-11-18",
+   "dateEnd": "2026-11-22",
+   "place": "Türkiye",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=3D31CE15-5BF0-4522-A27F-1D0F94CCAE56&tournament_tab=overview"
+  },
+  {
+   "id": "2ae4a41c",
+   "source": "bec",
+   "name": "Scottish Open 2026",
+   "dateStart": "2026-11-19",
+   "dateEnd": "2026-11-22",
+   "place": "Scotland",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=FFD6326E-23C8-4F0C-BEE8-EF4D18CF6B6A&tournament_tab=overview"
+  },
+  {
+   "id": "46250335",
+   "source": "bec",
+   "name": "VI U17 Portugal Open 2026",
+   "dateStart": "2026-11-20",
+   "dateEnd": "2026-11-22",
+   "place": "Portugal",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=AFAE9BB9-E2B7-4DD5-9AC1-85B126277A2A&tournament_tab=overview"
+  },
+  {
+   "id": "62ce08bf",
+   "source": "bec",
+   "name": "KAWASAKI Slovak Junior 2026",
+   "dateStart": "2026-11-20",
+   "dateEnd": "2026-11-22",
+   "place": "Slovakia",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=92C93B3D-9E4E-4274-B536-AB705C562187&tournament_tab=overview"
+  },
+  {
+   "id": "4057d65d",
+   "source": "bec",
+   "name": "VICTOR Cyprus Youth International 2026",
+   "dateStart": "2026-11-25",
+   "dateEnd": "2026-11-28",
+   "place": "",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=fa0603ad-b5cf-4ef7-834d-0abec60831e2&tournament_tab=overview"
+  },
+  {
+   "id": "a764a3f3",
+   "source": "bec",
+   "name": "YONEX Welsh International Open 2026",
+   "dateStart": "2026-11-26",
+   "dateEnd": "2026-11-29",
+   "place": "Wales",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=3DFEFDE0-5527-470A-A145-112167290130&tournament_tab=overview"
+  },
+  {
+   "id": "24153019",
+   "source": "bec",
+   "name": "XVIII Portugal Junior International 2026",
+   "dateStart": "2026-11-27",
+   "dateEnd": "2026-11-29",
+   "place": "Portugal",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=89320343-4145-4F7E-87C8-4B7B550A06C2&tournament_tab=overview"
+  },
+  {
+   "id": "1c638520",
+   "source": "bec",
+   "name": "VICTOR Cyprus U17 International 2026",
+   "dateStart": "2026-11-27",
+   "dateEnd": "2026-11-29",
+   "place": "Cyprus",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=954D86F7-3F9D-4C8F-8CDF-DCCBF961AC84&tournament_tab=overview"
+  },
+  {
+   "id": "2e3c1167",
+   "source": "bec",
+   "name": "2027 European Mixed Team Championships Qualification - Czechia",
+   "dateStart": "2026-12-02",
+   "dateEnd": "2026-12-06",
+   "place": "Czechia",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=5D4AF0AB-9EC8-47D0-A0F7-210DB1328A7D&tournament_tab=overview"
+  },
+  {
+   "id": "c805092f",
+   "source": "bec",
+   "name": "2027 European Mixed Team Championships Qualification - Poland",
+   "dateStart": "2026-12-02",
+   "dateEnd": "2026-12-06",
+   "place": "Poland",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=41814426-3A80-47AC-9D09-481A7FF4F467&tournament_tab=overview"
+  },
+  {
+   "id": "21857d31",
+   "source": "bec",
+   "name": "I FEEL SLOVENIA LI-NING Future Series 2026",
+   "dateStart": "2026-12-10",
+   "dateEnd": "2026-12-13",
+   "place": "Slovenia",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=F4B2F5D9-C246-46F2-92BC-D4ED05FA6369&tournament_tab=overview"
+  },
+  {
+   "id": "e88405b2",
+   "source": "bec",
+   "name": "RSL Estonian U17 International 2026",
+   "dateStart": "2026-12-10",
+   "dateEnd": "2026-12-12",
+   "place": "Estonia",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=6C919F09-A66F-40B3-8928-0127CA219513&tournament_tab=overview"
+  },
+  {
+   "id": "a7f25216",
+   "source": "bec",
+   "name": "RSL Estonian Junior 2026",
+   "dateStart": "2026-12-10",
+   "dateEnd": "2026-12-12",
+   "place": "Estonia",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=E8BE92BE-872E-4EB5-AF24-A94935E36A89&tournament_tab=overview"
+  },
+  {
+   "id": "b0c58f21",
+   "source": "bec",
+   "name": "RSL Estonian Youth International 2026",
+   "dateStart": "2026-12-10",
+   "dateEnd": "2026-12-12",
+   "place": "",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=340a23e9-013c-49b7-9dd1-8414174c63b8&tournament_tab=overview"
+  },
+  {
+   "id": "85492e02",
+   "source": "bec",
+   "name": "Azerbaijan Caspian Cup 2026 (Cancelled)",
+   "dateStart": "2026-12-17",
+   "dateEnd": "2026-12-20",
+   "place": "Azerbaijan",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=3F50E802-D4D9-42D1-8F0C-1A4566C6778F&tournament_tab=overview"
+  },
+  {
+   "id": "918166a0",
+   "source": "bec",
+   "name": "Badminton Planet Youth Tournament 2026",
+   "dateStart": "2026-12-28",
+   "dateEnd": "2026-12-30",
+   "place": "Netherlands",
+   "level": "",
+   "url": "https://badmintoneurope.com/web/corporate/tournament?tournament_code=84F5E514-E024-424F-8668-F5945E3AF3F2&tournament_tab=overview"
+  }
+ ]
 }

@@ -169,6 +169,19 @@ export type SiteExternalNewsSettings = {
   maxHomeItems: number
 }
 
+export type ExternalEventSource = 'bec' | 'bwf'
+
+export type SiteExternalEvent = {
+  id: string
+  name: string
+  dateStart: string
+  dateEnd: string
+  place: string
+  level: string
+  source: ExternalEventSource
+  url?: string
+}
+
 export type SiteData = {
   contact: SiteContact
   about: SiteAbout
@@ -179,6 +192,20 @@ export type SiteData = {
   generalRules: SiteRuleDoc[]
   team: SiteTeamMember[]
   externalNews?: SiteExternalNewsSettings
+  externalEvents?: SiteExternalEvent[]
+}
+
+export function externalEventStatus(row: SiteExternalEvent, today = todayIso()) {
+  const start = (row.dateStart || '').slice(0, 10)
+  const end = (row.dateEnd || row.dateStart || '').slice(0, 10)
+  if (!start) return 'upcoming'
+  if (end && end < today) return 'completed'
+  if (start > today) return 'upcoming'
+  return 'ongoing'
+}
+
+export function sortedExternalEvents(rows: SiteExternalEvent[] | undefined) {
+  return [...(rows ?? [])].sort((a, b) => (a.dateStart || '').localeCompare(b.dateStart || ''))
 }
 
 const emptySocial = (): SiteSocial => ({
@@ -550,6 +577,19 @@ export function normalizeSite(raw: unknown): SiteData {
         contactPhone: asString(item.contactPhone),
         rulesHref: asString(item.rulesHref) || undefined,
         resultsHref: asString(item.resultsHref) || undefined,
+      }
+    }),
+    externalEvents: asArray(data.externalEvents).map((entry) => {
+      const item = (entry && typeof entry === 'object' ? entry : {}) as LooseRecord
+      return {
+        id: asString(item.id) || newId(),
+        name: asString(item.name),
+        dateStart: asString(item.dateStart),
+        dateEnd: asString(item.dateEnd),
+        place: asString(item.place),
+        level: asString(item.level),
+        source: item.source === 'bwf' ? 'bwf' : 'bec',
+        url: asString(item.url) || undefined,
       }
     }),
     team: asArray(data.team).map((entry) => {

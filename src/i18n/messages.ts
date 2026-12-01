@@ -143,6 +143,10 @@ export type Messages = {
     colPlace: string
     colRules: string
     colResults: string
+    intlTitle: string
+    intlLede: string
+    intlOfficial: string
+    intlMore: string
     register: string
     contacts: string
     back: string
@@ -419,6 +423,10 @@ const ro: Messages = {
     venue: 'Locație',
     pastTitle: 'Competiții trecute',
     pastLink: 'Arhiva',
+    intlTitle: 'Calendar internațional',
+    intlLede: 'Turnee europene (BEC) și mondiale (BWF) — pentru orientarea sportivilor și cluburilor.',
+    intlOfficial: 'Calendarele oficiale: Badminton Europe · BWF',
+    intlMore: 'Arată întregul calendar',
   },
   news: {
     kicker: 'Știri',
@@ -689,6 +697,10 @@ const ru: Messages = {
     venue: 'Площадка',
     pastTitle: 'Прошедшие соревнования',
     pastLink: 'Архив',
+    intlTitle: 'Международный календарь',
+    intlLede: 'Турниры европейские (BEC) и мировые (BWF) — для ориентации спортсменов и клубов.',
+    intlOfficial: 'Официальные календари: Badminton Europe · BWF',
+    intlMore: 'Показать весь календарь',
   },
   news: {
     kicker: 'Новости',
@@ -958,6 +970,10 @@ const en: Messages = {
     venue: 'Venue',
     pastTitle: 'Past competitions',
     pastLink: 'Archive',
+    intlTitle: 'International calendar',
+    intlLede: 'European (BEC) and world (BWF) tournaments — for athletes and clubs.',
+    intlOfficial: 'Official calendars: Badminton Europe · BWF',
+    intlMore: 'Show the full calendar',
   },
   news: {
     kicker: 'News',
