@@ -44,10 +44,6 @@ export function documentFilePath(id: string, download = false) {
   return download ? `${base}?download=1` : base
 }
 
-export function documentPagePath(id: string) {
-  return `/documents/${encodeURIComponent(id)}`
-}
-
 export type NewsStatus = 'draft' | 'published'
 
 export const NEWS_CATEGORIES = [

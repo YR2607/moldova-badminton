@@ -266,8 +266,6 @@ export function resolveRoute(pathname) {
   if (newsMatch) return { type: 'news', slug: decodeURIComponent(newsMatch[1]) }
   const compMatch = path.match(/^\/competitions\/([^/]+)$/)
   if (compMatch) return { type: 'tournament', id: decodeURIComponent(compMatch[1]) }
-  const docMatch = path.match(/^\/documents\/([^/]+)$/)
-  if (docMatch) return { type: 'document', id: decodeURIComponent(docMatch[1]) }
   return { type: 'notfound', path }
 }
 
@@ -480,25 +478,6 @@ function pageMetaFor(pathname, site, lang, base) {
     ]
     return meta
   }
-  if (route.type === 'document') {
-    const doc = (site.documents ?? []).find((item) => item.id === route.id)
-    if (!doc) {
-      meta.title = `404 · ${SITE_NAME}`
-      meta.robots = 'noindex,follow'
-      return meta
-    }
-    const title = pick(doc.title, lang) || t.nav.documents
-    const citation = pick(doc.citation, lang)
-    meta.title = `${title} · ${SITE_ABBR}`
-    meta.description = truncate(citation) || t.pages['/documents']?.[1] || t.metaDesc
-    meta.document = doc
-    meta.crumbs = [
-      { name: t.nav.home, url: `${base}/` },
-      { name: t.nav.documents, url: `${base}/documents` },
-      { name: title, url: meta.canonical },
-    ]
-    return meta
-  }
   return meta
 }
 
@@ -699,10 +678,6 @@ ${alternates}
       lastmod: (row.dateEnd || row.dateStart || '').slice(0, 10),
       priority: '0.8',
     })
-  }
-  for (const doc of site.documents ?? []) {
-    if (!doc.id) continue
-    push(`/documents/${doc.id}`, { priority: '0.6' })
   }
 
   return `<?xml version="1.0" encoding="UTF-8"?>
