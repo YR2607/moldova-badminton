@@ -1,8 +1,14 @@
 import { Link } from 'react-router-dom'
 import MediaImage from './MediaImage'
 import { formatPostDate } from '../data/site'
+import { parseVideoEmbed } from '../data/videoEmbed'
 import type { FeedItem } from '../data/externalNews'
 import { useI18n } from '../i18n/useI18n'
+
+function youtubeThumb(embedSrc: string): string | undefined {
+  const match = embedSrc.match(/youtube\.com\/embed\/([\w-]+)/)
+  return match ? `https://i.ytimg.com/vi/${match[1]}/hqdefault.jpg` : undefined
+}
 
 type Props = {
   item: FeedItem
@@ -20,14 +26,30 @@ export default function FeedNewsCard({ item, variant = 'standard' }: Props) {
   const sourceLabel = t.newsSources[item.source]
   const dateIso = item.date.length > 10 ? item.date.slice(0, 10) : item.date
 
+  const videoEmbed = item.videoUrl ? parseVideoEmbed(item.videoUrl) : null
+  const thumb = item.image || (videoEmbed ? youtubeThumb(videoEmbed.src) : undefined)
+
   const body = (
     <>
-      <MediaImage
-        src={item.image}
-        alt={item.imageAlt || item.title}
-        ratio="wide"
-        eager={variant === 'featured'}
-      />
+      <div className="news-card-media">
+        {videoEmbed && !thumb ? (
+          <div className="media media-wide news-card-video-ph" aria-hidden="true" />
+        ) : (
+          <MediaImage
+            src={thumb}
+            alt={item.imageAlt || item.title}
+            ratio="wide"
+            eager={variant === 'featured'}
+          />
+        )}
+        {videoEmbed ? (
+          <span className="news-card-play" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+              <path d="M8 5.5v13l11-6.5z" />
+            </svg>
+          </span>
+        ) : null}
+      </div>
       <div className="news-card-body">
         <div className="news-card-meta">
           <span className={`news-source news-source-${item.source}`}>{sourceLabel}</span>

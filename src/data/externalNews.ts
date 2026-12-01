@@ -56,6 +56,7 @@ export type FeedItem = {
   category: string
   featured: boolean
   pinned: boolean
+  videoUrl?: string
   /** Internal route for federation articles */
   href?: string
   /** External original link for altius/bwf */
@@ -76,6 +77,7 @@ export function localFeedItem(item: SiteNews, locale: string): FeedItem {
     category: item.category || 'federation',
     featured: item.featured === true,
     pinned: item.pinned === true,
+    videoUrl: item.videoUrl,
     href: `/news/${item.slug || item.id}`,
   }
 }
@@ -130,6 +132,12 @@ export function mergeFeeds(
 
 /** Round-robin by source so one source never floods a short list. */
 export function interleaveBySource(items: FeedItem[], limit: number): FeedItem[] {
+  const pinnedItems = items.filter((it) => it.pinned)
+  const rest = items.filter((it) => !it.pinned)
+  if (pinnedItems.length > 0) {
+    return [...pinnedItems, ...interleaveBySource(rest, Math.max(0, limit - pinnedItems.length))].slice(0, limit)
+  }
+  items = rest
   const groups = new Map<FeedSource, FeedItem[]>()
   for (const it of items) {
     const list = groups.get(it.source) || []
