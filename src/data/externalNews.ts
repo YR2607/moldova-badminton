@@ -121,6 +121,8 @@ export function mergeFeeds(
   ]
   items.sort((a, b) => {
     if (a.pinned !== b.pinned) return a.pinned ? -1 : 1
+    const fed = (it: FeedItem) => (it.source === 'federation' ? 0 : 1)
+    if (fed(a) !== fed(b)) return fed(a) - fed(b)
     return b.date.localeCompare(a.date)
   })
   return items
