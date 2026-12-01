@@ -19,8 +19,8 @@ const NAV_KEYS = [
 const FOOT_KEYS = NAV_KEYS.filter((item) => item.to !== '/')
 
 const INTL_ORGS = [
-  { key: 'bwf', label: 'Badminton World Federation', href: 'https://bwfbadminton.com' },
-  { key: 'bec', label: 'Badminton Europe', href: 'https://badmintoneurope.com' },
+  { key: 'bwf', label: 'Badminton World Federation', href: 'https://bwfbadminton.com', logo: '/bwf-logo.svg' },
+  { key: 'bec', label: 'Badminton Europe', href: 'https://badmintoneurope.com', logo: '/bec-logo.jpg' },
 ]
 
 const COPYRIGHT_YEAR = new Date().getFullYear()
@@ -148,11 +148,8 @@ export default function Layout() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  <span className="partner-shuttle" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M12 15.5c-4.5-1.5-6.5-4-6.5-9.5l3 1.5 1.7-3 1.8 3 1.8-3 1.7 3 3-1.5c0 5.5-2 8-6.5 9.5z" />
-                      <path d="M12 15.5v3.2 M10 21.5h4" />
-                    </svg>
+                  <span className="partner-logo" aria-hidden="true">
+                    <img src={org.logo} alt="" loading="lazy" />
                   </span>
                   <span className="partner-text">
                     <strong>{org.key.toUpperCase()}</strong>

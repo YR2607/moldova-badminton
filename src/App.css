@@ -2944,43 +2944,36 @@ a:hover .news-card-play svg,
 .partner-card {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 10px 14px;
-  border-radius: 10px;
+  gap: 10px;
+  padding: 6px 12px 6px 6px;
+  border-radius: 9px;
   text-decoration: none;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.03);
+  transition: border-color 0.15s ease, background 0.15s ease;
 }
 
 .partner-card:hover {
-  transform: translateY(-1px);
-  border-color: rgba(255, 255, 255, 0.35);
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.06);
 }
 
-.partner-bwf {
-  background: linear-gradient(150deg, rgba(30, 90, 190, 0.4), rgba(15, 45, 110, 0.4));
-}
-
-.partner-bwf .partner-shuttle {
-  background: #2f7ee8;
-}
-
-.partner-bec {
-  background: linear-gradient(150deg, rgba(0, 150, 120, 0.35), rgba(0, 90, 90, 0.35));
-}
-
-.partner-bec .partner-shuttle {
-  background: #0ba37e;
-}
-
-.partner-shuttle {
+.partner-logo {
   flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 9px;
-  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  min-width: 44px;
+  padding: 4px 7px;
+  background: #fff;
+  border-radius: 7px;
+}
+
+.partner-logo img {
+  display: block;
+  height: 26px;
+  width: auto;
 }
 
 .partner-text {
@@ -2991,14 +2984,15 @@ a:hover .news-card-play svg,
 }
 
 .partner-text strong {
-  color: #fff;
-  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.82rem;
+  font-weight: 600;
   letter-spacing: 0.02em;
 }
 
 .partner-text small {
-  color: rgba(255, 255, 255, 0.65);
-  font-size: 0.76rem;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.7rem;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
