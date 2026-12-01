@@ -503,3 +503,79 @@ label.check input {
   color: var(--accent);
   font-weight: 600;
 }
+
+/* ——— SEO tab ——— */
+.seo-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: 0.6rem;
+  margin: 0 0 1rem;
+}
+
+.seo-stats > div {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.75rem;
+  background: var(--white);
+}
+
+.seo-stats dt {
+  font-size: 0.72rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.seo-stats dd {
+  margin: 0.15rem 0 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.seo-issues {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.seo-issue {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.7rem;
+  background: var(--white);
+}
+
+.seo-issue p {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.seo-issue code {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.seo-sev {
+  flex: 0 0 auto;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+}
+
+.seo-critical .seo-sev { background: #b3261e; color: #fff; }
+.seo-high .seo-sev { background: #b3261e1f; color: #b3261e; }
+.seo-medium .seo-sev { background: #e6a70029; color: #7a5b00; }
+.seo-low .seo-sev { background: var(--paper-2); color: var(--muted); }
+
+.seo-note {
+  margin-top: 1rem;
+  font-size: 0.8rem;
+}

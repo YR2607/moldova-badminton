@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build",
     "start": "node server/index.mjs",
     "lint": "oxlint",
+    "seo:check": "node scripts/seo-check.mjs",
     "preview": "npm run build && npm start"
   },
   "dependencies": {

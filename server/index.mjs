@@ -2,6 +2,15 @@ import fs from 'node:fs'
 import http from 'node:http'
 import path from 'node:path'
 import { dataPaths, ensureData, handleSiteRequest } from './site-api.mjs'
+import {
+  buildLlmsTxt,
+  buildRobots,
+  buildSeo,
+  buildSitemap,
+  isLocale,
+  readSite,
+  renderShell,
+} from './seo.mjs'
 
 const MIME = {
   '.css': 'text/css; charset=utf-8',
@@ -83,7 +92,36 @@ if (!fs.existsSync(path.join(dist, 'index.html'))) {
 const server = http.createServer(async (req, res) => {
   try {
     if (await handleSiteRequest(req, res)) return
-    const url = decodeURIComponent((req.url ?? '/').split('?')[0] || '/')
+    const rawUrl = req.url ?? '/'
+    const query = rawUrl.includes('?') ? rawUrl.slice(rawUrl.indexOf('?')) : ''
+    const url = decodeURIComponent(rawUrl.split('?')[0] || '/')
+    const langParam = new URLSearchParams(query).get('lang')
+    const lang = isLocale(langParam) ? langParam : 'ro'
+    const { siteFile } = dataPaths()
+
+    // Dynamic SEO routes — always fresh, built from site.json
+    if (url === '/sitemap.xml' && req.method === 'GET') {
+      res.statusCode = 200
+      res.setHeader('Content-Type', 'application/xml; charset=utf-8')
+      res.setHeader('Cache-Control', 'public, max-age=3600')
+      res.end(buildSitemap(readSite(siteFile)))
+      return
+    }
+    if (url === '/robots.txt' && req.method === 'GET') {
+      res.statusCode = 200
+      res.setHeader('Content-Type', 'text/plain; charset=utf-8')
+      res.setHeader('Cache-Control', 'public, max-age=86400')
+      res.end(buildRobots())
+      return
+    }
+    if ((url === '/llms.txt' || url === '/llms-full.txt') && req.method === 'GET') {
+      res.statusCode = 200
+      res.setHeader('Content-Type', 'text/plain; charset=utf-8')
+      res.setHeader('Cache-Control', 'public, max-age=3600')
+      res.end(buildLlmsTxt(readSite(siteFile), url === '/llms-full.txt'))
+      return
+    }
+
     const relative = path.normalize(url).replace(/^[/\\]+/, '').replace(/^(\.\.[/\\])+/, '')
     const file = path.resolve(dist, relative)
     if (!file.startsWith(dist + path.sep) && file !== dist) {
@@ -95,7 +133,18 @@ const server = http.createServer(async (req, res) => {
       sendFile(res, file)
       return
     }
-    sendFile(res, path.join(dist, 'index.html'), true)
+    // SPA route — serve index.html with injected per-route SEO shell
+    const index = path.join(dist, 'index.html')
+    if (fs.existsSync(index)) {
+      const seo = buildSeo(url, lang, readSite(siteFile))
+      const shell = renderShell(fs.readFileSync(index, 'utf8'), seo, readSite(siteFile))
+      res.statusCode = seo.route.type === 'notfound' ? 404 : 200
+      res.setHeader('Content-Type', 'text/html; charset=utf-8')
+      res.setHeader('Cache-Control', 'no-store')
+      res.end(shell)
+      return
+    }
+    sendFile(res, index, true)
   } catch (error) {
     res.statusCode = 500
     res.setHeader('Content-Type', 'text/plain; charset=utf-8')

@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { useI18n } from './i18n/useI18n'
 
 type MetaOptions = {
   title: string
@@ -18,6 +19,7 @@ function setMeta(attr: 'name' | 'property', key: string, content: string) {
 }
 
 export function usePageMeta({ title, description, image, type = 'website' }: MetaOptions) {
+  const { locale } = useI18n()
   useEffect(() => {
     const full = title ? `${title} · MBF` : 'Moldavian Badminton Federation'
     document.title = full
@@ -29,7 +31,12 @@ export function usePageMeta({ title, description, image, type = 'website' }: Met
     setMeta('property', 'og:title', full)
     setMeta('name', 'twitter:title', full)
     setMeta('property', 'og:type', type)
-    setMeta('property', 'og:url', location.href)
+    const url = new URL(location.href)
+    const canonicalUrl =
+      locale === 'ro'
+        ? `${url.origin}${url.pathname}`
+        : `${url.origin}${url.pathname}?lang=${locale}`
+    setMeta('property', 'og:url', canonicalUrl)
     setMeta('property', 'og:site_name', 'Moldavian Badminton Federation')
     let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')
     if (!canonical) {
@@ -37,12 +44,12 @@ export function usePageMeta({ title, description, image, type = 'website' }: Met
       canonical.setAttribute('rel', 'canonical')
       document.head.appendChild(canonical)
     }
-    canonical.setAttribute('href', location.href.split(/[?#]/)[0])
+    canonical.setAttribute('href', canonicalUrl)
     setMeta('name', 'twitter:card', image ? 'summary_large_image' : 'summary')
     if (image) {
       const abs = image.startsWith('http') ? image : `${location.origin}${image}`
       setMeta('property', 'og:image', abs)
       setMeta('name', 'twitter:image', abs)
     }
-  }, [title, description, image, type])
+  }, [title, description, image, type, locale])
 }

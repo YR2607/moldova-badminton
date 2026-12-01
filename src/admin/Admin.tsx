@@ -10,6 +10,7 @@ import CompetitionsTab from './CompetitionsTab'
 import ContactTab from './ContactTab'
 import ExternalTab from './ExternalTab'
 import NewsTab from './NewsTab'
+import SeoTab from './SeoTab'
 import TeamTab from './TeamTab'
 
 const TAB_GROUPS = [
@@ -29,6 +30,7 @@ const TAB_GROUPS = [
     items: [
       { id: 'about', label: 'О федерации' },
       { id: 'contact', label: 'Контакт' },
+      { id: 'seo', label: 'SEO' },
     ],
   },
 ] as const
@@ -164,6 +166,7 @@ export default function Admin() {
             <CompetitionsTab site={site} password={password} onSave={persist} />
           ) : null}
           {tab === 'team' ? <TeamTab site={site} password={password} onSave={persist} /> : null}
+          {tab === 'seo' ? <SeoTab /> : null}
         </main>
       </div>
     </div>

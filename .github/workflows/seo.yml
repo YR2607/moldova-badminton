@@ -1,0 +1,64 @@
+name: SEO
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Weekly audit — Mondays 06:00 UTC
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  seo-audit:
+    name: SEO audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
+
+      - name: SEO checks (sitemap, robots, meta, JSON-LD, hreflang, links)
+        run: npm run seo:check
+        env:
+          SITE_URL: https://moldovabadminton.md
+
+      - name: Lighthouse audit (non-blocking)
+        id: lighthouse
+        continue-on-error: true
+        run: |
+          PORT=3210 node server/index.mjs &
+          SERVER_PID=$!
+          for i in $(seq 1 20); do
+            curl -sf http://127.0.0.1:3210/health && break || sleep 0.5
+          done
+          npx --yes lighthouse@12 http://127.0.0.1:3210/ \
+            --quiet --chrome-flags="--headless --no-sandbox" \
+            --output=json --output-path=./lighthouse.json || true
+          kill $SERVER_PID 2>/dev/null || true
+          if [ -f lighthouse.json ]; then
+            node -e "const r=require('./lighthouse.json');const c=r.categories;console.log('Lighthouse:',Object.entries(c).map(([k,v])=>k+'='+Math.round(v.score*100)).join(' '))"
+          fi
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-report
+          path: lighthouse.json
+          if-no-files-found: ignore
+          retention-days: 14

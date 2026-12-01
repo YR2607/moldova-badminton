@@ -2,6 +2,8 @@ import { randomUUID } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import { handleExternalNewsRequest } from './external-news.mjs'
+import { auditSite } from './seo-audit.mjs'
+import { readSite } from './seo.mjs'
 
 const MAX_UPLOAD = 15 * 1024 * 1024
 const ALLOWED_TYPES = {
@@ -203,6 +205,15 @@ async function handleApi(req, res) {
     }
     writeSiteFile(siteFile, backupDir, await readBody(req))
     send(res, 200, { ok: true })
+    return true
+  }
+
+  if (req.method === 'GET' && url === '/api/seo-report') {
+    if (!isAuthorized(req)) {
+      send(res, 401, { ok: false, error: 'unauthorized' })
+      return true
+    }
+    send(res, 200, auditSite(readSite(siteFile)))
     return true
   }
 
