@@ -40,7 +40,6 @@ export default function DocumentDetail() {
   }
 
   const openHref = documentFilePath(doc.id)
-  const downloadHref = documentFilePath(doc.id, true)
 
   return (
     <PageShell>
@@ -64,9 +63,6 @@ export default function DocumentDetail() {
           <div className="cta-row">
             <a className="cta primary" href={openHref} target="_blank" rel="noreferrer">
               {t.documents.open}
-            </a>
-            <a className="cta ghost" href={downloadHref}>
-              {t.documents.download}
             </a>
             <Link className="cta ghost" to="/documents">
               {t.documents.back}

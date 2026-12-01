@@ -124,7 +124,6 @@ export type Messages = {
     title: string
     lede: string
     open: string
-    download: string
     back: string
     stableLink: string
     missingTitle: string
@@ -385,7 +384,6 @@ const ro: Messages = {
     title: 'Documente oficiale',
     lede: 'Acte din registrul legis.md și alte documente publice ale federației.',
     open: 'Deschide',
-    download: 'Descarcă',
     back: 'Înapoi la documente',
     stableLink: 'Link stabil',
     missingTitle: 'Document indisponibil',
@@ -660,7 +658,6 @@ const ru: Messages = {
     title: 'Официальные документы',
     lede: 'Акты из реестра legis.md и другие публичные документы федерации.',
     open: 'Открыть',
-    download: 'Скачать',
     back: 'К списку документов',
     stableLink: 'Стабильная ссылка',
     missingTitle: 'Документ недоступен',
@@ -934,7 +931,6 @@ const en: Messages = {
     title: 'Official documents',
     lede: 'Acts from the legis.md registry and other public federation documents.',
     open: 'Open',
-    download: 'Download',
     back: 'Back to documents',
     stableLink: 'Stable link',
     missingTitle: 'Document unavailable',
