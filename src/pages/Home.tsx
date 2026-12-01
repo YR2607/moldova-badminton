@@ -157,7 +157,34 @@ export default function Home() {
           </Link>
         }
       >
-        {groups.length === 0 ? (
+        {site.teamRoster ? (
+          <Link className="team-banner" to="/team">
+            <span className="team-banner-flag" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+            <span className="team-banner-body">
+              <strong>
+                {t.team.title} {site.teamRoster.year}
+              </strong>
+              <span className="team-banner-count">
+                {site.teamRoster.groups.reduce((sum, g) => sum + g.athletes.length, 0)}{' '}
+                {t.team.membersLabel} · {site.teamRoster.groups.length} {t.home.teamGroupsLabel}
+              </span>
+              <span className="team-banner-chips">
+                {site.teamRoster.groups.map((g) => (
+                  <span key={g.key}>
+                    {t.team.roster.groups[g.key as keyof typeof t.team.roster.groups] ?? g.key}
+                  </span>
+                ))}
+              </span>
+            </span>
+            <span className="team-banner-arrow" aria-hidden="true">
+              →
+            </span>
+          </Link>
+        ) : groups.length === 0 ? (
           <div className="team-empty">
             <p>{t.team.intro}</p>
             <ul className="team-cats">

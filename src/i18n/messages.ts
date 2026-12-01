@@ -89,6 +89,7 @@ export type Messages = {
     teamTitle: string
     teamDesc: string
     teamLink: string
+    teamGroupsLabel: string
     resultsTitle: string
     resultsDesc: string
     resultsLink: string
@@ -359,6 +360,7 @@ const ro: Messages = {
     teamTitle: 'Lotul național',
     teamDesc: 'Sportivii și staff-ul care reprezintă Moldova în competițiile internaționale.',
     teamLink: 'Tot lotul național',
+    teamGroupsLabel: 'grupe',
     resultsTitle: 'Rezultate',
     resultsDesc: 'Protocoale și linkuri către rezultatele confirmate oficial.',
     resultsLink: 'Arhiva rezultatelor',
@@ -658,6 +660,7 @@ const ru: Messages = {
     teamTitle: 'Национальная сборная',
     teamDesc: 'Спортсмены и тренерский штаб, представляющие Молдову на международной арене.',
     teamLink: 'Вся сборная',
+    teamGroupsLabel: 'групп',
     resultsTitle: 'Результаты',
     resultsDesc: 'Протоколы и ссылки на официально подтверждённые итоги.',
     resultsLink: 'Архив результатов',
@@ -956,6 +959,7 @@ const en: Messages = {
     teamTitle: 'National team',
     teamDesc: 'The athletes and staff representing Moldova in international competition.',
     teamLink: 'Full national team',
+    teamGroupsLabel: 'groups',
     resultsTitle: 'Results',
     resultsDesc: 'Protocols and links to officially confirmed results.',
     resultsLink: 'Results archive',
