@@ -26,13 +26,18 @@ export default function FileField({ label, value, onChange }: Props) {
         },
         body: JSON.stringify({ type, data }),
       })
-      const json = (await response.json()) as { url?: string; error?: string }
+      if (response.status === 413) throw new Error('too large')
+      const json = (await response.json().catch(() => ({}))) as { url?: string; error?: string }
       if (!response.ok || !json.url) {
         throw new Error(json.error || 'upload failed')
       }
       onChange(json.url)
-    } catch {
-      setError('Не удалось загрузить PDF (до 15 МБ)')
+    } catch (err) {
+      setError(
+        err instanceof Error && err.message === 'too large'
+          ? 'PDF слишком большой для прокси сервера — попробуйте файл меньше или вставьте URL'
+          : 'Не удалось загрузить PDF (до 15 МБ)',
+      )
     } finally {
       setBusy(false)
     }
