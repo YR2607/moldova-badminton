@@ -1,4 +1,5 @@
 import AthleteCard from '../components/AthleteCard'
+import PdfViewer from '../components/PdfViewer'
 import EmptyState from '../components/EmptyState'
 import PageHero from '../components/PageHero'
 import PageShell from '../components/PageShell'
@@ -30,31 +31,17 @@ export default function Team() {
         />
 
         <div className="page-body page-body-wide">
-          <div className="roster-doc-frame">
-            <div className="roster-doc-bar">
-              <span className="roster-doc-dots" aria-hidden="true">
-                <i />
-                <i />
-                <i />
-              </span>
-              <strong className="roster-doc-name">{docTitle}</strong>
-              <a
-                className="roster-doc-open"
-                href={documentFilePath(rosterDoc.id)}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {t.team.roster.openPdf} →
-              </a>
-            </div>
-            <div className="roster-pdf">
-              <iframe
-                src={documentFilePath(rosterDoc.id)}
-                title={docTitle}
-                loading="lazy"
-              />
-            </div>
+          <div className="roster-doc-simple">
+            <a
+              className="roster-doc-open"
+              href={documentFilePath(rosterDoc.id)}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {t.team.roster.openPdf} →
+            </a>
           </div>
+          <PdfViewer src={documentFilePath(rosterDoc.id)} title={docTitle} />
         </div>
       </PageShell>
     )
