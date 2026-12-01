@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { NavLink, Link } from 'react-router-dom'
 import CompetitionCard from '../components/CompetitionCard'
 import EmptyState from '../components/EmptyState'
@@ -31,10 +32,13 @@ function monthKey(iso: string): string {
   return (iso || '').slice(0, 7)
 }
 
-function monthLabel(key: string, locale: string): string {
+function monthLabel(key: string, locale: string, short = false): string {
   const d = new Date(`${key}-01T00:00:00`)
   if (Number.isNaN(d.getTime())) return key
-  const label = new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }).format(d)
+  const label = new Intl.DateTimeFormat(locale, {
+    month: short ? 'short' : 'long',
+    year: short ? '2-digit' : 'numeric',
+  }).format(d)
   return label.charAt(0).toUpperCase() + label.slice(1)
 }
 
@@ -42,7 +46,6 @@ function IntlRow({ row, locale }: { row: SiteExternalEvent; locale: string }) {
   const status = externalEventStatus(row)
   const inner = (
     <>
-      <span className={`evt-src evt-src-${row.source}`}>{row.source.toUpperCase()}</span>
       <div>
         <strong>{row.name}</strong>
         <span className="muted">
@@ -57,11 +60,11 @@ function IntlRow({ row, locale }: { row: SiteExternalEvent; locale: string }) {
   return (
     <li>
       {row.url ? (
-        <a className="intl-row" href={row.url} target="_blank" rel="noreferrer">
+        <a className={`intl-row intl-row-${row.source}`} href={row.url} target="_blank" rel="noreferrer">
           {inner}
         </a>
       ) : (
-        <div className="intl-row">{inner}</div>
+        <div className={`intl-row intl-row-${row.source}`}>{inner}</div>
       )}
     </li>
   )
@@ -85,6 +88,13 @@ export default function Competitions() {
     if (last && last.key === key) last.events.push(row)
     else months.push({ key, events: [row] })
   }
+
+  const [activeMonth, setActiveMonth] = useState<string>('')
+  const currentKey = activeMonth && months.some((m) => m.key === activeMonth) ? activeMonth : (months[0]?.key ?? '')
+  const current = months.find((m) => m.key === currentKey)
+  const currentIndex = months.findIndex((m) => m.key === currentKey)
+  const becEvents = (current?.events ?? []).filter((row) => row.source === 'bec')
+  const bwfEvents = (current?.events ?? []).filter((row) => row.source === 'bwf')
 
   return (
     <PageShell>
@@ -116,16 +126,78 @@ export default function Competitions() {
                 BWF
               </a>
             </p>
-            {months.map((month) => (
-              <div className="intl-month" key={month.key}>
-                <h3 className="intl-month-title">{monthLabel(month.key, locale)}</h3>
-                <ul className="result-rows">
-                  {month.events.map((row) => (
-                    <IntlRow key={row.id} row={row} locale={locale} />
-                  ))}
-                </ul>
+
+            <div className="intl-monthnav" role="tablist" aria-label={c.intlTitle}>
+              <button
+                type="button"
+                className="intl-nav-arrow"
+                disabled={currentIndex <= 0}
+                onClick={() => setActiveMonth(months[currentIndex - 1]?.key ?? '')}
+                aria-label="←"
+              >
+                ←
+              </button>
+              <div className="intl-months">
+                {months.map((month) => (
+                  <button
+                    key={month.key}
+                    type="button"
+                    role="tab"
+                    aria-selected={month.key === currentKey}
+                    className={`intl-month-pill${month.key === currentKey ? ' is-active' : ''}`}
+                    onClick={() => setActiveMonth(month.key)}
+                  >
+                    {monthLabel(month.key, locale, true)}
+                    <span className="intl-month-count">{month.events.length}</span>
+                  </button>
+                ))}
               </div>
-            ))}
+              <button
+                type="button"
+                className="intl-nav-arrow"
+                disabled={currentIndex >= months.length - 1}
+                onClick={() => setActiveMonth(months[currentIndex + 1]?.key ?? '')}
+                aria-label="→"
+              >
+                →
+              </button>
+            </div>
+
+            {current ? (
+              <div className="intl-month-view">
+                <h3 className="intl-month-title">{monthLabel(current.key, locale)}</h3>
+
+                {becEvents.length > 0 ? (
+                  <div className="intl-group">
+                    <h4 className="intl-group-title intl-group-bec">
+                      <span className="intl-group-dot" aria-hidden="true" />
+                      Badminton Europe
+                      <span className="intl-group-count">{becEvents.length}</span>
+                    </h4>
+                    <ul className="result-rows">
+                      {becEvents.map((row) => (
+                        <IntlRow key={row.id} row={row} locale={locale} />
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+
+                {bwfEvents.length > 0 ? (
+                  <div className="intl-group">
+                    <h4 className="intl-group-title intl-group-bwf">
+                      <span className="intl-group-dot" aria-hidden="true" />
+                      BWF — {c.intlBwfSuffix}
+                      <span className="intl-group-count">{bwfEvents.length}</span>
+                    </h4>
+                    <ul className="result-rows">
+                      {bwfEvents.map((row) => (
+                        <IntlRow key={row.id} row={row} locale={locale} />
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+              </div>
+            ) : null}
           </section>
         ) : null}
 

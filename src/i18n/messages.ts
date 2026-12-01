@@ -148,6 +148,7 @@ export type Messages = {
     intlOfficial: string
     intlMore: string
     nationalTitle: string
+    intlBwfSuffix: string
     register: string
     contacts: string
     back: string
@@ -429,6 +430,7 @@ const ro: Messages = {
     intlOfficial: 'Calendarele oficiale: Badminton Europe · BWF',
     intlMore: 'Arată întregul calendar',
     nationalTitle: 'Competiții naționale',
+    intlBwfSuffix: 'mondial',
   },
   news: {
     kicker: 'Știri',
@@ -704,6 +706,7 @@ const ru: Messages = {
     intlOfficial: 'Официальные календари: Badminton Europe · BWF',
     intlMore: 'Показать весь календарь',
     nationalTitle: 'Национальные соревнования',
+    intlBwfSuffix: 'мир',
   },
   news: {
     kicker: 'Новости',
@@ -978,6 +981,7 @@ const en: Messages = {
     intlOfficial: 'Official calendars: Badminton Europe · BWF',
     intlMore: 'Show the full calendar',
     nationalTitle: 'National competitions',
+    intlBwfSuffix: 'world',
   },
   news: {
     kicker: 'News',

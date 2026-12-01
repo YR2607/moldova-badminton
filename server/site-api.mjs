@@ -80,9 +80,16 @@ function mergeSeedDefaults(seedFile, siteFile) {
     for (const key of SEED_MERGE_KEYS) {
       const liveValue = live[key]
       const seedValue = seed[key]
-      const liveEmpty = liveValue == null || (Array.isArray(liveValue) && liveValue.length === 0)
-      if (liveEmpty && Array.isArray(seedValue) && seedValue.length > 0) {
+      if (!Array.isArray(seedValue) || seedValue.length === 0) continue
+      if (!Array.isArray(liveValue) || liveValue.length === 0) {
         live[key] = seedValue
+        changed = true
+        continue
+      }
+      const known = new Set(liveValue.map((row) => row && row.id))
+      const missing = seedValue.filter((row) => row && row.id && !known.has(row.id))
+      if (missing.length > 0) {
+        live[key] = [...liveValue, ...missing]
         changed = true
       }
     }
