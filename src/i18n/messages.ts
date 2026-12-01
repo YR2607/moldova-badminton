@@ -98,6 +98,8 @@ export type Messages = {
     devTitle: string
     devDesc: string
     intlTitle: string
+    bwfRole: string
+    becRole: string
     intlDesc: string
     partnersTitle: string
   }
@@ -370,6 +372,8 @@ const ro: Messages = {
     devDesc: 'Activitățile federației pentru sportivi, antrenori și arbitri.',
     intlTitle: 'Federații internaționale',
     intlDesc: 'MBF reprezintă Moldova în structurile mondiale și continentale ale badmintonului.',
+    bwfRole: 'Federația mondială — MBF este membru afiliat',
+    becRole: 'Confederația europeană — MBF este membru din 1995',
     partnersTitle: 'Parteneri',
   },
   about: {
@@ -670,6 +674,8 @@ const ru: Messages = {
     devDesc: 'Деятельность федерации для спортсменов, тренеров и судей.',
     intlTitle: 'Международные федерации',
     intlDesc: 'MBF представляет Молдову в мировых и континентальных структурах бадминтона.',
+    bwfRole: 'Всемирная федерация — MBF аффилированный член',
+    becRole: 'Европейская конфедерация — член с 1995 года',
     partnersTitle: 'Партнёры',
   },
   about: {
@@ -969,6 +975,8 @@ const en: Messages = {
     devDesc: 'Federation activities for athletes, coaches and referees.',
     intlTitle: 'International federations',
     intlDesc: 'MBF represents Moldova in the world and continental badminton structures.',
+    bwfRole: 'World governing body — MBF is an affiliated member',
+    becRole: 'European confederation — member since 1995',
     partnersTitle: 'Partners',
   },
   about: {

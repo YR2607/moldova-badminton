@@ -26,12 +26,14 @@ const INTL = [
     abbr: 'BWF',
     name: 'Badminton World Federation',
     href: 'https://bwfbadminton.com',
+    logo: '/bwf-logo.svg',
   },
   {
     key: 'bec',
     abbr: 'BEC',
     name: 'Badminton Europe',
     href: 'https://badmintoneurope.com',
+    logo: '/bec-logo.jpg',
   },
 ]
 
@@ -289,8 +291,14 @@ export default function Home() {
         <div className="intl-grid">
           {INTL.map((org) => (
             <a key={org.key} className="intl-card" href={org.href} target="_blank" rel="noreferrer">
-              <strong>{org.abbr}</strong>
-              <span>{org.name}</span>
+              <span className="intl-logo" aria-hidden="true">
+                <img src={org.logo} alt="" loading="lazy" />
+              </span>
+              <span className="intl-text">
+                <strong>{org.abbr}</strong>
+                <span>{org.name}</span>
+                <small>{t.home[`${org.key}Role` as keyof typeof t.home]}</small>
+              </span>
             </a>
           ))}
         </div>
