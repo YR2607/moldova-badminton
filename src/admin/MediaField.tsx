@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { adminHeaders } from './auth'
+import { uploadFile } from './upload'
 
 type Props = {
   label: string
@@ -18,20 +18,8 @@ export default function MediaField({ label, value, onChange }: Props) {
     try {
       const prepared = await prepareFile(file)
       const data = await fileToBase64(prepared.blob)
-      const response = await fetch('/api/upload', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          ...adminHeaders(),
-        },
-        body: JSON.stringify({ type: prepared.type, data }),
-      })
-      if (response.status === 413) throw new Error('too large')
-      const json = (await response.json().catch(() => ({}))) as { url?: string }
-      if (!response.ok || !json.url) {
-        throw new Error('upload failed')
-      }
-      onChange(json.url)
+      const url = await uploadFile(prepared.type, data)
+      onChange(url)
     } catch (err) {
       setError(
         err instanceof Error && err.message === 'too large'

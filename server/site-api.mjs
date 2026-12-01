@@ -341,7 +341,39 @@ async function handleApi(req, res) {
       send(res, 400, { ok: false, error: 'unsupported file' })
       return true
     }
-    const buffer = Buffer.from(payload.data, 'base64')
+
+    let base64 = payload.data
+    // Chunked upload: reverse proxy caps request bodies at ~1 MB, so large
+    // files arrive in slices and are reassembled here.
+    if (payload.chunkId) {
+      const chunkId = String(payload.chunkId)
+      if (!/^[\w-]{8,64}$/.test(chunkId)) {
+        send(res, 400, { ok: false, error: 'bad chunk id' })
+        return true
+      }
+      const total = Number(payload.total) | 0
+      const index = Number(payload.index) | 0
+      if (total < 1 || total > 200 || index < 0 || index >= total) {
+        send(res, 400, { ok: false, error: 'bad chunk range' })
+        return true
+      }
+      const dir = path.join(uploadDir, '.chunks', chunkId)
+      fs.mkdirSync(dir, { recursive: true })
+      fs.writeFileSync(path.join(dir, String(index)), String(payload.data), 'utf8')
+      const parts = fs.readdirSync(dir).filter((name) => /^\d+$/.test(name))
+      if (parts.length < total) {
+        send(res, 200, { ok: true, received: parts.length, total })
+        return true
+      }
+      const slices = []
+      for (let i = 0; i < total; i += 1) {
+        slices.push(fs.readFileSync(path.join(dir, String(i)), 'utf8'))
+      }
+      fs.rmSync(dir, { recursive: true, force: true })
+      base64 = slices.join('')
+    }
+
+    const buffer = Buffer.from(base64, 'base64')
     if (buffer.length > MAX_UPLOAD) {
       send(res, 400, { ok: false, error: 'file too large' })
       return true
