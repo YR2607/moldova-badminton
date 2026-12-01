@@ -62,6 +62,33 @@ export function ensureData() {
     } else {
       fs.writeFileSync(siteFile, '{}\n')
     }
+    return
+  }
+  mergeSeedDefaults(seedFile, siteFile)
+}
+
+// Keys bootstrapped from the seed when the live data has no value yet.
+// Lets seed-shipped content reach production without admin credentials.
+const SEED_MERGE_KEYS = ['externalEvents']
+
+function mergeSeedDefaults(seedFile, siteFile) {
+  try {
+    if (!fs.existsSync(seedFile) || path.resolve(seedFile) === path.resolve(siteFile)) return
+    const seed = JSON.parse(fs.readFileSync(seedFile, 'utf8'))
+    const live = JSON.parse(fs.readFileSync(siteFile, 'utf8'))
+    let changed = false
+    for (const key of SEED_MERGE_KEYS) {
+      const liveValue = live[key]
+      const seedValue = seed[key]
+      const liveEmpty = liveValue == null || (Array.isArray(liveValue) && liveValue.length === 0)
+      if (liveEmpty && Array.isArray(seedValue) && seedValue.length > 0) {
+        live[key] = seedValue
+        changed = true
+      }
+    }
+    if (changed) fs.writeFileSync(siteFile, `${JSON.stringify(live, null, 2)}\n`)
+  } catch {
+    // seed merge must never block startup
   }
 }
 
