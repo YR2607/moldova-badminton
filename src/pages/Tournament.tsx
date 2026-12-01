@@ -50,7 +50,6 @@ export default function Tournament() {
         <NavLink to="/competitions" end>
           {t.nav.calendar}
         </NavLink>
-        <NavLink to="/competitions/rules">{t.nav.rules}</NavLink>
         <NavLink to="/competitions/results">{t.nav.results}</NavLink>
       </Subnav>
 

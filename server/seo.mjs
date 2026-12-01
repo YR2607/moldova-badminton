@@ -46,7 +46,6 @@ const SEO_TEXT = {
         'Calendar competiții',
         'Turnee naționale și internaționale: calendar, regulamente și rezultate.',
       ],
-      '/competitions/rules': ['Regulamente', 'Regulamente și dispoziții de turneu pentru descărcare.'],
       '/competitions/results': [
         'Rezultate',
         'Rezultatele competițiilor naționale și linkuri către protocoale.',
@@ -97,7 +96,6 @@ const SEO_TEXT = {
         'Календарь соревнований',
         'Национальные и международные турниры: календарь, регламенты и результаты.',
       ],
-      '/competitions/rules': ['Регламенты', 'Положения и регламенты турниров для скачивания.'],
       '/competitions/results': [
         'Результаты',
         'Итоги национальных соревнований и ссылки на протоколы.',
@@ -146,9 +144,8 @@ const SEO_TEXT = {
       ],
       '/competitions': [
         'Competition calendar',
-        'National and international tournaments: calendar, rules and results.',
+        'National and international tournaments: calendar and results.',
       ],
-      '/competitions/rules': ['Rules', 'Tournament regulations and policies for download.'],
       '/competitions/results': [
         'Results',
         'Results of national competitions and links to official protocols.',
@@ -239,7 +236,6 @@ export const STATIC_ROUTES = [
   '/about',
   '/documents',
   '/competitions',
-  '/competitions/rules',
   '/competitions/results',
   '/news',
   '/clubs',
@@ -442,6 +438,7 @@ function pageMetaFor(pathname, site, lang, base) {
     if (!item || !isPublishedNews(item)) {
       meta.title = `404 · ${SITE_NAME}`
       meta.robots = 'noindex,follow'
+      meta.notfound = true
       return meta
     }
     const content = localizedNews(item, lang)
@@ -464,6 +461,7 @@ function pageMetaFor(pathname, site, lang, base) {
     if (!row) {
       meta.title = `404 · ${SITE_NAME}`
       meta.robots = 'noindex,follow'
+      meta.notfound = true
       return meta
     }
     meta.title = `${row.name} · ${SITE_ABBR}`

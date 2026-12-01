@@ -5,7 +5,6 @@ import Layout from './components/Layout'
 import About from './pages/About'
 import Clubs from './pages/Clubs'
 import CompetitionResults from './pages/CompetitionResults'
-import CompetitionRules from './pages/CompetitionRules'
 import Competitions from './pages/Competitions'
 import Contact from './pages/Contact'
 import Documents from './pages/Documents'
@@ -36,7 +35,6 @@ export default function App() {
           <Route path="documents" element={<Documents />} />
           <Route path="about/documents" element={<Navigate to="/documents" replace />} />
           <Route path="competitions" element={<Competitions />} />
-          <Route path="competitions/rules" element={<CompetitionRules />} />
           <Route path="competitions/results" element={<CompetitionResults />} />
           <Route path="competitions/:id" element={<Tournament />} />
           <Route path="news" element={<News />} />

@@ -138,7 +138,7 @@ const server = http.createServer(async (req, res) => {
     if (fs.existsSync(index)) {
       const seo = buildSeo(url, lang, readSite(siteFile))
       const shell = renderShell(fs.readFileSync(index, 'utf8'), seo, readSite(siteFile))
-      res.statusCode = seo.route.type === 'notfound' ? 404 : 200
+      res.statusCode = seo.route.type === 'notfound' || seo.notfound ? 404 : 200
       res.setHeader('Content-Type', 'text/html; charset=utf-8')
       res.setHeader('Cache-Control', 'no-store')
       res.end(shell)
