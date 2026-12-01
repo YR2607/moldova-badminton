@@ -12,6 +12,7 @@ export default function DocumentRow({ doc }: { doc: SiteDocument }) {
   const title = pickLocalized(doc.title, locale)
   const citation = pickLocalized(doc.citation, locale)
   const openHref = documentFilePath(doc.id)
+  const downloadHref = documentFilePath(doc.id, true)
 
   return (
     <article className="doc-row">
@@ -29,6 +30,9 @@ export default function DocumentRow({ doc }: { doc: SiteDocument }) {
       <div className="doc-row-actions">
         <a className="cta ghost doc-action" href={openHref} target="_blank" rel="noreferrer">
           {t.documents.open}
+        </a>
+        <a className="cta primary doc-action" href={downloadHref}>
+          {t.documents.download}
         </a>
       </div>
     </article>
