@@ -1030,11 +1030,18 @@ section[aria-labelledby='national-title'] {
 
 
 /* ——— Intl month navigation + source groups ——— */
+.page-body > section,
+.intl-block {
+  min-width: 0;
+}
+
+
 .intl-monthnav {
   display: flex;
   align-items: center;
   gap: 0.5rem;
   margin: 1.25rem 0 1.5rem;
+  max-width: 100%;
 }
 
 .intl-months {
@@ -1043,6 +1050,7 @@ section[aria-labelledby='national-title'] {
   overflow-x: auto;
   padding: 0.15rem;
   flex: 1;
+  min-width: 0;
   scrollbar-width: thin;
 }
 

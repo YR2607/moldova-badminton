@@ -87,7 +87,16 @@ function mergeSeedDefaults(seedFile, siteFile) {
         continue
       }
       const known = new Set(liveValue.map((row) => row && row.id))
-      const missing = seedValue.filter((row) => row && row.id && !known.has(row.id))
+      const knownKeys = new Set(
+        liveValue.map((row) => row && `${row.source}|${row.name}|${row.dateStart}`),
+      )
+      const missing = seedValue.filter(
+        (row) =>
+          row &&
+          row.id &&
+          !known.has(row.id) &&
+          !knownKeys.has(`${row.source}|${row.name}|${row.dateStart}`),
+      )
       if (missing.length > 0) {
         live[key] = [...liveValue, ...missing]
         changed = true
