@@ -2828,7 +2828,7 @@ a:hover .news-card-play svg,
 .pdf-page {
   display: block;
   width: 100%;
-  max-width: 880px;
+  max-width: 1120px;
   height: auto;
   background: #fff;
   border-radius: 6px;
@@ -2837,7 +2837,7 @@ a:hover .news-card-play svg,
 
 .pdf-loading {
   width: 100%;
-  max-width: 880px;
+  max-width: 1120px;
   height: 60vh;
   border-radius: 6px;
   background: linear-gradient(100deg, var(--paper-2) 40%, #eef1f7 50%, var(--paper-2) 60%);
