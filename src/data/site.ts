@@ -82,6 +82,7 @@ export type SiteNews = {
   category?: string
   featured?: boolean
   pinned?: boolean
+  videoUrl?: string
   seoTitle?: string
   seoDesc?: string
   translations?: Partial<Record<'ro' | 'ru' | 'en', SiteNewsTranslation>>
@@ -547,6 +548,7 @@ export function normalizeSite(raw: unknown): SiteData {
         category: asString(item.category) || undefined,
         featured: item.featured === true || undefined,
         pinned: item.pinned === true || undefined,
+        videoUrl: asString(item.videoUrl) || undefined,
         seoTitle: asString(item.seoTitle) || undefined,
         seoDesc: asString(item.seoDesc) || undefined,
         translations: Object.keys(translations).length > 0 ? translations : undefined,

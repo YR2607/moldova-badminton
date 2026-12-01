@@ -12,11 +12,12 @@ import { usePageMeta } from '../seo'
 export default function Tournament() {
   const { id } = useParams()
   const { locale, t } = useI18n()
-  const { site } = useSite()
+  const { site, loading } = useSite()
   const c = t.competitions
   const row = site.tournaments.find((item) => item.id === id)
   usePageMeta({ title: row?.name || c.calendarTitle, description: row?.description, image: row?.image })
 
+  if (loading) return null
   if (!row) {
     return <Navigate to="/competitions" replace />
   }

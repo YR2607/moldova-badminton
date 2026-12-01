@@ -386,6 +386,22 @@ export default function NewsTab({ site, password, onSave }: Props) {
             </label>
           </div>
           <div className="wp-box">
+            <h2>Видео</h2>
+            <label>
+              Ссылка или embed-код (Facebook, Instagram, YouTube)
+              <textarea
+                rows={3}
+                value={form.videoUrl ?? ''}
+                onChange={(event) => setForm({ ...form, videoUrl: event.target.value })}
+                placeholder={'https://www.facebook.com/reel/… или <iframe …>'}
+              />
+            </label>
+            <p className="muted">
+              Если заполнено — видео показывается вверху статьи вместо обложки, обложку можно не
+              загружать.
+            </p>
+          </div>
+          <div className="wp-box">
             <h2>Свойства</h2>
             <label>
               Рубрика

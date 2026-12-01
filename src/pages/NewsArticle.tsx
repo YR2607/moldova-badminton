@@ -1,4 +1,5 @@
 import { Navigate, useParams } from 'react-router-dom'
+import { parseVideoEmbed } from '../data/videoEmbed'
 import MediaImage from '../components/MediaImage'
 import NewsCard from '../components/NewsCard'
 import PageHero from '../components/PageHero'
@@ -19,7 +20,7 @@ import { usePageMeta } from '../seo'
 export default function NewsArticle() {
   const { slug } = useParams()
   const { locale, t } = useI18n()
-  const { site } = useSite()
+  const { site, loading } = useSite()
   const item = findNews(site.news, slug)
   const content = item ? localizedNews(item, locale) : null
   usePageMeta({
@@ -29,10 +30,12 @@ export default function NewsArticle() {
     type: 'article',
   })
 
+  if (loading) return null
   if (!item || item.status === 'draft' || !content) {
     return <Navigate to="/news" replace />
   }
 
+  const videoEmbed = parseVideoEmbed(item.videoUrl)
   const categoryLabel =
     item.category && item.category in t.newsCategories
       ? t.newsCategories[item.category as keyof typeof t.newsCategories]
@@ -56,7 +59,27 @@ export default function NewsArticle() {
       />
 
       <div className="page-body article-body">
-        {item.image ? (
+        {videoEmbed ? (
+          <div
+            className={`video-embed${videoEmbed.vertical && !videoEmbed.ratio ? ' video-embed-vertical' : ''}`}
+            style={
+              videoEmbed.ratio
+                ? {
+                    aspectRatio: String(videoEmbed.ratio),
+                    ...(videoEmbed.width ? { maxWidth: videoEmbed.width, marginInline: 'auto' } : {}),
+                  }
+                : undefined
+            }
+          >
+            <iframe
+              src={videoEmbed.src}
+              title={content.title}
+              loading="lazy"
+              allowFullScreen
+              allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+            />
+          </div>
+        ) : item.image ? (
           <MediaImage src={item.image} alt={item.imageAlt || content.title} ratio="wide" eager className="article-media" />
         ) : null}
         <div className="prose">
