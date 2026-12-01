@@ -221,6 +221,24 @@ export type Messages = {
       u17: string
       senior: string
     }
+    roster: {
+      title: string
+      legend: string
+      ranks: { ms: string; cms: string; cat1: string; cat2: string }
+      birthYear: string
+      event: string
+      events: { individual: string; dublu: string; mixt: string }
+      groups: {
+        'senior-men': string
+        'senior-women': string
+        'youth-boys': string
+        'youth-girls': string
+        'junior-boys': string
+        'junior-girls': string
+      }
+      officialDoc: string
+      openPdf: string
+    }
   }
   contact: {
     kicker: string
@@ -480,6 +498,29 @@ const ro: Messages = {
       u15: 'U15',
       u17: 'U17',
       senior: 'Senior',
+    },
+    roster: {
+      title: 'Componența lotului național',
+      legend: 'Legenda clasificărilor',
+      ranks: {
+        ms: 'MS — Maestru al Sportului',
+        cms: 'CMS — Candidat în Maestru de Sport',
+        cat1: 'I — Categoria întâi',
+        cat2: 'II — Categoria a doua',
+      },
+      birthYear: 'Anul nașterii',
+      event: 'Proba',
+      events: { individual: 'individual', dublu: 'dublu', mixt: 'mixt' },
+      groups: {
+        'senior-men': 'Seniori — bărbați',
+        'senior-women': 'Seniori — femei',
+        'youth-boys': 'Tineret — băieți',
+        'youth-girls': 'Tineret — fete',
+        'junior-boys': 'Juniori — băieți',
+        'junior-girls': 'Juniori — fete',
+      },
+      officialDoc: 'Documentul oficial',
+      openPdf: 'Deschide PDF',
     },
   },
   contact: {
@@ -756,6 +797,29 @@ const ru: Messages = {
       u17: 'U17',
       senior: 'Senior',
     },
+    roster: {
+      title: 'Состав национальной сборной',
+      legend: 'Расшифровка разрядов',
+      ranks: {
+        ms: 'MS — Мастер спорта',
+        cms: 'CMS — Кандидат в мастера спорта',
+        cat1: 'I — Первый разряд',
+        cat2: 'II — Второй разряд',
+      },
+      birthYear: 'Год рождения',
+      event: 'Разряд программы',
+      events: { individual: 'одиночная', dublu: 'парная', mixt: 'микст' },
+      groups: {
+        'senior-men': 'Сениоры — мужчины',
+        'senior-women': 'Сениоры — женщины',
+        'youth-boys': 'Молодёжь — юноши',
+        'youth-girls': 'Молодёжь — девушки',
+        'junior-boys': 'Юниоры — мальчики',
+        'junior-girls': 'Юниоры — девочки',
+      },
+      officialDoc: 'Официальный документ',
+      openPdf: 'Открыть PDF',
+    },
   },
   contact: {
     kicker: 'Контакты',
@@ -1030,6 +1094,29 @@ const en: Messages = {
       u15: 'U15',
       u17: 'U17',
       senior: 'Senior',
+    },
+    roster: {
+      title: 'National team roster',
+      legend: 'Rank legend',
+      ranks: {
+        ms: 'MS — Master of Sport',
+        cms: 'CMS — Candidate for Master of Sport',
+        cat1: 'I — First category',
+        cat2: 'II — Second category',
+      },
+      birthYear: 'Birth year',
+      event: 'Event',
+      events: { individual: 'singles', dublu: 'doubles', mixt: 'mixed' },
+      groups: {
+        'senior-men': 'Seniors — Men',
+        'senior-women': 'Seniors — Women',
+        'youth-boys': 'Youth — Boys',
+        'youth-girls': 'Youth — Girls',
+        'junior-boys': 'Juniors — Boys',
+        'junior-girls': 'Juniors — Girls',
+      },
+      officialDoc: 'Official document',
+      openPdf: 'Open PDF',
     },
   },
   contact: {

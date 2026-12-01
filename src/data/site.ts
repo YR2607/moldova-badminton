@@ -36,6 +36,27 @@ export type SiteDocument = {
   href: string
   title: Localized
   citation: Localized
+  /** Optional role of the document, e.g. the national team roster. */
+  tag?: 'team-roster'
+}
+
+export type RosterAthlete = {
+  name: string
+  birth?: number
+  rank?: string
+  club?: string
+  event?: string
+  coach?: string
+}
+
+export type RosterGroup = {
+  key: string
+  athletes: RosterAthlete[]
+}
+
+export type TeamRoster = {
+  year: number
+  groups: RosterGroup[]
 }
 
 /** Stable public file URL for a document (resolves via site.json on the server). */
@@ -194,6 +215,7 @@ export type SiteData = {
   team: SiteTeamMember[]
   externalNews?: SiteExternalNewsSettings
   externalEvents?: SiteExternalEvent[]
+  teamRoster?: TeamRoster
 }
 
 export function externalEventStatus(row: SiteExternalEvent, today = todayIso()) {
@@ -594,6 +616,35 @@ export function normalizeSite(raw: unknown): SiteData {
         url: asString(item.url) || undefined,
       }
     }),
+    teamRoster: (() => {
+      const raw = data.teamRoster
+      if (!raw || typeof raw !== 'object') return undefined
+      const rec = raw as LooseRecord
+      const year = Number(rec.year)
+      const groups = asArray(rec.groups)
+        .map((entry) => {
+          const g = (entry && typeof entry === 'object' ? entry : {}) as LooseRecord
+          return {
+            key: asString(g.key),
+            athletes: asArray(g.athletes)
+              .map((a) => {
+                const row = (a && typeof a === 'object' ? a : {}) as LooseRecord
+                return {
+                  name: asString(row.name),
+                  birth: row.birth ? Number(row.birth) : undefined,
+                  rank: asString(row.rank) || undefined,
+                  club: asString(row.club) || undefined,
+                  event: asString(row.event) || undefined,
+                  coach: asString(row.coach) || undefined,
+                }
+              })
+              .filter((a) => a.name),
+          }
+        })
+        .filter((g) => g.key && g.athletes.length > 0)
+      if (!year || groups.length === 0) return undefined
+      return { year, groups }
+    })(),
     team: asArray(data.team).map((entry) => {
       const item = (entry && typeof entry === 'object' ? entry : {}) as LooseRecord
       const fullName = asString(item.name)

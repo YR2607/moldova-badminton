@@ -70,6 +70,8 @@ export function ensureData() {
 // Keys bootstrapped from the seed when the live data has no value yet.
 // Lets seed-shipped content reach production without admin credentials.
 const SEED_MERGE_KEYS = ['externalEvents']
+// Object keys bootstrapped from the seed when the live data has no value yet.
+const SEED_MERGE_OBJECT_KEYS = ['teamRoster']
 
 function mergeSeedDefaults(seedFile, siteFile) {
   try {
@@ -100,6 +102,24 @@ function mergeSeedDefaults(seedFile, siteFile) {
       if (missing.length > 0) {
         live[key] = [...liveValue, ...missing]
         changed = true
+      }
+    }
+    for (const key of SEED_MERGE_OBJECT_KEYS) {
+      if (!live[key] && seed[key] && typeof seed[key] === 'object') {
+        live[key] = seed[key]
+        changed = true
+      }
+    }
+    // Sync document tags (e.g. team-roster) from seed onto matching live documents.
+    if (Array.isArray(seed.documents) && Array.isArray(live.documents)) {
+      const seedTags = new Map(
+        seed.documents.filter((d) => d && d.id && d.tag).map((d) => [d.id, d.tag]),
+      )
+      for (const doc of live.documents) {
+        if (doc && doc.id && seedTags.has(doc.id) && doc.tag !== seedTags.get(doc.id)) {
+          doc.tag = seedTags.get(doc.id)
+          changed = true
+        }
       }
     }
     if (changed) fs.writeFileSync(siteFile, `${JSON.stringify(live, null, 2)}\n`)

@@ -30,6 +30,7 @@ export default function DocumentsTab({
       ...form,
       id: form.id || newId(),
       href: form.href.trim(),
+      tag: form.tag || undefined,
     }
     const documents = form.id
       ? site.documents.map((doc) => (doc.id === form.id ? item : doc))
@@ -43,6 +44,7 @@ export default function DocumentsTab({
       <p className="muted">
         Загрузите PDF (сохраняется в <code>data/uploads/</code>) или вставьте внешнюю ссылку.
         У каждого документа стабильный адрес файла: <code>/files/documents/&lt;id&gt;</code>.
+        Документ с меткой «Национальная сборная» автоматически появляется на странице сборной.
       </p>
       <form className="admin-form" onSubmit={submit}>
         <label>
@@ -80,6 +82,21 @@ export default function DocumentsTab({
           password={password}
           onChange={(href) => setForm({ ...form, href })}
         />
+        <label>
+          Метка документа
+          <select
+            value={form.tag ?? ''}
+            onChange={(event) =>
+              setForm({
+                ...form,
+                tag: (event.target.value || undefined) as SiteDocument['tag'],
+              })
+            }
+          >
+            <option value="">— обычный документ</option>
+            <option value="team-roster">Национальная сборная (состав)</option>
+          </select>
+        </label>
         <label>
           Подпись / цитата RO
           <input
@@ -147,6 +164,7 @@ export default function DocumentsTab({
               <tr key={doc.id}>
                 <td>
                   {doc.title.ru || doc.title.ro}
+                  {doc.tag === 'team-roster' ? ' 🏸 сборная' : ''}
                   <br />
                   <span className="muted">{doc.title.ro}</span>
                 </td>

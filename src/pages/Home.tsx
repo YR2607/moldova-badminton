@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import ClubCard from '../components/ClubCard'
-import CompetitionCard from '../components/CompetitionCard'
 import EmptyState from '../components/EmptyState'
 import FeedNewsCard from '../components/FeedNewsCard'
 import Section from '../components/Section'
@@ -11,9 +10,7 @@ import {
   publishedNews,
   teamGroups,
   tournamentDates,
-  tournamentStatus,
-  upcomingTournaments,
-} from '../data/site'
+  tournamentStatus } from '../data/site'
 import {
   DEFAULT_EXTERNAL_SETTINGS,
   interleaveBySource,
@@ -62,7 +59,6 @@ export default function Home() {
         .filter((item) => item.category === 'world' && !shownKeys.has(item.key))
         .slice(0, 3)
     : []
-  const upcoming = upcomingTournaments(site.tournaments).slice(0, 3)
   const results = site.tournaments.filter((row) => row.resultsHref).slice(0, 4)
   const groups = teamGroups(site.team)
   const facebook = site.contact.social.facebook
@@ -153,27 +149,6 @@ export default function Home() {
       ) : null}
 
       <Section
-        title={t.home.upcomingTitle}
-        description={t.home.upcomingDesc}
-        action={
-          <Link className="section-link" to="/competitions">
-            {t.home.upcomingLink}
-          </Link>
-        }
-        className="section-alt"
-      >
-        {upcoming.length === 0 ? (
-          <EmptyState title={t.home.calendarEmptyTitle}>{t.home.calendarEmptyBody}</EmptyState>
-        ) : (
-          <div className="comp-grid">
-            {upcoming.map((row) => (
-              <CompetitionCard key={row.id} row={row} />
-            ))}
-          </div>
-        )}
-      </Section>
-
-      <Section
         title={t.home.teamTitle}
         description={t.home.teamDesc}
         action={
@@ -222,19 +197,26 @@ export default function Home() {
             {t.competitions.resultsEmptyBody}
           </EmptyState>
         ) : (
-          <ul className="result-rows">
+          <ul className="result-cards">
             {results.map((row) => (
-              <li key={row.id}>
-                <StatusChip status={tournamentStatus(row)} />
-                <div>
+              <li className="result-card" key={row.id}>
+                <span className="result-card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+                    <path d="M5 3h14v2h3v3a5 5 0 0 1-5 5h-.42A6 6 0 0 1 13 16.92V19h4v2H7v-2h4v-2.08A6 6 0 0 1 7.42 13H7a5 5 0 0 1-5-5V5h3V3zm0 4H4v1a3 3 0 0 0 3 3V7zm14 0h-1v4a3 3 0 0 0 3-3V7h-2z" />
+                  </svg>
+                </span>
+                <div className="result-card-body">
                   <strong>
                     <a href={row.resultsHref} target="_blank" rel="noreferrer">
                       {row.name}
                     </a>
                   </strong>
-                  <span className="muted">{tournamentDates(row, locale)}</span>
+                  <span className="result-card-meta">
+                    <StatusChip status={tournamentStatus(row)} />
+                    <span className="muted">{tournamentDates(row, locale)}</span>
+                  </span>
                 </div>
-                <Link className="doc-open" to={`/competitions/${row.id}`} aria-label={t.common.details}>
+                <Link className="result-card-arrow" to={`/competitions/${row.id}`} aria-label={t.common.details}>
                   →
                 </Link>
               </li>
