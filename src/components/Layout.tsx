@@ -104,7 +104,7 @@ export default function Layout() {
           <div className="foot-col foot-col-brand">
             <img
               className="foot-logo"
-              src="/federation-mark-hi.png"
+              src="/federation-mark-transparent.png"
               alt={t.brand.full}
               width={64}
               height={64}
@@ -139,18 +139,27 @@ export default function Layout() {
 
           <div className="foot-col">
             <h2>{t.footer.international}</h2>
-            <ul className="foot-links">
-              {INTL_ORGS.map((org) => (
-                <li key={org.key}>
-                  <a href={org.href} target="_blank" rel="noreferrer">
-                    {org.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
             <div className="partners" aria-label={t.a11y.partners}>
-              <span className="partner-slot">BWF</span>
-              <span className="partner-slot">BEC</span>
+              {INTL_ORGS.map((org) => (
+                <a
+                  key={org.key}
+                  className={`partner-card partner-${org.key}`}
+                  href={org.href}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <span className="partner-shuttle" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M12 15.5c-4.5-1.5-6.5-4-6.5-9.5l3 1.5 1.7-3 1.8 3 1.8-3 1.7 3 3-1.5c0 5.5-2 8-6.5 9.5z" />
+                      <path d="M12 15.5v3.2 M10 21.5h4" />
+                    </svg>
+                  </span>
+                  <span className="partner-text">
+                    <strong>{org.key.toUpperCase()}</strong>
+                    <small>{org.label}</small>
+                  </span>
+                </a>
+              ))}
             </div>
           </div>
 
