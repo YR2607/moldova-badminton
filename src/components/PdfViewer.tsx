@@ -17,11 +17,11 @@ export default function PdfViewer({ src, title }: Props) {
     if (!container) return
 
     async function render() {
-      const [pdfjs, worker] = await Promise.all([
-        import('pdfjs-dist'),
-        import('pdfjs-dist/build/pdf.worker.min.mjs?url'),
-      ])
-      pdfjs.GlobalWorkerOptions.workerSrc = (worker as { default: string }).default
+      const pdfjs = await import('pdfjs-dist')
+      // Served from public/ with a .js extension so even an outdated static
+      // server sends a JavaScript MIME type — a module worker cached with a
+      // wrong MIME would stay broken for a year (immutable assets).
+      pdfjs.GlobalWorkerOptions.workerSrc = '/pdf-worker.min.js'
       const doc = await pdfjs.getDocument(src).promise
       if (cancelled) return
       setPages(doc.numPages)
