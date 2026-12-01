@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import MediaImage from './MediaImage'
 import { formatPostDate } from '../data/site'
@@ -15,8 +16,16 @@ type Props = {
   variant?: 'standard' | 'featured' | 'compact' | 'row'
 }
 
+function autoplaySrc(src: string, provider: string): string {
+  const glue = src.includes('?') ? '&' : '?'
+  if (provider === 'youtube') return `${src}${glue}autoplay=1`
+  if (provider === 'facebook') return `${src}${glue}autoplay=true`
+  return src
+}
+
 export default function FeedNewsCard({ item, variant = 'standard' }: Props) {
   const { locale, t } = useI18n()
+  const [playing, setPlaying] = useState(false)
   const categoryLabel =
     item.source === 'federation' && item.category in t.newsCategories
       ? t.newsCategories[item.category as keyof typeof t.newsCategories]
@@ -31,24 +40,50 @@ export default function FeedNewsCard({ item, variant = 'standard' }: Props) {
 
   const body = (
     <>
-      <div className="news-card-media">
-        {videoEmbed && !thumb ? (
-          <div className="media media-wide news-card-video-ph" aria-hidden="true" />
+      <div
+        className="news-card-media"
+        onClickCapture={
+          videoEmbed && !playing
+            ? (event) => {
+                event.preventDefault()
+                event.stopPropagation()
+                setPlaying(true)
+              }
+            : undefined
+        }
+        role={videoEmbed && !playing ? 'button' : undefined}
+        aria-label={videoEmbed && !playing ? 'Play video' : undefined}
+      >
+        {videoEmbed && playing ? (
+          <div className="media media-wide news-card-playing">
+            <iframe
+              src={autoplaySrc(videoEmbed.src, videoEmbed.provider)}
+              title={item.title}
+              allowFullScreen
+              allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+            />
+          </div>
         ) : (
-          <MediaImage
-            src={thumb}
-            alt={item.imageAlt || item.title}
-            ratio="wide"
-            eager={variant === 'featured'}
-          />
+          <>
+            {videoEmbed && !thumb ? (
+              <div className="media media-wide news-card-video-ph" aria-hidden="true" />
+            ) : (
+              <MediaImage
+                src={thumb}
+                alt={item.imageAlt || item.title}
+                ratio="wide"
+                eager={variant === 'featured'}
+              />
+            )}
+            {videoEmbed ? (
+              <span className="news-card-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                  <path d="M8 5.5v13l11-6.5z" />
+                </svg>
+              </span>
+            ) : null}
+          </>
         )}
-        {videoEmbed ? (
-          <span className="news-card-play" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-              <path d="M8 5.5v13l11-6.5z" />
-            </svg>
-          </span>
-        ) : null}
       </div>
       <div className="news-card-body">
         <div className="news-card-meta">
