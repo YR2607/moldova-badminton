@@ -16,7 +16,9 @@ Site oficial: temă deschisă instituțională. Limba implicită — română, c
 |---|---|
 | `/` | Acasă (hero, calendar, știri, membru) |
 | `/about` | Despre federație |
-| `/documents` | Documente oficiale |
+| `/documents` | Documente oficiale (listă + PDF) |
+| `/documents/:id` | Pagină document (deschide / descarcă) |
+| `/files/documents/:id` | Link stabil către fișier (upload sau redirect) |
 | `/competitions` | Calendar |
 | `/competitions/rules` | Regulamente |
 | `/competitions/results` | Rezultate |
@@ -63,7 +65,7 @@ Domeniu propriu se leagă din dashboard-ul hostului + DNS.
 ## Ce se editează în admin
 
 - Contact (nume, telefon) + URL Facebook
-- Documente oficiale (RO/RU)
+- Documente oficiale (RO/RU/EN): încărcare PDF în `data/uploads/` sau link extern; link stabil `/files/documents/<id>`
 - Știri
 - Cluburi
 - Calendar, regulamente, rezultate

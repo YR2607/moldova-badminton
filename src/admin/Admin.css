@@ -321,6 +321,20 @@
   color: var(--secondary);
 }
 
+.admin-media-file {
+  margin: 0;
+}
+
+.admin-media-file button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+  font: inherit;
+}
+
 .admin-media-preview {
   width: 100%;
   max-width: 16rem;

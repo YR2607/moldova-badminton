@@ -131,6 +131,37 @@ function pathname(req) {
   return (req.url ?? '').split('?')[0]
 }
 
+const UPLOAD_TYPES = {
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.png': 'image/png',
+  '.webp': 'image/webp',
+  '.gif': 'image/gif',
+  '.pdf': 'application/pdf',
+}
+
+function sendLocalFile(req, res, file, { downloadName, download = false } = {}) {
+  if (!fs.existsSync(file) || !fs.statSync(file).isFile()) {
+    return false
+  }
+  const ext = path.extname(file).toLowerCase()
+  res.statusCode = 200
+  res.setHeader('Content-Type', UPLOAD_TYPES[ext] || 'application/octet-stream')
+  res.setHeader('Cache-Control', download ? 'no-store' : 'public, max-age=31536000, immutable')
+  if (download) {
+    const name = downloadName || path.basename(file)
+    res.setHeader('Content-Disposition', `attachment; filename="${name.replace(/"/g, '')}"`)
+  } else if (ext === '.pdf') {
+    res.setHeader('Content-Disposition', 'inline')
+  }
+  if (req.method === 'HEAD') {
+    res.end()
+    return true
+  }
+  fs.createReadStream(file).pipe(res)
+  return true
+}
+
 function serveUpload(req, res) {
   if (req.method !== 'GET' && req.method !== 'HEAD') return false
   const url = pathname(req)
@@ -142,26 +173,65 @@ function serveUpload(req, res) {
     return true
   }
   const file = path.join(dataPaths().uploadDir, name)
-  if (!fs.existsSync(file) || !fs.statSync(file).isFile()) {
+  const download = String(req.url ?? '').includes('download=1')
+  if (!sendLocalFile(req, res, file, { download, downloadName: name })) {
     return false
   }
-  const ext = path.extname(name).toLowerCase()
-  const types = {
-    '.jpg': 'image/jpeg',
-    '.jpeg': 'image/jpeg',
-    '.png': 'image/png',
-    '.webp': 'image/webp',
-    '.gif': 'image/gif',
-    '.pdf': 'application/pdf',
+  return true
+}
+
+function serveDocumentFile(req, res) {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return false
+  const url = pathname(req)
+  const match = url.match(/^\/files\/documents\/([^/]+)$/)
+  if (!match) return false
+
+  ensureData()
+  const { siteFile, uploadDir } = dataPaths()
+  const site = readSite(siteFile)
+  const id = decodeURIComponent(match[1])
+  const doc = (site.documents ?? []).find((item) => item.id === id)
+  if (!doc?.href) {
+    res.statusCode = 404
+    res.setHeader('Content-Type', 'application/json; charset=utf-8')
+    res.end(JSON.stringify({ ok: false, error: 'document not found' }))
+    return true
   }
-  res.statusCode = 200
-  res.setHeader('Content-Type', types[ext] || 'application/octet-stream')
-  res.setHeader('Cache-Control', 'public, max-age=31536000, immutable')
-  if (req.method === 'HEAD') {
+
+  const href = String(doc.href)
+  const download = String(req.url ?? '').includes('download=1')
+  const title = doc.title?.en || doc.title?.ro || doc.title?.ru || id
+  const asciiName = `${String(title)
+    .normalize('NFKD')
+    .replace(/[^\w.\- ]+/g, '')
+    .trim()
+    .slice(0, 80)
+    .replace(/\s+/g, '-') || 'document'}.pdf`
+
+  if (href.startsWith('/uploads/')) {
+    const name = path.basename(href)
+    if (!name || name !== href.slice('/uploads/'.length)) {
+      res.statusCode = 400
+      res.end()
+      return true
+    }
+    const file = path.join(uploadDir, name)
+    if (!sendLocalFile(req, res, file, { download, downloadName: asciiName })) {
+      res.statusCode = 404
+      res.end('File missing')
+    }
+    return true
+  }
+
+  if (/^https?:\/\//i.test(href)) {
+    res.statusCode = 302
+    res.setHeader('Location', href)
     res.end()
     return true
   }
-  fs.createReadStream(file).pipe(res)
+
+  res.statusCode = 400
+  res.end('Unsupported document href')
   return true
 }
 
@@ -260,6 +330,7 @@ export async function handleSiteRequest(req, res) {
     }
   }
   try {
+    if (serveDocumentFile(req, res)) return true
     return serveUpload(req, res)
   } catch {
     res.statusCode = 500

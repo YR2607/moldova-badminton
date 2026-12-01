@@ -8,6 +8,7 @@ import CompetitionResults from './pages/CompetitionResults'
 import CompetitionRules from './pages/CompetitionRules'
 import Competitions from './pages/Competitions'
 import Contact from './pages/Contact'
+import DocumentDetail from './pages/DocumentDetail'
 import Documents from './pages/Documents'
 import Home from './pages/Home'
 import News from './pages/News'
@@ -34,6 +35,7 @@ export default function App() {
           <Route index element={<Home />} />
           <Route path="about" element={<About />} />
           <Route path="documents" element={<Documents />} />
+          <Route path="documents/:id" element={<DocumentDetail />} />
           <Route path="about/documents" element={<Navigate to="/documents" replace />} />
           <Route path="competitions" element={<Competitions />} />
           <Route path="competitions/rules" element={<CompetitionRules />} />

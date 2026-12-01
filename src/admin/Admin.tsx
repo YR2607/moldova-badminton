@@ -1,13 +1,14 @@
 import { useMemo, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { useSite } from '../content/useSite'
-import type { SiteClub, SiteData, SiteDocument } from '../data/site'
+import type { SiteClub, SiteData } from '../data/site'
 import { newId } from '../data/site'
 import './Admin.css'
 import AboutTab from './AboutTab'
 import { clearAdminAuth, getAdminAuth, hasAdminSession, setAdminAuth } from './auth'
 import CompetitionsTab from './CompetitionsTab'
 import ContactTab from './ContactTab'
+import DocumentsTab from './DocumentsTab'
 import ExternalTab from './ExternalTab'
 import NewsTab from './NewsTab'
 import SeoTab from './SeoTab'
@@ -158,7 +159,9 @@ export default function Admin() {
           {ok ? <p className="admin-ok">{ok}</p> : null}
           {tab === 'about' ? <AboutTab site={site} password={password} onSave={persist} /> : null}
           {tab === 'contact' ? <ContactTab site={site} onSave={persist} /> : null}
-          {tab === 'documents' ? <DocumentsTab site={site} onSave={persist} /> : null}
+          {tab === 'documents' ? (
+            <DocumentsTab site={site} password={password} onSave={persist} />
+          ) : null}
           {tab === 'news' ? <NewsTab site={site} password={password} onSave={persist} /> : null}
           {tab === 'external' ? <ExternalTab site={site} onSave={persist} /> : null}
           {tab === 'clubs' ? <ClubsTab site={site} onSave={persist} /> : null}
@@ -170,163 +173,6 @@ export default function Admin() {
         </main>
       </div>
     </div>
-  )
-}
-
-function DocumentsTab({
-  site,
-  onSave,
-}: {
-  site: SiteData
-  onSave: (site: SiteData) => Promise<void>
-}) {
-  const empty = useMemo<SiteDocument>(
-    () => ({
-      id: '',
-      href: '',
-      title: { ro: '', ru: '', en: '' },
-      citation: { ro: '', ru: '', en: '' },
-    }),
-    [],
-  )
-  const [form, setForm] = useState<SiteDocument>(empty)
-
-  function submit(event: FormEvent) {
-    event.preventDefault()
-    const item: SiteDocument = {
-      ...form,
-      id: form.id || newId(),
-    }
-    const documents = form.id
-      ? site.documents.map((doc) => (doc.id === form.id ? item : doc))
-      : [item, ...site.documents]
-    void onSave({ ...site, documents }).then(() => setForm(empty))
-  }
-
-  return (
-    <>
-      <h1>Официальные документы</h1>
-      <form className="admin-form" onSubmit={submit}>
-        <label>
-          Название RO
-          <input
-            value={form.title.ro}
-            onChange={(event) =>
-              setForm({ ...form, title: { ...form.title, ro: event.target.value } })
-            }
-            required
-          />
-        </label>
-        <label>
-          Название RU
-          <input
-            value={form.title.ru}
-            onChange={(event) =>
-              setForm({ ...form, title: { ...form.title, ru: event.target.value } })
-            }
-            required
-          />
-        </label>
-        <label>
-          Название EN
-          <input
-            value={form.title.en ?? ''}
-            onChange={(event) =>
-              setForm({ ...form, title: { ...form.title, en: event.target.value } })
-            }
-          />
-        </label>
-        <label>
-          Ссылка
-          <input
-            value={form.href}
-            onChange={(event) => setForm({ ...form, href: event.target.value })}
-            required
-          />
-        </label>
-        <label>
-          Подпись / цитата RO
-          <input
-            value={form.citation.ro}
-            onChange={(event) =>
-              setForm({
-                ...form,
-                citation: { ...form.citation, ro: event.target.value },
-              })
-            }
-          />
-        </label>
-        <label>
-          Подпись / цитата RU
-          <input
-            value={form.citation.ru}
-            onChange={(event) =>
-              setForm({
-                ...form,
-                citation: { ...form.citation, ru: event.target.value },
-              })
-            }
-          />
-        </label>
-        <label>
-          Подпись / цитата EN
-          <input
-            value={form.citation.en ?? ''}
-            onChange={(event) =>
-              setForm({
-                ...form,
-                citation: { ...form.citation, en: event.target.value },
-              })
-            }
-          />
-        </label>
-        <div className="admin-actions">
-          <button className="cta primary" type="submit">
-            {form.id ? 'Сохранить' : 'Добавить'}
-          </button>
-          {form.id ? (
-            <button className="cta ghost" type="button" onClick={() => setForm(empty)}>
-              Отмена
-            </button>
-          ) : null}
-        </div>
-      </form>
-      <table className="admin-table">
-        <thead>
-          <tr>
-            <th>Документ</th>
-            <th />
-          </tr>
-        </thead>
-        <tbody>
-          {site.documents.map((doc) => (
-            <tr key={doc.id}>
-              <td>
-                {doc.title.ro}
-                <br />
-                <span className="muted">{doc.href}</span>
-              </td>
-              <td>
-                <button type="button" onClick={() => setForm(doc)}>
-                  Изменить
-                </button>
-                <button
-                  type="button"
-                  onClick={() =>
-                    void onSave({
-                      ...site,
-                      documents: site.documents.filter((item) => item.id !== doc.id),
-                    })
-                  }
-                >
-                  Удалить
-                </button>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </>
   )
 }
 

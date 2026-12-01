@@ -26,9 +26,9 @@ export default function FileField({ label, value, onChange }: Props) {
         },
         body: JSON.stringify({ type, data }),
       })
-      const json = (await response.json()) as { url?: string }
+      const json = (await response.json()) as { url?: string; error?: string }
       if (!response.ok || !json.url) {
-        throw new Error('upload failed')
+        throw new Error(json.error || 'upload failed')
       }
       onChange(json.url)
     } catch {
@@ -42,9 +42,15 @@ export default function FileField({ label, value, onChange }: Props) {
     <div className="admin-media">
       <span>{label}</span>
       {value ? (
-        <a href={value} target="_blank" rel="noreferrer">
-          Открыть файл
-        </a>
+        <p className="admin-media-file">
+          <a href={value} target="_blank" rel="noreferrer">
+            Открыть файл
+          </a>
+          {' · '}
+          <button type="button" onClick={() => onChange('')}>
+            Убрать
+          </button>
+        </p>
       ) : null}
       <input
         type="file"
@@ -57,7 +63,7 @@ export default function FileField({ label, value, onChange }: Props) {
       />
       <input
         value={value}
-        placeholder="или вставьте URL"
+        placeholder="или вставьте URL (https://…)"
         onChange={(event) => onChange(event.target.value)}
       />
       {busy ? <p className="muted">Загрузка…</p> : null}
