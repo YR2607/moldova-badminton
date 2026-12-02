@@ -8,8 +8,8 @@ import { useI18n } from '../i18n/useI18n'
 import { usePageMeta } from '../seo'
 
 const INTL = [
-  { abbr: 'BWF', name: 'Badminton World Federation', href: 'https://bwfbadminton.com' },
-  { abbr: 'BEC', name: 'Badminton Europe', href: 'https://badmintoneurope.com' },
+  { abbr: 'BWF', name: 'Badminton World Federation', href: 'https://bwfbadminton.com', logo: '/bwf-logo.svg' },
+  { abbr: 'BEC', name: 'Badminton Europe', href: 'https://badmintoneurope.com', logo: '/bec-logo.jpg' },
 ]
 
 export default function About() {
@@ -56,10 +56,15 @@ export default function About() {
           <p className="prose-p intl-lede">{t.about.intlBody}</p>
           <div className="intl-grid">
             {INTL.map((org) => (
-              <a key={org.abbr} className="intl-card" href={org.href} target="_blank" rel="noreferrer">
-                <strong>{org.abbr}</strong>
-                <span>{org.name}</span>
-                <small>{org.abbr === 'BWF' ? t.about.bwfDesc : t.about.becDesc}</small>
+              <a key={org.abbr} className="intl-card intl-card-wide" href={org.href} target="_blank" rel="noreferrer">
+                <span className="intl-logo" aria-hidden="true">
+                  <img src={org.logo} alt="" loading="lazy" />
+                </span>
+                <span className="intl-text">
+                  <strong>{org.abbr}</strong>
+                  <span>{org.name}</span>
+                  <small>{org.abbr === 'BWF' ? t.about.bwfDesc : t.about.becDesc}</small>
+                </span>
               </a>
             ))}
           </div>

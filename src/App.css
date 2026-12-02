@@ -1623,6 +1623,22 @@ section[aria-labelledby='national-title'] {
   min-width: 0;
 }
 
+.intl-card-wide {
+  align-items: flex-start;
+}
+
+.intl-card-wide .intl-logo {
+  margin-top: 0.2rem;
+}
+
+.intl-text small {
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: rgb(255 255 255 / 0.72);
+}
+
 .intl-card strong {
   font-family: var(--font-brand);
   font-size: 1.5rem;
@@ -2014,21 +2030,38 @@ section[aria-labelledby='national-title'] {
 }
 
 .empty-state {
-  padding: 2rem 1.5rem;
-  border: 1px dashed var(--line-strong);
+  padding: 2.25rem 1.5rem 2rem;
+  border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--paper);
+  background:
+    radial-gradient(420px 140px at 50% -40px, rgb(0 61 165 / 0.07), transparent 70%),
+    var(--paper);
   color: var(--secondary);
   font-size: 0.95rem;
   line-height: 1.55;
   display: grid;
-  gap: 0.4rem;
+  justify-items: center;
+  gap: 0.55rem;
   text-align: center;
+}
+
+.empty-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 0.25rem;
+  border-radius: 50%;
+  color: var(--court);
+  background: linear-gradient(150deg, rgb(0 61 165 / 0.12), rgb(0 61 165 / 0.05));
+  border: 1px solid rgb(0 61 165 / 0.18);
 }
 
 .empty-state strong {
   color: var(--ink);
-  font-size: 1.05rem;
+  font-size: 1.1rem;
+  font-family: var(--font-brand);
+  font-weight: 500;
 }
 
 .empty-state a {

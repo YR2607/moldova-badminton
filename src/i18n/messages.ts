@@ -423,9 +423,9 @@ const ro: Messages = {
     subnavLabel: 'Secțiunea competiții',
     calendarNotice:
       'Datele și denumirile turneelor nu sunt inventate. Tabelul este pregătit pentru calendarul oficial.',
-    emptyTitle: 'Niciun turneu publicat',
+    emptyTitle: 'Calendarul sezonului se pregătește',
     emptyBody:
-      'Când federația aprobă sezonul, aici va apărea un tabel cu date, săli și linkuri către regulamente și rezultate.',
+      'Informațiile despre viitoarele turnee naționale — date, săli, regulamente — vor fi publicate aici imediat după aprobarea calendarului de către federație.',
     tableCaption: 'Calendarul competițiilor',
     colName: 'Competiție',
     colDates: 'Date',
@@ -725,9 +725,9 @@ const ru: Messages = {
     subnavLabel: 'Раздел соревнований',
     calendarNotice:
       'Даты и названия турниров не выдуманы. Таблица готова к заполнению официальным календарём.',
-    emptyTitle: 'Нет опубликованных турниров',
+    emptyTitle: 'Календарь сезона готовится',
     emptyBody:
-      'Когда федерация утвердит сезон, здесь появится таблица с датами, площадками и ссылками на регламенты и результаты.',
+      'Информация о предстоящих национальных турнирах — даты, площадки, регламенты — появится здесь сразу после утверждения календаря федерацией.',
     tableCaption: 'Календарь соревнований',
     colName: 'Соревнование',
     colDates: 'Даты',
@@ -1026,9 +1026,9 @@ const en: Messages = {
     subnavLabel: 'Competitions section',
     calendarNotice:
       'Tournament dates and names are not invented. The table is ready for the official calendar.',
-    emptyTitle: 'No tournaments published',
+    emptyTitle: 'The season calendar is in the works',
     emptyBody:
-      'When the federation approves the season, a table with dates, venues and links to regulations and results will appear here.',
+      'Information about upcoming national tournaments — dates, venues, regulations — will be published here as soon as the federation approves the calendar.',
     tableCaption: 'Competition calendar',
     colName: 'Competition',
     colDates: 'Dates',
