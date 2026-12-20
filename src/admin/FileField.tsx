@@ -1,10 +1,9 @@
 import { useState } from 'react'
-import { uploadFile } from './upload'
+import { fileToBase64, uploadFile } from './upload'
 
 type Props = {
   label: string
   value: string
-  password: string
   onChange: (url: string) => void
 }
 
@@ -63,17 +62,4 @@ export default function FileField({ label, value, onChange }: Props) {
       {error ? <p className="admin-error">{error}</p> : null}
     </div>
   )
-}
-
-function fileToBase64(file: File) {
-  return new Promise<string>((resolve, reject) => {
-    const reader = new FileReader()
-    reader.onload = () => {
-      const result = String(reader.result ?? '')
-      const comma = result.indexOf(',')
-      resolve(comma >= 0 ? result.slice(comma + 1) : result)
-    }
-    reader.onerror = () => reject(reader.error)
-    reader.readAsDataURL(file)
-  })
 }

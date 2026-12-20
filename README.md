@@ -7,7 +7,7 @@ Site oficial: temă deschisă instituțională. Limba implicită — română, c
 - Vite + React + TypeScript + React Router
 - Design tokens in CSS variables (`src/index.css`)
 - i18n: `src/i18n/messages.ts` (RO default)
-- Conținut dinamic: `data/site.seed.json` (editat din admin în `data/site.json`, necomis în git) + `data/uploads` (editat din admin)
+- Conținut dinamic: `data/site.json` (editat din admin, necomis în git; inițializat din `data/site.seed.json`) + `data/uploads` (editat din admin)
 - Producție: Node server (`server/index.mjs`) servește site-ul, API-ul și fișierele
 
 ## Pages
@@ -40,7 +40,15 @@ npm run dev
 Open http://127.0.0.1:5173  
 Admin: http://127.0.0.1:5173/admin
 
-Adminul scrie în `data/site.seed.json` (editat din admin în `data/site.json`, necomis în git) (fișier JSON pe disc, nu Postgres). Foto/PDF: `data/uploads`.
+Adminul scrie în `data/site.json` (fișier JSON pe disc, nu Postgres; necomis în git). Foto/PDF: `data/uploads`.
+
+La pornire, conținutul nou din `data/site.seed.json` este adăugat o singură dată (evidența: `data/seed-state.json`), deci ce ștergeți în admin rămâne șters.
+
+Sesiunea de admin este un cookie `HttpOnly` semnat, valabil 12 ore. După 5 parole greșite, adresa respectivă așteaptă 15 minute. Dacă Node este expus direct, fără reverse proxy, setați `TRUST_PROXY=0`.
+
+```bash
+npm test
+```
 
 ```bash
 npm run build

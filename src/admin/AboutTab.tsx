@@ -1,3 +1,4 @@
+import { confirmDelete } from './confirmDelete'
 import { useState, type FormEvent } from 'react'
 import type { Localized, SiteAbout, SiteActivity, SiteData, SiteLeader } from '../data/site'
 import { newId } from '../data/site'
@@ -5,7 +6,6 @@ import MediaField from './MediaField'
 
 type Props = {
   site: SiteData
-  password: string
   onSave: (site: SiteData) => Promise<void>
 }
 
@@ -56,7 +56,7 @@ const emptyLeader = (): SiteLeader => ({
   photo: '',
 })
 
-export default function AboutTab({ site, password, onSave }: Props) {
+export default function AboutTab({ site, onSave }: Props) {
   const [about, setAbout] = useState<SiteAbout>(site.about)
   const [leader, setLeader] = useState<SiteLeader>(emptyLeader)
 
@@ -210,7 +210,6 @@ export default function AboutTab({ site, password, onSave }: Props) {
         <MediaField
           label="Фото"
           value={leader.photo ?? ''}
-          password={password}
           onChange={(photo) => setLeader({ ...leader, photo })}
         />
         <div className="admin-actions">
@@ -244,6 +243,7 @@ export default function AboutTab({ site, password, onSave }: Props) {
                 <button
                   type="button"
                   onClick={() =>
+                    confirmDelete(item.name) &&
                     void saveAbout({
                       ...about,
                       leadership: about.leadership.filter((entry) => entry.id !== item.id),

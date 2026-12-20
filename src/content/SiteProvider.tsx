@@ -1,24 +1,29 @@
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
-import fallback from '../../data/site.seed.json'
-import { adminHeaders } from '../admin/auth'
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { normalizeSite, type SiteData } from '../data/site'
+import { SaveError } from './SaveError'
 import { SiteContext } from './SiteContext'
 
-const emptySite = normalizeSite(fallback)
-
 export function SiteProvider({ children }: { children: ReactNode }) {
-  const [site, setSite] = useState<SiteData>(emptySite)
-  const [loading, setLoading] = useState(true)
+  const [state, setState] = useState(() => ({
+    site: normalizeSite({}),
+    loading: true,
+    failed: false,
+    isAdmin: false,
+    version: 0,
+  }))
+  const revision = useRef('')
 
   const reload = useCallback(async () => {
     try {
       const response = await fetch('/api/site')
       if (!response.ok) throw new Error('fetch failed')
-      setSite(normalizeSite(await response.json()))
+      const site = normalizeSite(await response.json())
+      revision.current = response.headers.get('x-site-revision') ?? ''
+      const isAdmin = response.headers.get('x-site-scope') === 'admin'
+      setState((prev) => ({ site, loading: false, failed: false, isAdmin, version: prev.version + 1 }))
     } catch {
-      setSite(emptySite)
-    } finally {
-      setLoading(false)
+      revision.current = ''
+      setState((prev) => ({ ...prev, loading: false, failed: true, isAdmin: false }))
     }
   }, [])
 
@@ -26,27 +31,19 @@ export function SiteProvider({ children }: { children: ReactNode }) {
     void reload()
   }, [reload])
 
-  const save = useCallback(async (next: SiteData, password: string) => {
-    const normalized = normalizeSite(next)
+  const save = useCallback(async (next: SiteData) => {
+    const site = normalizeSite(next)
     const response = await fetch('/api/site', {
       method: 'PUT',
-      headers: {
-        'Content-Type': 'application/json',
-        ...adminHeaders(),
-        'x-admin-password': password,
-      },
-      body: JSON.stringify(normalized),
+      headers: { 'Content-Type': 'application/json', 'If-Match': revision.current },
+      body: JSON.stringify(site),
     })
-    if (!response.ok) {
-      throw new Error('save failed')
-    }
-    setSite(normalized)
+    if (!response.ok) throw new SaveError(response.status)
+    revision.current = ((await response.json()) as { revision: string }).revision
+    setState((prev) => ({ ...prev, site }))
   }, [])
 
-  const value = useMemo(
-    () => ({ site, loading, reload, save }),
-    [site, loading, reload, save],
-  )
+  const value = useMemo(() => ({ ...state, reload, save }), [state, reload, save])
 
   return <SiteContext.Provider value={value}>{children}</SiteContext.Provider>
 }

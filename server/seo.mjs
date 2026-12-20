@@ -2,6 +2,8 @@
 // Builds per-route metadata, JSON-LD and a semantic HTML fallback injected into
 // index.html so crawlers without JavaScript still get real content.
 import fs from 'node:fs'
+import { safeDecode } from './http.mjs'
+import { todayIso } from './today.mjs'
 
 const LOCALES = ['ro', 'ru', 'en']
 const DEFAULT_LOCALE = 'ro'
@@ -223,8 +225,22 @@ function stripHtml(text) {
     .trim()
 }
 
+const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' }
+
+function decodeEntities(text) {
+  return text.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (match, name) => {
+    if (name[0] !== '#') return ENTITIES[name.toLowerCase()] ?? match
+    const code = name[1].toLowerCase() === 'x' ? parseInt(name.slice(2), 16) : Number(name.slice(1))
+    return code <= 0x10ffff ? String.fromCodePoint(code) : match
+  })
+}
+
+function plainText(html) {
+  return decodeEntities(stripHtml(html)).replace(/\s+/g, ' ').trim()
+}
+
 function truncate(text, max = 160) {
-  const clean = stripHtml(text)
+  const clean = plainText(text)
   if (clean.length <= max) return clean
   return `${clean.slice(0, max - 1).trimEnd()}…`
 }
@@ -259,9 +275,9 @@ export function resolveRoute(pathname) {
   if (path === '/admin' || path.startsWith('/admin/')) return { type: 'admin' }
   if (STATIC_ROUTES.includes(path)) return { type: 'page', path }
   const newsMatch = path.match(/^\/news\/([^/]+)$/)
-  if (newsMatch) return { type: 'news', slug: decodeURIComponent(newsMatch[1]) }
+  if (newsMatch) return { type: 'news', slug: safeDecode(newsMatch[1]) ?? newsMatch[1] }
   const compMatch = path.match(/^\/competitions\/([^/]+)$/)
-  if (compMatch) return { type: 'tournament', id: decodeURIComponent(compMatch[1]) }
+  if (compMatch) return { type: 'tournament', id: safeDecode(compMatch[1]) ?? compMatch[1] }
   return { type: 'notfound', path }
 }
 
@@ -394,7 +410,7 @@ function eventJsonLd(base, row, meta, status) {
 function pageMetaFor(pathname, site, lang, base) {
   const route = resolveRoute(pathname)
   const t = SEO_TEXT[lang]
-  const today = new Date().toISOString().slice(0, 10)
+  const today = todayIso()
   const meta = {
     route,
     lang,
@@ -636,12 +652,13 @@ function renderFallback(meta, site, t) {
 }
 
 function paragraphs(text) {
-  return stripHtml(text)
-    ? String(text)
-        .split(/\n{2,}/)
-        .map((p) => `<p>${esc(stripHtml(p))}</p>`)
-        .join('')
-    : ''
+  return String(text ?? '')
+    .replace(/<br\s*\/?>|<\/?(p|div|h[1-6]|li|ul|ol|blockquote)\b[^>]*>/gi, '\n\n')
+    .split(/\n{2,}/)
+    .map(plainText)
+    .filter(Boolean)
+    .map((p) => `<p>${esc(p)}</p>`)
+    .join('')
 }
 
 // ——— Sitemap ——————————————————————————————————————————————

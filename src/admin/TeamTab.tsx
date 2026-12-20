@@ -1,3 +1,4 @@
+import { confirmDelete } from './confirmDelete'
 import { useMemo, useState, type FormEvent } from 'react'
 import type { SiteData, SiteTeamMember, TeamCategory } from '../data/site'
 import { TEAM_CATEGORIES, memberName, newId } from '../data/site'
@@ -12,11 +13,10 @@ const CATEGORY_LABEL: Record<TeamCategory, string> = {
 
 type Props = {
   site: SiteData
-  password: string
   onSave: (site: SiteData) => Promise<void>
 }
 
-export default function TeamTab({ site, password, onSave }: Props) {
+export default function TeamTab({ site, onSave }: Props) {
   const empty = useMemo<SiteTeamMember>(
     () => ({
       id: '',
@@ -85,7 +85,6 @@ export default function TeamTab({ site, password, onSave }: Props) {
         <MediaField
           label="Фото"
           value={form.photo ?? ''}
-          password={password}
           onChange={(photo) => setForm({ ...form, photo })}
         />
         <label>
@@ -146,6 +145,7 @@ export default function TeamTab({ site, password, onSave }: Props) {
                 <button
                   type="button"
                   onClick={() =>
+                    confirmDelete(`${member.lastName} ${member.firstName}`) &&
                     void onSave({
                       ...site,
                       team: site.team.filter((item) => item.id !== member.id),

@@ -1,7 +1,8 @@
 import fs from 'node:fs'
 import http from 'node:http'
 import path from 'node:path'
-import { dataPaths, ensureData, handleSiteRequest } from './site-api.mjs'
+import { safeDecode } from './http.mjs'
+import { dataPaths, handleSiteRequest, initData } from './site-api.mjs'
 import {
   buildLlmsTxt,
   buildRobots,
@@ -52,6 +53,14 @@ function loadEnvFile() {
   }
 }
 
+// Only Vite's hashed bundles never change under the same name.
+function cacheControl(file) {
+  const relative = path.relative(path.resolve(process.cwd(), 'dist'), file).split(path.sep)
+  if (relative[0] === 'assets') return 'public, max-age=31536000, immutable'
+  if (relative[0] === 'fonts') return 'public, max-age=2592000'
+  return path.extname(file) === '.html' ? 'no-store' : 'public, max-age=3600'
+}
+
 function sendFile(res, file, fallbackHtml = false) {
   if (!fs.existsSync(file) || !fs.statSync(file).isFile()) {
     if (fallbackHtml) {
@@ -71,15 +80,12 @@ function sendFile(res, file, fallbackHtml = false) {
   const ext = path.extname(file).toLowerCase()
   res.statusCode = 200
   res.setHeader('Content-Type', MIME[ext] || 'application/octet-stream')
-  res.setHeader(
-    'Cache-Control',
-    ext === '.html' ? 'no-store' : 'public, max-age=31536000, immutable',
-  )
+  res.setHeader('Cache-Control', cacheControl(file))
   fs.createReadStream(file).pipe(res)
 }
 
 loadEnvFile()
-ensureData()
+initData()
 
 const dist = path.resolve(process.cwd(), 'dist')
 const port = Number(process.env.PORT || 3000)
@@ -95,7 +101,12 @@ const server = http.createServer(async (req, res) => {
     if (await handleSiteRequest(req, res)) return
     const rawUrl = req.url ?? '/'
     const query = rawUrl.includes('?') ? rawUrl.slice(rawUrl.indexOf('?')) : ''
-    const url = decodeURIComponent(rawUrl.split('?')[0] || '/')
+    const url = safeDecode(rawUrl.split('?')[0] || '/')
+    if (url === null) {
+      res.statusCode = 400
+      res.end('Bad request')
+      return
+    }
     const langParam = new URLSearchParams(query).get('lang')
     const lang = isLocale(langParam) ? langParam : 'ro'
     const { siteFile } = dataPaths()
@@ -149,7 +160,8 @@ const server = http.createServer(async (req, res) => {
   } catch (error) {
     res.statusCode = 500
     res.setHeader('Content-Type', 'text/plain; charset=utf-8')
-    res.end(error instanceof Error ? error.message : 'error')
+    console.error(error)
+    res.end('Server error')
   }
 })
 

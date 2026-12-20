@@ -1,11 +1,27 @@
-import { randomUUID } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
+import {
+  checkCredentials,
+  clearedCookie,
+  credentials,
+  isAuthorized,
+  recordLogin,
+  retryAfter,
+  sessionCookie,
+} from './auth.mjs'
 import { handleExternalNewsRequest } from './external-news.mjs'
+import { writeFileAtomic } from './files.mjs'
+import { HttpError, readJson, safeDecode, send } from './http.mjs'
+import { mergeSeed } from './seed.mjs'
 import { auditSite } from './seo-audit.mjs'
 import { readSite } from './seo.mjs'
 
 const MAX_UPLOAD = 15 * 1024 * 1024
+const MAX_UPLOAD_BODY = Math.ceil((MAX_UPLOAD * 4) / 3) + 1024 * 1024
+const MAX_SITE_BODY = 10 * 1024 * 1024
+const MAX_LOGIN_BODY = 4 * 1024
+const CHUNK_TTL_MS = 60 * 60 * 1000
 const ALLOWED_TYPES = {
   'image/jpeg': 'jpg',
   'image/png': 'png',
@@ -56,110 +72,23 @@ export function dataPaths() {
 export function ensureData() {
   const { seedFile, siteFile, uploadDir } = dataPaths()
   fs.mkdirSync(uploadDir, { recursive: true })
-  if (!fs.existsSync(siteFile)) {
-    if (fs.existsSync(seedFile) && path.resolve(seedFile) !== path.resolve(siteFile)) {
-      fs.copyFileSync(seedFile, siteFile)
-    } else {
-      fs.writeFileSync(siteFile, '{}\n')
-    }
-    return
+  if (fs.existsSync(siteFile)) return
+  if (fs.existsSync(seedFile) && path.resolve(seedFile) !== path.resolve(siteFile)) {
+    fs.copyFileSync(seedFile, siteFile)
+  } else {
+    fs.writeFileSync(siteFile, '{}\n')
   }
-  mergeSeedDefaults(seedFile, siteFile)
 }
 
-// Keys bootstrapped from the seed when the live data has no value yet.
-// Lets seed-shipped content reach production without admin credentials.
-const SEED_MERGE_KEYS = ['externalEvents']
-// Object keys bootstrapped from the seed when the live data has no value yet.
-const SEED_MERGE_OBJECT_KEYS = ['teamRoster']
-
-function mergeSeedDefaults(seedFile, siteFile) {
+/** Run once at server start: creates the data files and ships new seed content. */
+export function initData() {
+  ensureData()
   try {
-    if (!fs.existsSync(seedFile) || path.resolve(seedFile) === path.resolve(siteFile)) return
-    const seed = JSON.parse(fs.readFileSync(seedFile, 'utf8'))
-    const live = JSON.parse(fs.readFileSync(siteFile, 'utf8'))
-    let changed = false
-    for (const key of SEED_MERGE_KEYS) {
-      const liveValue = live[key]
-      const seedValue = seed[key]
-      if (!Array.isArray(seedValue) || seedValue.length === 0) continue
-      if (!Array.isArray(liveValue) || liveValue.length === 0) {
-        live[key] = seedValue
-        changed = true
-        continue
-      }
-      const known = new Set(liveValue.map((row) => row && row.id))
-      const knownKeys = new Set(
-        liveValue.map((row) => row && `${row.source}|${row.name}|${row.dateStart}`),
-      )
-      const missing = seedValue.filter(
-        (row) =>
-          row &&
-          row.id &&
-          !known.has(row.id) &&
-          !knownKeys.has(`${row.source}|${row.name}|${row.dateStart}`),
-      )
-      if (missing.length > 0) {
-        live[key] = [...liveValue, ...missing]
-        changed = true
-      }
-    }
-    for (const key of SEED_MERGE_OBJECT_KEYS) {
-      if (!live[key] && seed[key] && typeof seed[key] === 'object') {
-        live[key] = seed[key]
-        changed = true
-      }
-    }
-    // Sync document tags (e.g. team-roster) from seed onto matching live documents.
-    if (Array.isArray(seed.documents) && Array.isArray(live.documents)) {
-      const seedTags = new Map(
-        seed.documents.filter((d) => d && d.id && d.tag).map((d) => [d.id, d.tag]),
-      )
-      for (const doc of live.documents) {
-        if (doc && doc.id && seedTags.has(doc.id) && doc.tag !== seedTags.get(doc.id)) {
-          doc.tag = seedTags.get(doc.id)
-          changed = true
-        }
-      }
-    }
-    if (changed) fs.writeFileSync(siteFile, `${JSON.stringify(live, null, 2)}\n`)
-  } catch {
+    mergeSeed(dataPaths())
+  } catch (error) {
     // seed merge must never block startup
+    console.warn('seed merge failed:', error)
   }
-}
-
-function credentials() {
-  return {
-    user: process.env.ADMIN_USER ?? '',
-    password: process.env.ADMIN_PASSWORD ?? '',
-  }
-}
-
-function same(left, right) {
-  return Boolean(left) && left === right
-}
-
-function send(res, status, body) {
-  res.statusCode = status
-  res.setHeader('Content-Type', 'application/json; charset=utf-8')
-  res.end(JSON.stringify(body))
-}
-
-function readBody(req) {
-  return new Promise((resolve, reject) => {
-    const chunks = []
-    req.on('data', (chunk) => chunks.push(chunk))
-    req.on('end', () => resolve(Buffer.concat(chunks).toString('utf8')))
-    req.on('error', reject)
-  })
-}
-
-function isAuthorized(req) {
-  const expected = credentials()
-  if (!expected.user || !expected.password) return false
-  const user = req.headers['x-admin-user']
-  const password = req.headers['x-admin-password']
-  return same(String(user ?? ''), expected.user) && same(String(password ?? ''), expected.password)
 }
 
 const BACKUP_KEEP = 10
@@ -181,13 +110,50 @@ function backupSiteFile(siteFile, backupDir) {
   }
 }
 
-function writeSiteFile(siteFile, backupDir, body) {
-  const parsed = JSON.parse(body)
-  const payload = `${JSON.stringify(parsed, null, 2)}\n`
+function revisionOf(content) {
+  return createHash('sha1').update(content).digest('hex')
+}
+
+const isObject = (value) => Boolean(value) && typeof value === 'object' && !Array.isArray(value)
+
+// A save replaces the whole file, so refuse anything that is not a full site.
+function assertSite(site) {
+  const ok =
+    isObject(site) &&
+    isObject(site.contact) &&
+    ['news', 'documents', 'clubs', 'tournaments'].every((key) => Array.isArray(site[key]))
+  if (!ok) throw new HttpError(400, 'not a site payload')
+}
+
+async function saveSite(req, res, { siteFile, backupDir }) {
+  const expected = req.headers['if-match']
+  const site = await readJson(req, MAX_SITE_BODY)
+  assertSite(site)
+  if (!expected) throw new HttpError(428, 'revision required')
+  // No await between this check and the rename, so two saves cannot interleave.
+  if (expected !== revisionOf(fs.readFileSync(siteFile, 'utf8'))) {
+    throw new HttpError(409, 'site changed since it was loaded')
+  }
+  const payload = `${JSON.stringify(site, null, 2)}\n`
   backupSiteFile(siteFile, backupDir)
-  const tmp = `${siteFile}.${process.pid}.tmp`
-  fs.writeFileSync(tmp, payload)
-  fs.renameSync(tmp, siteFile)
+  writeFileAtomic(siteFile, payload)
+  send(res, 200, { ok: true, revision: revisionOf(payload) })
+}
+
+function sendSite(res, siteFile, admin) {
+  const content = fs.readFileSync(siteFile, 'utf8')
+  let body = content
+  if (!admin) {
+    const site = JSON.parse(content)
+    if (Array.isArray(site.news)) site.news = site.news.filter((item) => item?.status !== 'draft')
+    body = JSON.stringify(site)
+  }
+  res.statusCode = 200
+  res.setHeader('Content-Type', 'application/json; charset=utf-8')
+  res.setHeader('Cache-Control', 'no-store')
+  res.setHeader('X-Site-Scope', admin ? 'admin' : 'public')
+  if (admin) res.setHeader('X-Site-Revision', revisionOf(content))
+  res.end(body)
 }
 
 function pathname(req) {
@@ -252,7 +218,8 @@ function serveDocumentFile(req, res) {
   ensureData()
   const { siteFile, uploadDir } = dataPaths()
   const site = readSite(siteFile)
-  const id = decodeURIComponent(match[1])
+  const id = safeDecode(match[1])
+  if (id === null) throw new HttpError(400, 'bad url')
   const doc = (site.documents ?? []).find((item) => item.id === id)
   if (!doc?.href) {
     res.statusCode = 404
@@ -298,51 +265,71 @@ function serveDocumentFile(req, res) {
   return true
 }
 
+function removeStaleChunks(chunkRoot) {
+  if (!fs.existsSync(chunkRoot)) return
+  for (const name of fs.readdirSync(chunkRoot)) {
+    const dir = path.join(chunkRoot, name)
+    if (Date.now() - fs.statSync(dir).mtimeMs > CHUNK_TTL_MS) fs.rmSync(dir, { recursive: true, force: true })
+  }
+}
+
 async function handleApi(req, res) {
   const url = pathname(req)
   if (!url.startsWith('/api/')) return false
 
   ensureData()
-  const { siteFile, backupDir, uploadDir } = dataPaths()
+  const paths = dataPaths()
+  const { root, siteFile, uploadDir } = paths
+  const authorized = () => isAuthorized(req, root)
 
-  if (await handleExternalNewsRequest(req, res, { isAuthorized })) return true
+  if (await handleExternalNewsRequest(req, res, { isAuthorized: authorized })) return true
 
   if (req.method === 'GET' && url === '/api/site') {
-    const data = fs.readFileSync(siteFile, 'utf8')
-    res.statusCode = 200
-    res.setHeader('Content-Type', 'application/json; charset=utf-8')
-    res.setHeader('Cache-Control', 'no-store')
-    res.end(data)
+    sendSite(res, siteFile, authorized())
     return true
   }
 
   if (req.method === 'POST' && url === '/api/login') {
-    const body = JSON.parse((await readBody(req)) || '{}')
-    const expected = credentials()
-    if (!expected.user || !expected.password) {
+    const { user, password } = credentials()
+    if (!user || !password) {
       send(res, 500, { ok: false, error: 'admin credentials are not set' })
       return true
     }
-    if (!same(body.user ?? '', expected.user) || !same(body.password ?? '', expected.password)) {
+    const body = await readJson(req, MAX_LOGIN_BODY)
+    const wait = retryAfter(req)
+    if (wait) {
+      res.setHeader('Retry-After', String(wait))
+      send(res, 429, { ok: false, error: 'too many attempts' })
+      return true
+    }
+    const ok = checkCredentials(body?.user, body?.password)
+    recordLogin(req, ok)
+    if (!ok) {
       send(res, 401, { ok: false, error: 'wrong credentials' })
       return true
     }
+    res.setHeader('Set-Cookie', sessionCookie(req, root))
+    send(res, 200, { ok: true })
+    return true
+  }
+
+  if (req.method === 'POST' && url === '/api/logout') {
+    res.setHeader('Set-Cookie', clearedCookie(req))
     send(res, 200, { ok: true })
     return true
   }
 
   if (req.method === 'PUT' && url === '/api/site') {
-    if (!isAuthorized(req)) {
+    if (!authorized()) {
       send(res, 401, { ok: false, error: 'unauthorized' })
       return true
     }
-    writeSiteFile(siteFile, backupDir, await readBody(req))
-    send(res, 200, { ok: true })
+    await saveSite(req, res, paths)
     return true
   }
 
   if (req.method === 'GET' && url === '/api/seo-report') {
-    if (!isAuthorized(req)) {
+    if (!authorized()) {
       send(res, 401, { ok: false, error: 'unauthorized' })
       return true
     }
@@ -351,11 +338,11 @@ async function handleApi(req, res) {
   }
 
   if (req.method === 'POST' && url === '/api/upload') {
-    if (!isAuthorized(req)) {
+    if (!authorized()) {
       send(res, 401, { ok: false, error: 'unauthorized' })
       return true
     }
-    const payload = JSON.parse((await readBody(req)) || '{}')
+    const payload = await readJson(req, MAX_UPLOAD_BODY)
     const ext = payload.type ? ALLOWED_TYPES[payload.type] : undefined
     if (!ext || !payload.data) {
       send(res, 400, { ok: false, error: 'unsupported file' })
@@ -377,12 +364,20 @@ async function handleApi(req, res) {
         send(res, 400, { ok: false, error: 'bad chunk range' })
         return true
       }
-      const dir = path.join(uploadDir, '.chunks', chunkId)
+      const chunkRoot = path.join(uploadDir, '.chunks')
+      if (index === 0) removeStaleChunks(chunkRoot)
+      const dir = path.join(chunkRoot, chunkId)
       fs.mkdirSync(dir, { recursive: true })
       fs.writeFileSync(path.join(dir, String(index)), String(payload.data), 'utf8')
       const parts = fs.readdirSync(dir).filter((name) => /^\d+$/.test(name))
       if (parts.length < total) {
         send(res, 200, { ok: true, received: parts.length, total })
+        return true
+      }
+      const size = parts.reduce((sum, name) => sum + fs.statSync(path.join(dir, name)).size, 0)
+      if (size > MAX_UPLOAD_BODY) {
+        fs.rmSync(dir, { recursive: true, force: true })
+        send(res, 400, { ok: false, error: 'file too large' })
         return true
       }
       const slices = []
@@ -409,27 +404,27 @@ async function handleApi(req, res) {
   return true
 }
 
+function fail(res, error) {
+  if (error instanceof HttpError) {
+    send(res, error.status, { ok: false, error: error.message })
+    return
+  }
+  console.error(error)
+  send(res, 500, { ok: false, error: 'server error' })
+}
+
 export async function handleSiteRequest(req, res) {
-  ensureData()
   const url = pathname(req)
   if (url === '/health' && req.method === 'GET') {
     send(res, 200, { ok: true })
     return true
   }
-  if (url.startsWith('/api/')) {
-    try {
-      return await handleApi(req, res)
-    } catch (error) {
-      send(res, 500, { ok: false, error: error instanceof Error ? error.message : 'error' })
-      return true
-    }
-  }
   try {
+    if (url.startsWith('/api/')) return await handleApi(req, res)
     if (serveDocumentFile(req, res)) return true
     return serveUpload(req, res)
-  } catch {
-    res.statusCode = 500
-    res.end()
+  } catch (error) {
+    fail(res, error)
     return true
   }
 }

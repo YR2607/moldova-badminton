@@ -33,3 +33,5 @@ ACCESS.md
 deploy.zip
 dist-update.zip
 data/backups/
+data/session-secret
+data/seed-state.json

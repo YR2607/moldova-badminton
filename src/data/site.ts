@@ -338,15 +338,6 @@ export function tournamentDates(row: SiteTournament, locale: string) {
   return formatDateRange(row.dateStart, row.dateEnd, locale)
 }
 
-export function sanitizeHtml(html: string) {
-  return html
-    .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, '')
-    .replace(/<style[\s\S]*?>[\s\S]*?<\/style>/gi, '')
-    .replace(/\son\w+="[^"]*"/gi, '')
-    .replace(/\son\w+='[^']*'/gi, '')
-    .replace(/javascript:/gi, '')
-}
-
 export function isHtml(value: string) {
   return /<\/?[a-z][\s\S]*>/i.test(value)
 }
@@ -431,8 +422,14 @@ export function findNews(news: SiteNews[], slug: string | undefined) {
   return news.find((item) => item.slug === slug || item.id === slug)
 }
 
-export function todayIso() {
-  return new Date().toISOString().slice(0, 10)
+// Moldova's calendar date, not UTC (keep in sync with server/today.mjs).
+export function todayIso(now = new Date()) {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Europe/Chisinau',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(now)
 }
 
 type LooseRecord = Record<string, unknown>

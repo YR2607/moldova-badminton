@@ -57,9 +57,6 @@ export default function I18nProvider({ children }: Props) {
 
   useEffect(() => {
     document.documentElement.lang = locale
-    document.title = messages[locale].meta.title
-    const meta = document.querySelector('meta[name="description"]')
-    if (meta) meta.setAttribute('content', messages[locale].meta.description)
   }, [locale])
 
   const value = useMemo(

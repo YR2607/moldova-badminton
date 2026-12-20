@@ -114,7 +114,7 @@ export default function IntlEventsTab({ site, onSave }: Props) {
   const [showImport, setShowImport] = useState(false)
 
   function patch(next: SiteExternalEvent[]) {
-    void onSave({ ...site, externalEvents: next })
+    return onSave({ ...site, externalEvents: next })
   }
 
   function submit(event: FormEvent) {
@@ -128,13 +128,12 @@ export default function IntlEventsTab({ site, onSave }: Props) {
     const next = form.id
       ? (site.externalEvents ?? []).map((row) => (row.id === form.id ? item : row))
       : [item, ...(site.externalEvents ?? [])]
-    patch(next)
-    setForm(empty)
+    void patch(next).then(() => setForm(empty))
   }
 
   function remove(id: string) {
     if (!confirm('Удалить событие?')) return
-    patch((site.externalEvents ?? []).filter((row) => row.id !== id))
+    void patch((site.externalEvents ?? []).filter((row) => row.id !== id))
   }
 
   function runPreview() {
@@ -155,10 +154,11 @@ export default function IntlEventsTab({ site, onSave }: Props) {
         source: importSource,
       }))
     if (!items.length) return
-    patch([...items, ...(site.externalEvents ?? [])])
-    setPreview(null)
-    setImportText('')
-    setShowImport(false)
+    void patch([...items, ...(site.externalEvents ?? [])]).then(() => {
+      setPreview(null)
+      setImportText('')
+      setShowImport(false)
+    })
   }
 
   const parsedOk = preview?.filter((row) => row.ok).length ?? 0
