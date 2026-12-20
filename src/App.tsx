@@ -1,8 +1,9 @@
-import { lazy, Suspense, useEffect } from 'react'
+import { lazy, Suspense, useEffect, useRef } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Layout from './components/Layout'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
+import { trackPageView } from './analytics'
 import './App.css'
 
 const About = lazy(() => import('./pages/About'))
@@ -19,8 +20,13 @@ const Admin = lazy(() => import('./admin/Admin'))
 
 function ScrollToTop() {
   const { pathname } = useLocation()
+  const first = useRef(true)
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+    // Wait a tick so the page sets its own document.title first.
+    const timer = setTimeout(() => trackPageView(pathname, first.current), 300)
+    first.current = false
+    return () => clearTimeout(timer)
   }, [pathname])
   return null
 }
