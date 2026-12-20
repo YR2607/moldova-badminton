@@ -2279,6 +2279,85 @@ section[aria-labelledby='national-title'] {
   margin: 0;
 }
 
+.foot-cookie {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: rgb(255 255 255 / 0.8);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.foot-cookie:hover {
+  color: #fff;
+}
+
+/* ——— Cookie banner ——— */
+.cookie {
+  position: fixed;
+  z-index: 60;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  background: var(--navy);
+  color: #fff;
+  border-radius: var(--radius-sm, 0.5rem);
+  box-shadow: 0 12px 40px rgb(16 29 53 / 0.35);
+}
+
+.cookie-text {
+  flex: 1 1 18rem;
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.cookie-actions {
+  display: flex;
+  gap: 0.6rem;
+  flex: 0 0 auto;
+}
+
+.cookie-btn {
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border: 1px solid rgb(255 255 255 / 0.55);
+  border-radius: 0.375rem;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cookie-btn:hover {
+  background: rgb(255 255 255 / 0.12);
+}
+
+.cookie-btn-primary {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--navy);
+}
+
+.cookie-btn-primary:hover {
+  background: #ffe04d;
+}
+
+.cookie-btn:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
 /* ——— A11y / motion ——— */
 @media (prefers-reduced-motion: reduce) {
   html {
