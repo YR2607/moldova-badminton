@@ -245,7 +245,7 @@ export default function Home() {
                     </a>
                   </strong>
                   <span className="result-card-meta">
-                    <StatusChip status={tournamentStatus(row)} />
+                    <StatusChip status={tournamentStatus(row)} name={row.name} />
                     <span className="muted">{tournamentDates(row, locale)}</span>
                   </span>
                 </div>

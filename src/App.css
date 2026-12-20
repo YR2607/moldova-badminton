@@ -776,6 +776,12 @@
   }
 }
 
+.status-cancelled {
+  background: #fff;
+  color: var(--accent-hot);
+  border: 1px solid currentColor;
+}
+
 .status-completed {
   background: var(--paper-2);
   color: var(--muted);
@@ -3046,9 +3052,16 @@ a:hover .news-card-play svg,
   .pdf-viewer {
     gap: 10px;
     margin-inline: -8px;
+    align-items: flex-start;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
+  /* Keep small table text readable: pages stay wide, the viewer scrolls sideways. */
   .pdf-page {
+    width: 880px;
+    max-width: none;
+    flex: none;
     border-radius: 3px;
   }
 }

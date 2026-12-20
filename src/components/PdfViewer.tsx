@@ -30,7 +30,7 @@ export default function PdfViewer({ src, title }: Props) {
       for (let num = 1; num <= doc.numPages; num++) {
         const page = await doc.getPage(num)
         if (cancelled || !containerRef.current) return
-        const width = containerRef.current.clientWidth || 800
+        const width = Math.max(containerRef.current.clientWidth || 800, window.innerWidth <= 640 ? 880 : 0)
         const base = page.getViewport({ scale: 1 })
         const scale = (width / base.width) * Math.min(window.devicePixelRatio || 1, 2)
         const viewport = page.getViewport({ scale })

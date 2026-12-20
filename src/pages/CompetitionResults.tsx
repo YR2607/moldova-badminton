@@ -39,7 +39,7 @@ export default function CompetitionResults() {
           <ul className="result-rows">
             {rows.map((row) => (
               <li key={row.id}>
-                <StatusChip status={tournamentStatus(row)} />
+                <StatusChip status={tournamentStatus(row)} name={row.name} />
                 <div>
                   <strong>
                     <a href={row.resultsHref} target="_blank" rel="noreferrer">

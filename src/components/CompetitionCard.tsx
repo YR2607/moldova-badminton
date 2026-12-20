@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import MediaImage from './MediaImage'
 import StatusChip from './StatusChip'
-import { tournamentDates, tournamentStatus, type SiteTournament } from '../data/site'
+import { isCancelledName, tournamentDates, tournamentStatus, type SiteTournament } from '../data/site'
 import { useI18n } from '../i18n/useI18n'
 
 export default function CompetitionCard({ row }: { row: SiteTournament }) {
@@ -37,7 +37,7 @@ export default function CompetitionCard({ row }: { row: SiteTournament }) {
               <span>{dateMon}</span>
             </div>
           ) : null}
-          <StatusChip status={status} />
+          <StatusChip status={status} name={row.name} />
         </div>
         <div className="comp-card-body">
           <h3>{row.name}</h3>
@@ -48,7 +48,7 @@ export default function CompetitionCard({ row }: { row: SiteTournament }) {
           <span className="news-card-more">{t.competitions.details}</span>
         </div>
       </Link>
-      {row.registrationHref && status !== 'completed' ? (
+      {row.registrationHref && status !== 'completed' && !isCancelledName(row.name) ? (
         <a className="cta subtle comp-card-cta" href={row.registrationHref} target="_blank" rel="noreferrer">
           {t.competitions.register}
         </a>

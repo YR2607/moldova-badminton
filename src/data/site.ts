@@ -331,6 +331,20 @@ export function formatPostDate(isoDate: string, locale: string) {
 export function formatDateRange(start: string, end: string, locale: string) {
   if (!start) return formatPostDate(end, locale)
   if (!end || end === start) return formatPostDate(start, locale)
+  const a = new Date(`${start.slice(0, 10)}T12:00:00`)
+  const b = new Date(`${end.slice(0, 10)}T12:00:00`)
+  if (!Number.isNaN(a.getTime()) && !Number.isNaN(b.getTime())) {
+    try {
+      // "27–29 noiembrie 2026" instead of repeating the month and year.
+      return new Intl.DateTimeFormat(DATE_TAGS[locale] || 'ro-MD', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      }).formatRange(a, b)
+    } catch {
+      /* fall through */
+    }
+  }
   return `${formatPostDate(start, locale)} – ${formatPostDate(end, locale)}`
 }
 
@@ -361,6 +375,11 @@ export function featuredNews(news: SiteNews[]) {
 }
 
 export type TournamentStatus = 'upcoming' | 'ongoing' | 'completed'
+
+/** Events announced as cancelled in their name, e.g. "Caspian Cup 2026 (Cancelled)". */
+export function isCancelledName(name: string | undefined) {
+  return /\bcancel+ed\b|\banulat|отмен[её]н/i.test(name ?? '')
+}
 
 export function tournamentStatus(row: SiteTournament, today = todayIso()): TournamentStatus {
   const start = (row.dateStart || '').slice(0, 10)
