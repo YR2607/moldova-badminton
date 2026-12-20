@@ -21,7 +21,8 @@ export default function PdfViewer({ src, title }: Props) {
       // Served from public/ with a .js extension so even an outdated static
       // server sends a JavaScript MIME type — a module worker cached with a
       // wrong MIME would stay broken for a year (immutable assets).
-      pdfjs.GlobalWorkerOptions.workerSrc = '/pdf-worker.min.js'
+      // The version query keeps a cached worker from outliving a pdfjs upgrade.
+      pdfjs.GlobalWorkerOptions.workerSrc = `/pdf-worker.min.js?v=${pdfjs.version}`
       const doc = await pdfjs.getDocument(src).promise
       if (cancelled) return
       setPages(doc.numPages)

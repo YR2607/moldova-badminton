@@ -5,7 +5,8 @@ import type { SiteClub, SiteData } from '../data/site'
 import { newId } from '../data/site'
 import './Admin.css'
 import AboutTab from './AboutTab'
-import { clearAdminAuth, getAdminAuth, hasAdminSession, setAdminAuth } from './auth'
+import { SaveError } from '../content/SaveError'
+import { confirmDelete } from './confirmDelete'
 import CompetitionsTab from './CompetitionsTab'
 import ContactTab from './ContactTab'
 import DocumentsTab from './DocumentsTab'
@@ -41,9 +42,7 @@ const TAB_GROUPS = [
 type TabId = (typeof TAB_GROUPS)[number]['items'][number]['id']
 
 export default function Admin() {
-  const { site, save } = useSite()
-  const [password, setPassword] = useState(() => getAdminAuth().password)
-  const [authed, setAuthed] = useState(() => hasAdminSession())
+  const { site, save, reload, loading, failed, isAdmin, version } = useSite()
   const [tab, setTab] = useState<TabId>('news')
   const [error, setError] = useState('')
   const [ok, setOk] = useState('')
@@ -59,34 +58,64 @@ export default function Admin() {
       body: JSON.stringify({ user, password: loginPassword }),
     })
     if (!response.ok) {
-      setError('Неверный логин или пароль')
+      setError(
+        response.status === 429
+          ? 'Слишком много попыток. Подождите 15 минут.'
+          : 'Неверный логин или пароль',
+      )
       return
     }
-    setAdminAuth(user, loginPassword)
-    setPassword(loginPassword)
-    setAuthed(true)
+    setLoginPassword('')
+    await reload()
   }
 
   async function persist(next: SiteData) {
     setError('')
     setOk('')
     try {
-      await save(next, password)
+      await save(next)
       setOk('Сохранено')
-    } catch {
-      setError('Не удалось сохранить')
+    } catch (err) {
+      const status = err instanceof SaveError ? err.status : 0
+      setError(
+        status === 409
+          ? 'Не сохранено: данные уже изменились (другая вкладка). Скопируйте свой текст и обновите страницу.'
+          : status === 401
+            ? 'Сессия истекла. Войдите снова в другой вкладке и сохраните ещё раз.'
+            : 'Не удалось сохранить',
+      )
+      // Keep the form filled: callers reset it only after a successful save.
+      throw err
     }
   }
 
-  function logout() {
-    clearAdminAuth()
-    setAuthed(false)
-    setPassword('')
+  async function logout() {
+    await fetch('/api/logout', { method: 'POST' })
     setUser('')
-    setLoginPassword('')
+    await reload()
   }
 
-  if (!authed) {
+  if (loading || failed) {
+    return (
+      <div className="admin">
+        <div className="admin-login">
+          <h1>Админка MBF</h1>
+          {failed ? (
+            <>
+              <p className="admin-error">Не удалось загрузить данные сайта. Редактирование отключено.</p>
+              <button className="cta primary" type="button" onClick={() => void reload()}>
+                Повторить
+              </button>
+            </>
+          ) : (
+            <p>Загрузка…</p>
+          )}
+        </div>
+      </div>
+    )
+  }
+
+  if (!isAdmin) {
     return (
       <div className="admin">
         <form className="admin-login" onSubmit={handleLogin}>
@@ -129,7 +158,7 @@ export default function Admin() {
         <span>
           <Link to="/">На сайт</Link>
           {' · '}
-          <button type="button" onClick={logout}>
+          <button type="button" onClick={() => void logout()}>
             Выйти
           </button>
         </span>
@@ -156,22 +185,22 @@ export default function Admin() {
             </div>
           ))}
         </nav>
-        <main className={`admin-main${tab === 'news' ? ' admin-main-wide' : ''}`}>
+        <main key={version} className={`admin-main${tab === 'news' ? ' admin-main-wide' : ''}`}>
           {error ? <p className="admin-error">{error}</p> : null}
           {ok ? <p className="admin-ok">{ok}</p> : null}
-          {tab === 'about' ? <AboutTab site={site} password={password} onSave={persist} /> : null}
+          {tab === 'about' ? <AboutTab site={site} onSave={persist} /> : null}
           {tab === 'contact' ? <ContactTab site={site} onSave={persist} /> : null}
           {tab === 'documents' ? (
-            <DocumentsTab site={site} password={password} onSave={persist} />
+            <DocumentsTab site={site} onSave={persist} />
           ) : null}
-          {tab === 'news' ? <NewsTab site={site} password={password} onSave={persist} /> : null}
+          {tab === 'news' ? <NewsTab site={site} onSave={persist} /> : null}
           {tab === 'external' ? <ExternalTab site={site} onSave={persist} /> : null}
           {tab === 'clubs' ? <ClubsTab site={site} onSave={persist} /> : null}
           {tab === 'competitions' ? (
-            <CompetitionsTab site={site} password={password} onSave={persist} />
+            <CompetitionsTab site={site} onSave={persist} />
           ) : null}
           {tab === 'intl' ? <IntlEventsTab site={site} onSave={persist} /> : null}
-          {tab === 'team' ? <TeamTab site={site} password={password} onSave={persist} /> : null}
+          {tab === 'team' ? <TeamTab site={site} onSave={persist} /> : null}
           {tab === 'seo' ? <SeoTab /> : null}
         </main>
       </div>
@@ -255,6 +284,7 @@ function ClubsTab({
                 <button
                   type="button"
                   onClick={() =>
+                    confirmDelete(club.name) &&
                     void onSave({
                       ...site,
                       clubs: site.clubs.filter((item) => item.id !== club.id),

@@ -1,3 +1,4 @@
+import { confirmDelete } from './confirmDelete'
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import type { SiteData, SiteNews, SiteNewsTranslation } from '../data/site'
@@ -7,7 +8,6 @@ import RichEditor from './RichEditor'
 
 type Props = {
   site: SiteData
-  password: string
   onSave: (site: SiteData) => Promise<void>
 }
 
@@ -50,11 +50,12 @@ function emptyNews(): SiteNews {
   }
 }
 
-export default function NewsTab({ site, password, onSave }: Props) {
+export default function NewsTab({ site, onSave }: Props) {
   const [form, setForm] = useState<SiteNews>(emptyNews)
   const [editing, setEditing] = useState(false)
   const [slugLocked, setSlugLocked] = useState(false)
   const [lang, setLang] = useState<FormLang>('ro')
+  const [editorReset, setEditorReset] = useState(0)
 
   function hydrate(item: SiteNews): SiteNews {
     return {
@@ -159,6 +160,7 @@ export default function NewsTab({ site, password, onSave }: Props) {
   }
 
   function removeTranslation(code: Exclude<FormLang, 'ro'>) {
+    setEditorReset((count) => count + 1)
     setForm((current) => ({
       ...current,
       translations: { ...current.translations, [code]: emptyTranslation() },
@@ -212,7 +214,8 @@ export default function NewsTab({ site, password, onSave }: Props) {
                     <button
                       type="button"
                       onClick={() =>
-                        void onSave({
+                        confirmDelete(item.title) &&
+                    void onSave({
                           ...site,
                           news: site.news.filter((entry) => entry.id !== item.id),
                         })
@@ -289,9 +292,8 @@ export default function NewsTab({ site, password, onSave }: Props) {
           <div>
             <span className="admin-label">Текст</span>
             <RichEditor
-              editorKey={`${form.id || 'new'}-${lang}`}
+              editorKey={`${form.id || 'new'}-${lang}-${editorReset}`}
               value={contentValue('body')}
-              password={password}
               onChange={(body) => setContent('body', body)}
             />
           </div>
@@ -373,7 +375,6 @@ export default function NewsTab({ site, password, onSave }: Props) {
             <MediaField
               label="Изображение записи"
               value={form.image ?? ''}
-              password={password}
               onChange={(image) => setForm({ ...form, image })}
             />
             <label>

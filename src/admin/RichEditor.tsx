@@ -1,16 +1,24 @@
-import { useRef } from 'react'
-import { adminHeaders, hasAdminSession } from './auth'
+import { useLayoutEffect, useRef, useState } from 'react'
+import { sanitizeHtml } from '../data/sanitizeHtml'
+import { uploadImage } from './upload'
 
 type Props = {
   value: string
   onChange: (html: string) => void
   editorKey: string
-  password?: string
 }
 
 export default function RichEditor({ value, onChange, editorKey }: Props) {
   const ref = useRef<HTMLDivElement>(null)
   const fileRef = useRef<HTMLInputElement>(null)
+  const [error, setError] = useState('')
+
+  // The browser owns the editable DOM. Writing `value` back on every keystroke
+  // would move the caret to the start, so it is set only for a new document.
+  useLayoutEffect(() => {
+    if (ref.current) ref.current.innerHTML = sanitizeHtml(value)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [editorKey])
 
   function command(name: string, argument?: string) {
     ref.current?.focus()
@@ -25,19 +33,12 @@ export default function RichEditor({ value, onChange, editorKey }: Props) {
   }
 
   async function onFile(file: File) {
-    if (!hasAdminSession()) return
-    const data = await fileToBase64(file)
-    const response = await fetch('/api/upload', {
-      method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          ...adminHeaders(),
-        },
-      body: JSON.stringify({ type: file.type, data }),
-    })
-    const json = (await response.json()) as { url?: string }
-    if (!response.ok || !json.url) return
-    command('insertImage', json.url)
+    setError('')
+    try {
+      command('insertImage', await uploadImage(file))
+    } catch {
+      setError('Не удалось загрузить картинку (jpg, png, webp, gif)')
+    }
   }
 
   return (
@@ -88,28 +89,14 @@ export default function RichEditor({ value, onChange, editorKey }: Props) {
           event.target.value = ''
         }}
       />
+      {error ? <p className="admin-error">{error}</p> : null}
       <div
-        key={editorKey}
         ref={ref}
         className="rich-surface"
         contentEditable
         suppressContentEditableWarning
-        dangerouslySetInnerHTML={{ __html: value }}
         onInput={() => onChange(ref.current?.innerHTML ?? '')}
       />
     </div>
   )
-}
-
-function fileToBase64(file: File) {
-  return new Promise<string>((resolve, reject) => {
-    const reader = new FileReader()
-    reader.onload = () => {
-      const result = String(reader.result ?? '')
-      const comma = result.indexOf(',')
-      resolve(comma >= 0 ? result.slice(comma + 1) : result)
-    }
-    reader.onerror = () => reject(reader.error)
-    reader.readAsDataURL(file)
-  })
 }

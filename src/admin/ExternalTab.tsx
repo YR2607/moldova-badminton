@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { SiteData, SiteExternalNewsSettings } from '../data/site'
-import { adminHeaders } from './auth'
 
 type Props = {
   site: SiteData
@@ -33,7 +32,7 @@ export default function ExternalTab({ site, onSave }: Props) {
 
   const loadStatus = useCallback(async () => {
     try {
-      const res = await fetch('/api/external-news/status', { headers: adminHeaders() })
+      const res = await fetch('/api/external-news/status')
       if (res.ok) {
         const data = await res.json()
         setStatus(data.status)
@@ -53,7 +52,6 @@ export default function ExternalTab({ site, onSave }: Props) {
     try {
       const res = await fetch('/api/external-news/refresh', {
         method: 'POST',
-        headers: adminHeaders(),
       })
       if (res.ok) {
         const data = await res.json()

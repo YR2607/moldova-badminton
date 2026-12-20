@@ -12,8 +12,8 @@ import {
   localizedNews,
   newsParagraphs,
   publishedNews,
-  sanitizeHtml,
 } from '../data/site'
+import { sanitizeHtml } from '../data/sanitizeHtml'
 import { useI18n } from '../i18n/useI18n'
 import { usePageMeta } from '../seo'
 

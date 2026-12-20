@@ -1,6 +1,5 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
-import Admin from './admin/Admin'
 import Layout from './components/Layout'
 import About from './pages/About'
 import Clubs from './pages/Clubs'
@@ -10,10 +9,13 @@ import Contact from './pages/Contact'
 import Documents from './pages/Documents'
 import Home from './pages/Home'
 import News from './pages/News'
+import NotFound from './pages/NotFound'
 import NewsArticle from './pages/NewsArticle'
 import Team from './pages/Team'
 import Tournament from './pages/Tournament'
 import './App.css'
+
+const Admin = lazy(() => import('./admin/Admin'))
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -28,7 +30,11 @@ export default function App() {
     <BrowserRouter>
       <ScrollToTop />
       <Routes>
-        <Route path="admin" element={<Admin />} />
+        <Route path="admin" element={
+            <Suspense fallback={null}>
+              <Admin />
+            </Suspense>
+          } />
         <Route element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="about" element={<About />} />
@@ -42,7 +48,7 @@ export default function App() {
           <Route path="clubs" element={<Clubs />} />
           <Route path="team" element={<Team />} />
           <Route path="contact" element={<Contact />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
     </BrowserRouter>

@@ -27,7 +27,7 @@ const COPYRIGHT_YEAR = new Date().getFullYear()
 
 export default function Layout() {
   const { t } = useI18n()
-  const { site } = useSite()
+  const { site, loading, failed } = useSite()
   const [menuOpen, setMenuOpen] = useState(false)
   const menuId = useId()
   const closeMenu = () => setMenuOpen(false)
@@ -95,8 +95,13 @@ export default function Layout() {
         </nav>
       ) : null}
 
-      <main id="main">
-        <Outlet />
+      <main id="main" aria-busy={loading}>
+        {failed ? (
+          <p className="notice" role="alert">
+            {t.common.loadError}
+          </p>
+        ) : null}
+        {loading ? null : <Outlet />}
       </main>
 
       <footer className="foot">

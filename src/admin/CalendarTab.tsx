@@ -1,3 +1,4 @@
+import { confirmDelete } from './confirmDelete'
 import { useMemo, useState, type FormEvent } from 'react'
 import type { SiteData, SiteTournament } from '../data/site'
 import { newId, todayIso, tournamentDates } from '../data/site'
@@ -6,11 +7,10 @@ import MediaField from './MediaField'
 
 type Props = {
   site: SiteData
-  password: string
   onSave: (site: SiteData) => Promise<void>
 }
 
-export default function CalendarTab({ site, password, onSave }: Props) {
+export default function CalendarTab({ site, onSave }: Props) {
   const empty = useMemo<SiteTournament>(
     () => ({
       id: '',
@@ -82,7 +82,6 @@ export default function CalendarTab({ site, password, onSave }: Props) {
         <MediaField
           label="Фото"
           value={form.image ?? ''}
-          password={password}
           onChange={(image) => setForm({ ...form, image })}
         />
         <label>
@@ -126,13 +125,11 @@ export default function CalendarTab({ site, password, onSave }: Props) {
         <FileField
           label="Регламент (PDF или ссылка) — появится в разделе «Регламенты»"
           value={form.rulesHref ?? ''}
-          password={password}
           onChange={(rulesHref) => setForm({ ...form, rulesHref })}
         />
         <FileField
           label="Результаты (PDF или ссылка) — появятся в разделе «Результаты»"
           value={form.resultsHref ?? ''}
-          password={password}
           onChange={(resultsHref) => setForm({ ...form, resultsHref })}
         />
         <div className="admin-actions">
@@ -179,6 +176,7 @@ export default function CalendarTab({ site, password, onSave }: Props) {
                 <button
                   type="button"
                   onClick={() =>
+                    confirmDelete(row.name) &&
                     void onSave({
                       ...site,
                       tournaments: site.tournaments.filter((item) => item.id !== row.id),

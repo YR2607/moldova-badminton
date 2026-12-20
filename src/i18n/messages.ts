@@ -51,7 +51,13 @@ export type Messages = {
     partnersNote: string
     dataNote: string
   }
+  notFound: {
+    title: string
+    lede: string
+    home: string
+  }
   common: {
+    loadError: string
     waitingNote: string
     draftChip: string
     photoLater: string
@@ -302,7 +308,13 @@ const ro: Messages = {
     partnersNote: 'Logo-urile vor apărea după acord.',
     dataNote: 'Informațiile oficiale sunt publicate după confirmarea federației.',
   },
+  notFound: {
+    title: 'Pagina nu a fost găsită',
+    lede: 'Adresa este greșită sau pagina a fost mutată.',
+    home: 'Pagina principală',
+  },
   common: {
+    loadError: 'Nu am putut încărca datele site-ului. Reîncărcați pagina.',
     waitingNote:
       'Datele oficiale (calendar, cluburi, conducere) vor apărea după publicarea de către federație.',
     draftChip: 'Structură',
@@ -604,7 +616,13 @@ const ru: Messages = {
     partnersNote: 'Логотипы появятся после согласования.',
     dataNote: 'Официальная информация публикуется после подтверждения федерацией.',
   },
+  notFound: {
+    title: 'Страница не найдена',
+    lede: 'Адрес указан неверно, или страница перемещена.',
+    home: 'На главную',
+  },
   common: {
+    loadError: 'Не удалось загрузить данные сайта. Обновите страницу.',
     waitingNote:
       'Официальные данные (календарь, клубы, руководство) появятся после публикации федерацией.',
     draftChip: 'Структура',
@@ -905,7 +923,13 @@ const en: Messages = {
     partnersNote: 'Logos will appear once agreed.',
     dataNote: 'Official information is published following federation confirmation.',
   },
+  notFound: {
+    title: 'Page not found',
+    lede: 'The address is wrong or the page has moved.',
+    home: 'Home page',
+  },
   common: {
+    loadError: 'Could not load the site data. Please reload the page.',
     waitingNote:
       'Official data (calendar, clubs, leadership) will appear once published by the federation.',
     draftChip: 'Structure',

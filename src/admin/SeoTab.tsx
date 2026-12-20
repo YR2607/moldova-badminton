@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from 'react'
-import { adminHeaders } from './auth'
 
 type Severity = 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'LOW'
 
@@ -43,7 +42,7 @@ export default function SeoTab() {
     setLoading(true)
     setError('')
     try {
-      const res = await fetch('/api/seo-report', { headers: adminHeaders() })
+      const res = await fetch('/api/seo-report')
       if (!res.ok) throw new Error(String(res.status))
       setReport(await res.json())
     } catch {

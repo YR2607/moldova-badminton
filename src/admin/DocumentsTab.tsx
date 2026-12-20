@@ -1,3 +1,4 @@
+import { confirmDelete } from './confirmDelete'
 import { useMemo, useState, type FormEvent } from 'react'
 import type { SiteData, SiteDocument } from '../data/site'
 import { documentFilePath, newId } from '../data/site'
@@ -5,11 +6,9 @@ import FileField from './FileField'
 
 export default function DocumentsTab({
   site,
-  password,
   onSave,
 }: {
   site: SiteData
-  password: string
   onSave: (site: SiteData) => Promise<void>
 }) {
   const empty = useMemo<SiteDocument>(
@@ -79,7 +78,6 @@ export default function DocumentsTab({
         <FileField
           label="PDF-файл или ссылка"
           value={form.href}
-          password={password}
           onChange={(href) => setForm({ ...form, href })}
         />
         <label>
@@ -182,7 +180,8 @@ export default function DocumentsTab({
                   <button
                     type="button"
                     onClick={() =>
-                      void onSave({
+                      confirmDelete(doc.title.ru || doc.title.ro) &&
+                    void onSave({
                         ...site,
                         documents: site.documents.filter((item) => item.id !== doc.id),
                       })

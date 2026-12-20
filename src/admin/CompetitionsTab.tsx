@@ -1,3 +1,4 @@
+import { confirmDelete } from './confirmDelete'
 import { useState, type FormEvent } from 'react'
 import type { SiteData, SiteRuleDoc, SiteTournament } from '../data/site'
 import { newId, tournamentDates } from '../data/site'
@@ -7,7 +8,6 @@ import FileField from './FileField'
 
 type Props = {
   site: SiteData
-  password: string
   onSave: (site: SiteData) => Promise<void>
 }
 
@@ -20,7 +20,7 @@ const SUBS = [
 
 type SubId = (typeof SUBS)[number]['id']
 
-export default function CompetitionsTab({ site, password, onSave }: Props) {
+export default function CompetitionsTab({ site, onSave }: Props) {
   const [sub, setSub] = useState<SubId>('calendar')
 
   return (
@@ -37,10 +37,10 @@ export default function CompetitionsTab({ site, password, onSave }: Props) {
           </button>
         ))}
       </nav>
-      {sub === 'calendar' ? <CalendarTab site={site} password={password} onSave={onSave} /> : null}
+      {sub === 'calendar' ? <CalendarTab site={site} onSave={onSave} /> : null}
       {sub === 'intl' ? <IntlEventsTab site={site} onSave={onSave} /> : null}
-      {sub === 'rules' ? <RulesPanel site={site} password={password} onSave={onSave} /> : null}
-      {sub === 'results' ? <ResultsPanel site={site} password={password} onSave={onSave} /> : null}
+      {sub === 'rules' ? <RulesPanel site={site} onSave={onSave} /> : null}
+      {sub === 'results' ? <ResultsPanel site={site} onSave={onSave} /> : null}
     </>
   )
 }
@@ -56,7 +56,7 @@ function patchTournament(
   }
 }
 
-function RulesPanel({ site, password, onSave }: Props) {
+function RulesPanel({ site, onSave }: Props) {
   const empty = (): SiteRuleDoc => ({ id: '', title: { ro: '', ru: '' }, href: '' })
   const [form, setForm] = useState<SiteRuleDoc>(empty)
 
@@ -107,7 +107,6 @@ function RulesPanel({ site, password, onSave }: Props) {
         <FileField
           label="PDF или ссылка"
           value={form.href}
-          password={password}
           onChange={(href) => setForm({ ...form, href })}
         />
         <div className="admin-actions">
@@ -139,6 +138,7 @@ function RulesPanel({ site, password, onSave }: Props) {
                 <button
                   type="button"
                   onClick={() =>
+                    confirmDelete(doc.title.ru || doc.title.ro) &&
                     void onSave({
                       ...site,
                       generalRules: site.generalRules.filter((item) => item.id !== doc.id),
@@ -178,7 +178,6 @@ function RulesPanel({ site, password, onSave }: Props) {
                   <FileField
                     label=""
                     value={row.rulesHref ?? ''}
-                    password={password}
                     onChange={(href) =>
                       void onSave(patchTournament(site, row.id, { rulesHref: href || undefined }))
                     }
@@ -193,7 +192,7 @@ function RulesPanel({ site, password, onSave }: Props) {
   )
 }
 
-function ResultsPanel({ site, password, onSave }: Props) {
+function ResultsPanel({ site, onSave }: Props) {
   return (
     <>
       <h1>Результаты</h1>
@@ -225,7 +224,6 @@ function ResultsPanel({ site, password, onSave }: Props) {
                   <FileField
                     label=""
                     value={row.resultsHref ?? ''}
-                    password={password}
                     onChange={(href) =>
                       void onSave(
                         patchTournament(site, row.id, { resultsHref: href || undefined }),
