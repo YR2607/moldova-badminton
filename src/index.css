@@ -252,8 +252,8 @@
   --paper: #f3f5f8;
   --paper-2: #e8ecf2;
   --ink: #182235;
-  --secondary: #667085;
-  --muted: #7a8499;
+  --secondary: #535f74;
+  --muted: #59657a;
   --court: #1749a5;
   --court-soft: #eef2fa;
   --accent: #c92b36;
@@ -317,4 +317,44 @@ img {
 :focus-visible {
   outline: 2px solid var(--court);
   outline-offset: 2px;
+}
+
+@font-face {
+  font-family: 'Onest';
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/onest-ro.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0218-021B, U+015E-015F, U+0162-0163;
+}
+
+@font-face {
+  font-family: 'Onest';
+  font-weight: 500;
+  font-display: swap;
+  src: url(/fonts/onest-ro.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0218-021B, U+015E-015F, U+0162-0163;
+}
+
+@font-face {
+  font-family: 'Onest';
+  font-weight: 600;
+  font-display: swap;
+  src: url(/fonts/onest-ro.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0218-021B, U+015E-015F, U+0162-0163;
+}
+
+@font-face {
+  font-family: 'Unbounded';
+  font-weight: 500;
+  font-display: swap;
+  src: url(/fonts/unbounded-ro.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0218-021B, U+015E-015F, U+0162-0163;
+}
+
+@font-face {
+  font-family: 'Unbounded';
+  font-weight: 600;
+  font-display: swap;
+  src: url(/fonts/unbounded-ro.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0218-021B, U+015E-015F, U+0162-0163;
 }

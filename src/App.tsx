@@ -1,20 +1,20 @@
 import { lazy, Suspense, useEffect } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Layout from './components/Layout'
-import About from './pages/About'
-import Clubs from './pages/Clubs'
-import CompetitionResults from './pages/CompetitionResults'
-import Competitions from './pages/Competitions'
-import Contact from './pages/Contact'
-import Documents from './pages/Documents'
 import Home from './pages/Home'
-import News from './pages/News'
 import NotFound from './pages/NotFound'
-import NewsArticle from './pages/NewsArticle'
-import Team from './pages/Team'
-import Tournament from './pages/Tournament'
 import './App.css'
 
+const About = lazy(() => import('./pages/About'))
+const Clubs = lazy(() => import('./pages/Clubs'))
+const CompetitionResults = lazy(() => import('./pages/CompetitionResults'))
+const Competitions = lazy(() => import('./pages/Competitions'))
+const Contact = lazy(() => import('./pages/Contact'))
+const Documents = lazy(() => import('./pages/Documents'))
+const News = lazy(() => import('./pages/News'))
+const NewsArticle = lazy(() => import('./pages/NewsArticle'))
+const Team = lazy(() => import('./pages/Team'))
+const Tournament = lazy(() => import('./pages/Tournament'))
 const Admin = lazy(() => import('./admin/Admin'))
 
 function ScrollToTop() {

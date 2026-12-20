@@ -1,5 +1,6 @@
 import fs from 'node:fs'
 import http from 'node:http'
+import { featuredPreview, getExternalNews } from './external-news.mjs'
 import path from 'node:path'
 import { safeDecode } from './http.mjs'
 import { dataPaths, handleSiteRequest, initData } from './site-api.mjs'
@@ -57,7 +58,7 @@ function loadEnvFile() {
 function cacheControl(file) {
   const relative = path.relative(path.resolve(process.cwd(), 'dist'), file).split(path.sep)
   if (relative[0] === 'assets') return 'public, max-age=31536000, immutable'
-  if (relative[0] === 'fonts') return 'public, max-age=2592000'
+  if (relative[0] === 'fonts' || /\.(webp|svg|jpg|png)$/.test(file)) return 'public, max-age=2592000'
   return path.extname(file) === '.html' ? 'no-store' : 'public, max-age=3600'
 }
 
@@ -148,8 +149,16 @@ const server = http.createServer(async (req, res) => {
     // SPA route — serve index.html with injected per-route SEO shell
     const index = path.join(dist, 'index.html')
     if (fs.existsSync(index)) {
-      const seo = buildSeo(url, lang, readSite(siteFile))
-      const shell = renderShell(fs.readFileSync(index, 'utf8'), seo, readSite(siteFile))
+      const site = readSite(siteFile)
+      const seo = buildSeo(url, lang, site)
+      let shell = renderShell(fs.readFileSync(index, 'utf8'), seo, site)
+      if (url === '/' && site.externalNews?.showOnHome !== false) {
+        void getExternalNews()
+        const preview = featuredPreview(site)
+        if (preview) {
+          shell = shell.replace('</head>', `<link rel="preload" as="image" media="(max-width: 859px)" href="${preview}" fetchpriority="high" /></head>`)
+        }
+      }
       res.statusCode = seo.route.type === 'notfound' || seo.notfound ? 404 : 200
       res.setHeader('Content-Type', 'text/html; charset=utf-8')
       res.setHeader('Cache-Control', 'no-store')

@@ -27,7 +27,9 @@ export default function FeedNewsCard({ item, variant = 'standard' }: Props) {
   const dateIso = item.date.length > 10 ? item.date.slice(0, 10) : item.date
 
   const videoEmbed = item.videoUrl ? parseVideoEmbed(item.videoUrl) : null
-  const thumb = item.image || (videoEmbed ? youtubeThumb(videoEmbed.src) : undefined)
+  const preview = item.external?.preview
+  const width = variant === 'row' ? 192 : variant === 'featured' ? 960 : 640
+  const thumb = preview ? `${preview}/${width}.webp` : item.image || (videoEmbed ? youtubeThumb(videoEmbed.src) : undefined)
 
   const body = (
     <>

@@ -3,6 +3,7 @@ import { localizedNews, type SiteNews } from './site'
 
 export type ExternalNewsItem = {
   id: string
+  preview?: string
   source: 'altius' | 'bwf'
   sourceType: 'cms_post' | 'club_embed' | 'world_news'
   title: string

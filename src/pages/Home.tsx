@@ -33,7 +33,7 @@ const INTL = [
     abbr: 'BEC',
     name: 'Badminton Europe',
     href: 'https://badmintoneurope.com',
-    logo: '/bec-logo.jpg',
+    logo: '/bec-logo.webp',
   },
 ]
 
@@ -42,7 +42,7 @@ export default function Home() {
   const { site } = useSite()
   usePageMeta({ title: t.brand.full, description: t.meta.description })
 
-  const { feed } = useExternalNews()
+  const { feed, loading: feedLoading } = useExternalNews()
   const settings = { ...DEFAULT_EXTERNAL_SETTINGS, ...site.externalNews }
   const localNews = publishedNews(site.news)
   const mergedNews = settings.showOnHome
@@ -87,9 +87,11 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <div className="hero-art" aria-hidden="true">
-            <img src="/federation-mark-transparent.png" alt="" width={1024} height={670} />
-          </div>
+          <picture className="hero-art" aria-hidden="true">
+            <source media="(max-width: 859px)" srcSet="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" />
+            <source srcSet="/hero-small.webp 1x, /hero.webp 2x" />
+            <img src="/hero.webp" fetchPriority="high" alt="" width={1024} height={670} />
+          </picture>
         </div>
         <div className="hero-stripes" aria-hidden="true">
           <span />
@@ -107,7 +109,9 @@ export default function Home() {
           </Link>
         }
       >
-        {mergedNews.length === 0 ? (
+        {feedLoading && settings.showOnHome && !mergedNews.length ? (
+          <div aria-busy="true" className="news-loading" />
+        ) : mergedNews.length === 0 ? (
           <EmptyState title={t.news.emptyTitle}>
             {t.news.emptyBody}
             {facebook ? (
@@ -292,7 +296,7 @@ export default function Home() {
           {INTL.map((org) => (
             <a key={org.key} className="intl-card" href={org.href} target="_blank" rel="noreferrer">
               <span className="intl-logo" aria-hidden="true">
-                <img src={org.logo} alt="" loading="lazy" />
+                <img src={org.logo} width={org.key === 'bwf' ? 180 : 200} height={org.key === 'bwf' ? 146 : 265} alt="" loading="lazy" />
               </span>
               <span className="intl-text">
                 <strong>{org.abbr}</strong>

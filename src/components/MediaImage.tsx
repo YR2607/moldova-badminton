@@ -20,7 +20,7 @@ export default function MediaImage({ src, alt = '', ratio = 'wide', eager, class
   }
   return (
     <div className={cls}>
-      <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+      <img fetchPriority={eager ? 'high' : 'auto'} src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
     </div>
   )
 }

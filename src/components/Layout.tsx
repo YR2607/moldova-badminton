@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { Suspense, useId, useState } from 'react'
 import { Link, NavLink, Outlet } from 'react-router-dom'
 import { formatPhone, primaryPerson, primaryPhone, socialEntries } from '../data/site'
 import { useI18n } from '../i18n/useI18n'
@@ -20,7 +20,7 @@ const FOOT_KEYS = NAV_KEYS.filter((item) => item.to !== '/')
 
 const INTL_ORGS = [
   { key: 'bwf', label: 'Badminton World Federation', href: 'https://bwfbadminton.com', logo: '/bwf-logo.svg' },
-  { key: 'bec', label: 'Badminton Europe', href: 'https://badmintoneurope.com', logo: '/bec-logo.jpg' },
+  { key: 'bec', label: 'Badminton Europe', href: 'https://badmintoneurope.com', logo: '/bec-logo.webp' },
 ]
 
 const COPYRIGHT_YEAR = new Date().getFullYear()
@@ -46,10 +46,10 @@ export default function Layout() {
         <Link to="/" className="brand-link" onClick={closeMenu}>
           <img
             className="brand-logo"
-            src="/federation-mark-hi.png"
+            src="/brand.webp"
             alt=""
-            width={48}
-            height={48}
+            width={192}
+            height={126}
           />
           <span className="brand-name">
             {t.brand.line1}
@@ -101,7 +101,7 @@ export default function Layout() {
             {t.common.loadError}
           </p>
         ) : null}
-        {loading ? null : <Outlet />}
+        {loading ? null : <Suspense fallback={<div className="news-loading" aria-busy="true" />}><Outlet /></Suspense>}
       </main>
 
       <footer className="foot">
@@ -109,10 +109,10 @@ export default function Layout() {
           <div className="foot-col foot-col-brand">
             <img
               className="foot-logo"
-              src="/federation-mark-transparent.png"
+              src="/foot.webp"
               alt={t.brand.full}
-              width={64}
-              height={64}
+              width={192}
+              height={126}
             />
             <h2>{t.footer.federation}</h2>
             <p className="muted foot-blurb">{t.footer.blurb}</p>
@@ -154,7 +154,7 @@ export default function Layout() {
                   rel="noreferrer"
                 >
                   <span className="partner-logo" aria-hidden="true">
-                    <img src={org.logo} alt="" loading="lazy" />
+                    <img src={org.logo} width={org.key === 'bwf' ? 180 : 200} height={org.key === 'bwf' ? 146 : 265} alt="" loading="lazy" />
                   </span>
                   <span className="partner-text">
                     <strong>{org.key.toUpperCase()}</strong>
