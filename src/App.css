@@ -185,7 +185,9 @@
 }
 
 .mobile-nav {
-  position: absolute;
+  position: fixed;
+  max-height: calc(100dvh - var(--header-h) - 1rem);
+  overflow-y: auto;
   z-index: 19;
   top: calc(var(--header-h) + 0.35rem);
   right: var(--pad-x);
@@ -2361,6 +2363,34 @@ section[aria-labelledby='national-title'] {
 .cookie-btn:focus-visible {
   outline: 3px solid #fff;
   outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .cookie {
+    left: 0.5rem;
+    right: 0.5rem;
+    bottom: 0.5rem;
+    padding: 0.75rem 0.875rem;
+    gap: 0.6rem;
+  }
+
+  .cookie-text {
+    flex-basis: 100%;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+
+  .cookie-actions {
+    flex: 1 1 100%;
+    gap: 0.5rem;
+  }
+
+  .cookie-btn {
+    flex: 1;
+    min-height: 2.5rem;
+    padding: 0 0.75rem;
+    font-size: 0.875rem;
+  }
 }
 
 /* ——— A11y / motion ——— */

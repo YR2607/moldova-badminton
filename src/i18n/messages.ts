@@ -308,7 +308,7 @@ const ro: Messages = {
   cookies: {
     label: 'Cookie-uri',
     text:
-      'Folosim Google Analytics, cu cookie-uri, pentru a înțelege cum este folosit site-ul și a-l îmbunătăți. Datele sunt anonime. Poți accepta sau refuza; alegerea poate fi schimbată oricând.',
+      'Folosim Google Analytics (cookie-uri) pentru a îmbunătăți site-ul. Datele sunt anonime, iar alegerea poate fi schimbată oricând.',
     accept: 'Accept',
     decline: 'Refuz',
     settings: 'Setări cookie',
@@ -625,7 +625,7 @@ const ru: Messages = {
   cookies: {
     label: 'Cookie',
     text:
-      'Мы используем Google Analytics с cookie, чтобы понимать, как используется сайт, и улучшать его. Данные обезличены. Вы можете принять или отказаться, выбор можно изменить в любой момент.',
+      'Мы используем Google Analytics (cookie), чтобы улучшать сайт. Данные обезличены, выбор можно изменить в любой момент.',
     accept: 'Принять',
     decline: 'Отказаться',
     settings: 'Настройки cookie',
@@ -941,7 +941,7 @@ const en: Messages = {
   cookies: {
     label: 'Cookies',
     text:
-      'We use Google Analytics, which sets cookies, to understand how the site is used and to improve it. The data is anonymous. You can accept or decline, and change your choice at any time.',
+      'We use Google Analytics (cookies) to improve the site. The data is anonymous and you can change your choice at any time.',
     accept: 'Accept',
     decline: 'Decline',
     settings: 'Cookie settings',
