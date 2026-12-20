@@ -1,3 +1,5 @@
+import { servePreview, withPreview } from './news-images.mjs'
+
 const DEFAULT_FEED_URL = 'https://altius.md/api/public-news'
 const DEFAULT_BWF_URL = 'https://altius.md/data/bwf_news.json'
 const DEFAULT_SANITY_PROJECT = 'ctgwxc8c'
@@ -310,7 +312,7 @@ export async function getExternalNews({ force = false } = {}) {
 
   inflight = (async () => {
     try {
-      const items = await fetchRemote()
+      const items = (await fetchRemote()).map(withPreview)
       const payload = buildPayload(items)
       cache = { payload, expiresAt: Date.now() + ttl(), items }
       inflight = null
@@ -332,6 +334,14 @@ export async function getExternalNews({ force = false } = {}) {
   return inflight
 }
 
+export function featuredPreview(site) {
+  const settings = site.externalNews ?? {}
+  if (settings.showOnHome === false || site.news?.some(item => item.status !== 'draft')) return
+  const first = cache?.items.find(item =>
+    item.source === 'bwf' ? settings.enableBwf !== false : settings.enableAltius !== false)
+  if (first?.preview) return first.preview + '/960.webp'
+}
+
 export async function externalNewsStatus() {
   const payload = await getExternalNews()
   return {
@@ -348,6 +358,12 @@ export async function externalNewsStatus() {
 
 export async function handleExternalNewsRequest(req, res, { isAuthorized } = {}) {
   const url = (req.url ?? '').split('?')[0]
+
+  if (req.method === 'GET' && url.startsWith('/api/news-image/')) {
+    if (!cache) await getExternalNews()
+    await servePreview(url, res)
+    return true
+  }
 
   if (req.method === 'GET' && url === '/api/external-news') {
     const payload = await getExternalNews()

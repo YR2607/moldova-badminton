@@ -535,6 +535,9 @@ export function renderShell(html, meta, site) {
       (alt) => `<link rel="alternate" hreflang="${alt.lang}" href="${esc(alt.url)}" />`,
     ),
     `<link rel="alternate" hreflang="x-default" href="${esc(`${base}${meta.route.path ?? '/'}`)}" />`,
+    '<link rel="preload" href="/api/site" as="fetch" crossorigin />',
+    meta.route.path === '/' ? '<link rel="preload" href="/hero-small.webp" imagesrcset="/hero-small.webp 1x, /hero.webp 2x" as="image" media="(min-width: 860px)" fetchpriority="high" />' : '',
+    meta.route.path === '/' ? '<link rel="preload" href="/api/external-news" as="fetch" crossorigin />' : '',
     `<meta name="robots" content="${esc(meta.robots)}" />`,
     `<meta property="og:site_name" content="${esc(SITE_NAME)}" />`,
     `<meta property="og:type" content="${esc(meta.ogType)}" />`,
@@ -564,7 +567,7 @@ export function renderShell(html, meta, site) {
   out = out.replace('</head>', `    ${head}\n  </head>`)
 
   const fallback = renderFallback(meta, site, t)
-  out = out.replace('<div id="root"></div>', `<div id="root">${fallback}</div>`)
+  out = out.replace('<div id="root"></div>', `<div id="root"><noscript>${fallback}</noscript></div>`)
   return out
 }
 
