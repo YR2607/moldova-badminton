@@ -9,6 +9,8 @@ export function dataPaths(): {
 
 export function ensureData(): void
 
+export function initData(): void
+
 export function handleSiteRequest(
   req: IncomingMessage,
   res: ServerResponse,
