@@ -545,10 +545,9 @@ export function renderShell(html, meta, site) {
     `<meta property="og:description" content="${esc(meta.description)}" />`,
     `<meta property="og:url" content="${esc(meta.canonical)}" />`,
     `<meta property="og:locale" content="${meta.lang === 'ro' ? 'ro_MD' : meta.lang === 'ru' ? 'ru_MD' : 'en_US'}" />`,
-    meta.image
-      ? `<meta property="og:image" content="${esc(meta.image)}" />`
-      : `<meta property="og:image" content="${base}/federation-mark-hi.png" />`,
-    `<meta name="twitter:card" content="${meta.image ? 'summary_large_image' : 'summary'}" />`,
+    `<meta property="og:image" content="${esc(meta.image || `${base}/og-image.png`)}" />`,
+    ...(meta.image ? [] : ['<meta property="og:image:width" content="1200" />', '<meta property="og:image:height" content="630" />']),
+    '<meta name="twitter:card" content="summary_large_image" />',
     `<meta name="twitter:title" content="${esc(meta.title)}" />`,
     `<meta name="twitter:description" content="${esc(meta.description)}" />`,
     meta.image ? `<meta name="twitter:image" content="${esc(meta.image)}" />` : '',
@@ -666,7 +665,7 @@ function paragraphs(text) {
 
 // ——— Sitemap ——————————————————————————————————————————————
 
-export function buildSitemap(site) {
+export function buildSitemap(site, siteModified = '') {
   const base = siteUrl()
   const urls = []
   const push = (pathname, { lastmod = '', changefreq = '', priority = '' } = {}) => {
@@ -680,20 +679,24 @@ ${alternates}
   </url>`)
   }
 
+  const today = new Date().toISOString().slice(0, 10)
+  const past = (d) => (d && d <= today ? d : '')
+  const contentDate = past(siteModified.slice(0, 10))
   for (const route of STATIC_ROUTES) {
     push(route, {
+      lastmod: contentDate,
       changefreq: route === '/' || route === '/news' || route === '/competitions' ? 'weekly' : '',
       priority: route === '/' ? '1.0' : route === '/news' || route === '/competitions' ? '0.9' : '0.7',
     })
   }
   for (const item of site.news ?? []) {
     if (!isPublishedNews(item)) continue
-    push(`/news/${item.slug}`, { lastmod: (item.date || '').slice(0, 10), priority: '0.8' })
+    push(`/news/${item.slug}`, { lastmod: past((item.date || '').slice(0, 10)), priority: '0.8' })
   }
   for (const row of site.tournaments ?? []) {
     if (!row.id) continue
     push(`/competitions/${row.id}`, {
-      lastmod: (row.dateEnd || row.dateStart || '').slice(0, 10),
+      lastmod: past((row.dateEnd || row.dateStart || '').slice(0, 10)) || contentDate,
       priority: '0.8',
     })
   }
