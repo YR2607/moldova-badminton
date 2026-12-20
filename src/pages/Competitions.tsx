@@ -54,7 +54,7 @@ function IntlRow({ row, locale }: { row: SiteExternalEvent; locale: string }) {
           {row.level ? ` · ${row.level}` : ''}
         </span>
       </div>
-      <StatusChip status={status} />
+      <StatusChip status={status} name={row.name} />
     </>
   )
   return (
@@ -220,7 +220,7 @@ export default function Competitions() {
             <ul className="result-rows">
               {past.map((row) => (
                 <li key={row.id}>
-                  <StatusChip status={tournamentStatus(row)} />
+                  <StatusChip status={tournamentStatus(row)} name={row.name} />
                   <div>
                     <strong>
                       {row.resultsHref ? (

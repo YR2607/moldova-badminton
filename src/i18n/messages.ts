@@ -78,6 +78,7 @@ export type Messages = {
     upcoming: string
     ongoing: string
     completed: string
+    cancelled: string
   }
   newsCategories: Record<NewsCategory, string>
   home: {
@@ -346,6 +347,7 @@ const ro: Messages = {
     upcoming: 'Urmează',
     ongoing: 'În desfășurare',
     completed: 'Finalizat',
+    cancelled: 'Anulat',
   },
   newsCategories: {
     federation: 'Știri din federație',
@@ -457,7 +459,7 @@ const ro: Messages = {
       'Informațiile despre viitoarele turnee naționale — date, săli, regulamente — vor fi publicate aici imediat după aprobarea calendarului de către federație.',
     tableCaption: 'Calendarul competițiilor',
     colName: 'Competiție',
-    colDates: 'Date',
+    colDates: 'Perioada',
     colPlace: 'Loc',
     colRules: 'Regulament',
     colResults: 'Rezultate',
@@ -506,7 +508,7 @@ const ro: Messages = {
   clubs: {
     kicker: 'Cluburi',
     title: 'Unde joci',
-    lede: 'Cluburi afiliate cu oraș, sală și contact — după primirea listei de la federație.',
+    lede: 'Cluburi de badminton afiliate din Republica Moldova: oraș, sală și contact.',
     emptyTitle: 'Lista cluburilor este încă goală',
     emptyBody:
       'Structura e gata: denumire, oraș, sală și contact. Datele vor apărea după publicarea oficială.',
@@ -663,6 +665,7 @@ const ru: Messages = {
     upcoming: 'Предстоит',
     ongoing: 'Идёт сейчас',
     completed: 'Завершено',
+    cancelled: 'Отменён',
   },
   newsCategories: {
     federation: 'Новости федерации',
@@ -823,7 +826,7 @@ const ru: Messages = {
   clubs: {
     kicker: 'Клубы',
     title: 'Где играть',
-    lede: 'Аффилиированные клубы с городом, залом и контактом — после получения списка от федерации.',
+    lede: 'Аффилированные клубы Республики Молдова: город, зал и контакты.',
     emptyTitle: 'Список клубов пока пуст',
     emptyBody:
       'Структура готова: название, город, зал и контакт. Данные появятся после официальной публикации.',
@@ -979,6 +982,7 @@ const en: Messages = {
     upcoming: 'Upcoming',
     ongoing: 'Ongoing',
     completed: 'Completed',
+    cancelled: 'Cancelled',
   },
   newsCategories: {
     federation: 'Federation news',
@@ -1139,7 +1143,7 @@ const en: Messages = {
   clubs: {
     kicker: 'Clubs',
     title: 'Where to play',
-    lede: 'Affiliated clubs with city, hall and contact — once the federation list arrives.',
+    lede: 'Affiliated badminton clubs in Moldova: city, hall and contact.',
     emptyTitle: 'The club list is empty for now',
     emptyBody:
       'The structure is ready: name, city, hall and contact. Data will appear after official publication.',

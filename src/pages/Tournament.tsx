@@ -5,7 +5,7 @@ import PageShell from '../components/PageShell'
 import StatusChip from '../components/StatusChip'
 import Subnav from '../components/Subnav'
 import { useSite } from '../content/useSite'
-import { formatPhone, tournamentDates, tournamentStatus } from '../data/site'
+import { formatPhone, isCancelledName, tournamentDates, tournamentStatus } from '../data/site'
 import { useI18n } from '../i18n/useI18n'
 import { usePageMeta } from '../seo'
 
@@ -24,7 +24,7 @@ export default function Tournament() {
 
   const status = tournamentStatus(row)
   const links = [
-    { href: row.registrationHref, label: c.register, show: status !== 'completed' },
+    { href: row.registrationHref, label: c.register, show: status !== 'completed' && !isCancelledName(row.name) },
     { href: row.rulesHref, label: c.colRules, show: true },
     { href: row.resultsHref, label: c.colResults, show: true },
   ].filter((link) => link.href && link.show)
@@ -40,7 +40,7 @@ export default function Tournament() {
         ]}
         meta={
           <>
-            <StatusChip status={status} />{' '}
+            <StatusChip status={status} name={row.name} />{' '}
             <time dateTime={row.dateStart}>{tournamentDates(row, locale)}</time>
             {row.place ? <span> · {row.place}</span> : null}
           </>

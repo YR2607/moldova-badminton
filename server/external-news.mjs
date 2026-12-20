@@ -81,7 +81,7 @@ function normalizeItem(raw) {
     source,
     sourceType,
     title,
-    excerpt: asString(raw.excerpt) || undefined,
+    excerpt: cleanExcerpt(raw.excerpt),
     image: safeHttpUrl(raw.image),
     imageAlt: asString(raw.imageAlt) || undefined,
     publishedAt,
@@ -187,7 +187,7 @@ async function fetchSanity() {
       source: 'altius',
       sourceType: 'cms_post',
       title: asString(p?.title),
-      excerpt: asString(p?.excerpt) || undefined,
+      excerpt: cleanExcerpt(p?.excerpt),
       image: safeHttpUrl(p?.image),
       imageAlt: asString(p?.imageAlt) || undefined,
       publishedAt: p?.date,
@@ -208,7 +208,7 @@ async function fetchSanity() {
       source: 'altius',
       sourceType: 'club_embed',
       title: asString(e?.title),
-      excerpt: asString(e?.description) || undefined,
+      excerpt: cleanExcerpt(e?.description),
       image: safeHttpUrl(e?.cover) || safeHttpUrl(e?.coverUrl),
       imageAlt: asString(e?.coverAlt) || undefined,
       publishedAt: e?.publishedAt,
@@ -258,7 +258,7 @@ async function fetchBwf() {
         source: 'bwf',
         sourceType: 'world_news',
         title: asString(it?.title),
-        excerpt: asString(it?.preview) || undefined,
+        excerpt: cleanExcerpt(it?.preview),
         image: safeHttpUrl(it?.img),
         publishedAt: it?.date,
         category: 'world',
@@ -303,6 +303,17 @@ function buildPayload(items, { stale = false, lastError = null, fetchedAt } = {}
     counts,
     items,
   }
+}
+
+const WEEKDAY = '(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)'
+
+/** Feed previews often start with a date and end with "TEXT BY … | PHOTO/…" credits; drop both. */
+export function cleanExcerpt(value) {
+  const text = asString(value)
+    .replace(new RegExp(`^${WEEKDAY},\\s+[A-Za-z]+\\s+\\d{1,2},\\s+\\d{4}\\s*`), '')
+    .replace(/\s*\bTEXT BY\b[\s\S]*$/i, '')
+    .trim()
+  return text || undefined
 }
 
 export async function getExternalNews({ force = false } = {}) {

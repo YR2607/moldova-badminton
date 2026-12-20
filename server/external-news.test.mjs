@@ -88,3 +88,16 @@ test('non-https remote URL is rejected', async () => {
   const payload = await fresh.getExternalNews()
   assert.equal(payload.ok, false)
 })
+
+test('cleanExcerpt strips leading date and TEXT BY credits', async () => {
+  const { cleanExcerpt } = await import('./external-news.mjs')
+  assert.equal(
+    cleanExcerpt('Saturday, December 19, 2026 TEXT BY DEV SUKUMAR | BADMINTONPHOTO/LIANG JING'),
+    undefined,
+  )
+  assert.equal(
+    cleanExcerpt('Saturday, December 19, 2026 Antonsen won the match. TEXT BY DEV SUKUMAR | PHOTO/X'),
+    'Antonsen won the match.',
+  )
+  assert.equal(cleanExcerpt('Plain preview'), 'Plain preview')
+})
