@@ -59,6 +59,7 @@ const SEO_TEXT = {
       '/clubs': ['Cluburi', 'Cluburile de badminton afiliate din Republica Moldova.'],
       '/team': ['Lot național', 'Sportivii și stafful lotului național de badminton al Moldovei.'],
       '/contact': ['Contact', 'Datele de contact ale Federației de badminton a Republicii Moldova.'],
+      '/privacy': ['Politica de confidențialitate', 'Cum prelucrăm datele vizitatorilor și ce cookie-uri folosim pe moldovabadminton.md.'],
     },
     labels: {
       published: 'Publicat',
@@ -109,6 +110,7 @@ const SEO_TEXT = {
       '/clubs': ['Клубы', 'Аффилированные клубы бадминтона Республики Молдова.'],
       '/team': ['Сборная', 'Спортсмены и тренерский штаб национальной сборной Молдовы.'],
       '/contact': ['Контакты', 'Контактные данные Федерации бадминтона Республики Молдова.'],
+      '/privacy': ['Политика конфиденциальности', 'Как мы обрабатываем данные посетителей и какие cookie используем на moldovabadminton.md.'],
     },
     labels: {
       published: 'Опубликовано',
@@ -156,6 +158,7 @@ const SEO_TEXT = {
       '/clubs': ['Clubs', 'Affiliated badminton clubs of the Republic of Moldova.'],
       '/team': ['National team', 'Athletes and staff of the Moldovan national badminton team.'],
       '/contact': ['Contact', 'Contact details of the Moldavian Badminton Federation.'],
+      '/privacy': ['Privacy policy', 'How we process visitor data and which cookies we use on moldovabadminton.md.'],
     },
     labels: {
       published: 'Published',
@@ -257,6 +260,7 @@ export const STATIC_ROUTES = [
   '/clubs',
   '/team',
   '/contact',
+  '/privacy',
 ]
 
 const NAV_ORDER = [

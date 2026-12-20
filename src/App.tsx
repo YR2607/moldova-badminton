@@ -14,6 +14,7 @@ const Contact = lazy(() => import('./pages/Contact'))
 const Documents = lazy(() => import('./pages/Documents'))
 const News = lazy(() => import('./pages/News'))
 const NewsArticle = lazy(() => import('./pages/NewsArticle'))
+const Privacy = lazy(() => import('./pages/Privacy'))
 const Team = lazy(() => import('./pages/Team'))
 const Tournament = lazy(() => import('./pages/Tournament'))
 const Admin = lazy(() => import('./admin/Admin'))
@@ -55,6 +56,7 @@ export default function App() {
           <Route path="clubs" element={<Clubs />} />
           <Route path="team" element={<Team />} />
           <Route path="contact" element={<Contact />} />
+          <Route path="privacy" element={<Privacy />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
