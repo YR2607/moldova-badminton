@@ -1,0 +1,1 @@
+import{g as e}from"./index-DFJ895_x.js";var t=e();function n({label:e,children:n}){return(0,t.jsx)(`nav`,{className:`subnav`,"aria-label":e,children:n})}export{n as t};

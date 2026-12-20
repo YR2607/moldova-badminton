@@ -24,8 +24,9 @@ function ScrollToTop() {
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
     // Wait a tick so the page sets its own document.title first.
-    const timer = setTimeout(() => trackPageView(pathname, first.current), 300)
+    const isFirst = first.current
     first.current = false
+    const timer = setTimeout(() => trackPageView(pathname, isFirst), 300)
     return () => clearTimeout(timer)
   }, [pathname])
   return null
