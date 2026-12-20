@@ -57,6 +57,7 @@ export type Messages = {
     blurb: string
     partnersNote: string
     dataNote: string
+    privacy: string
   }
   notFound: {
     title: string
@@ -322,6 +323,7 @@ const ro: Messages = {
       'Federația Sportivă Națională de Badminton din Republica Moldova — fondată în 1992, membră Badminton Europe din 1995 și parte a Badminton World Federation.',
     partnersNote: 'Logo-urile vor apărea după acord.',
     dataNote: 'Informațiile oficiale sunt publicate după confirmarea federației.',
+    privacy: 'Politica de confidențialitate',
   },
   notFound: {
     title: 'Pagina nu a fost găsită',
@@ -638,6 +640,7 @@ const ru: Messages = {
       'Федерация бадминтона Республики Молдова — основана в 1992 году, член Badminton Europe с 1995 года и часть системы BWF.',
     partnersNote: 'Логотипы появятся после согласования.',
     dataNote: 'Официальная информация публикуется после подтверждения федерацией.',
+    privacy: 'Политика конфиденциальности',
   },
   notFound: {
     title: 'Страница не найдена',
@@ -953,6 +956,7 @@ const en: Messages = {
       'The Moldavian Badminton Federation — founded in 1992, member of Badminton Europe since 1995 and part of the Badminton World Federation.',
     partnersNote: 'Logos will appear once agreed.',
     dataNote: 'Official information is published following federation confirmation.',
+    privacy: 'Privacy policy',
   },
   notFound: {
     title: 'Page not found',

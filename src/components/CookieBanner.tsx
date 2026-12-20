@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { CONSENT_EVENT, getConsent, setConsent } from '../analytics'
 import { useI18n } from '../i18n/useI18n'
 
@@ -26,7 +27,9 @@ export default function CookieBanner() {
 
   return (
     <div className="cookie" role="region" aria-label={t.cookies.label}>
-      <p className="cookie-text">{t.cookies.text}</p>
+      <p className="cookie-text">
+        {t.cookies.text} <Link to="/privacy">{t.footer.privacy}</Link>.
+      </p>
       <div className="cookie-actions">
         <button type="button" className="cookie-btn" onClick={() => choose('denied')}>
           {t.cookies.decline}

@@ -189,6 +189,9 @@ export default function Layout() {
             © {COPYRIGHT_YEAR} {t.brand.full} · {t.brand.abbr}
           </p>
           <p>{t.footer.dataNote}</p>
+          <Link className="foot-cookie" to="/privacy">
+            {t.footer.privacy}
+          </Link>
           <button type="button" className="foot-cookie" onClick={openCookieSettings}>
             {t.cookies.settings}
           </button>

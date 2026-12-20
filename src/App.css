@@ -2321,6 +2321,11 @@ section[aria-labelledby='national-title'] {
   line-height: 1.5;
 }
 
+.cookie-text a {
+  color: var(--gold);
+  text-underline-offset: 0.18em;
+}
+
 .cookie-actions {
   display: flex;
   gap: 0.6rem;
