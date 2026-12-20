@@ -41,6 +41,13 @@ export type Messages = {
     rules: string
     results: string
   }
+  cookies: {
+    label: string
+    text: string
+    accept: string
+    decline: string
+    settings: string
+  }
   footer: {
     federation: string
     sections: string
@@ -296,6 +303,14 @@ const ro: Messages = {
     calendar: 'Calendar',
     rules: 'Regulamente',
     results: 'Rezultate',
+  },
+  cookies: {
+    label: 'Cookie-uri',
+    text:
+      'Folosim Google Analytics, cu cookie-uri, pentru a înțelege cum este folosit site-ul și a-l îmbunătăți. Datele sunt anonime. Poți accepta sau refuza; alegerea poate fi schimbată oricând.',
+    accept: 'Accept',
+    decline: 'Refuz',
+    settings: 'Setări cookie',
   },
   footer: {
     federation: 'Federație',
@@ -605,6 +620,14 @@ const ru: Messages = {
     rules: 'Регламенты',
     results: 'Результаты',
   },
+  cookies: {
+    label: 'Cookie',
+    text:
+      'Мы используем Google Analytics с cookie, чтобы понимать, как используется сайт, и улучшать его. Данные обезличены. Вы можете принять или отказаться, выбор можно изменить в любой момент.',
+    accept: 'Принять',
+    decline: 'Отказаться',
+    settings: 'Настройки cookie',
+  },
   footer: {
     federation: 'Федерация',
     sections: 'Разделы',
@@ -911,6 +934,14 @@ const en: Messages = {
     calendar: 'Calendar',
     rules: 'Regulations',
     results: 'Results',
+  },
+  cookies: {
+    label: 'Cookies',
+    text:
+      'We use Google Analytics, which sets cookies, to understand how the site is used and to improve it. The data is anonymous. You can accept or decline, and change your choice at any time.',
+    accept: 'Accept',
+    decline: 'Decline',
+    settings: 'Cookie settings',
   },
   footer: {
     federation: 'Federation',

@@ -3,6 +3,8 @@ import { Link, NavLink, Outlet } from 'react-router-dom'
 import { formatPhone, primaryPerson, primaryPhone, socialEntries } from '../data/site'
 import { useI18n } from '../i18n/useI18n'
 import LangSwitch from './LangSwitch'
+import CookieBanner from './CookieBanner'
+import { openCookieSettings } from '../analytics'
 import { useSite } from '../content/useSite'
 
 const NAV_KEYS = [
@@ -187,8 +189,12 @@ export default function Layout() {
             © {COPYRIGHT_YEAR} {t.brand.full} · {t.brand.abbr}
           </p>
           <p>{t.footer.dataNote}</p>
+          <button type="button" className="foot-cookie" onClick={openCookieSettings}>
+            {t.cookies.settings}
+          </button>
         </div>
       </footer>
+      <CookieBanner />
     </div>
   )
 }
