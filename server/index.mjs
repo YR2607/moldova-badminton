@@ -117,7 +117,7 @@ const server = http.createServer(async (req, res) => {
       res.statusCode = 200
       res.setHeader('Content-Type', 'application/xml; charset=utf-8')
       res.setHeader('Cache-Control', 'public, max-age=3600')
-      res.end(buildSitemap(readSite(siteFile)))
+      res.end(buildSitemap(readSite(siteFile), fs.statSync(siteFile).mtime.toISOString()))
       return
     }
     if (url === '/robots.txt' && req.method === 'GET') {
